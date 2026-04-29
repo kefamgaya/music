@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-dim": "#0e0e0e",
+                        "on-surface-variant": "#adaaaa",
+                        "on-secondary-fixed": "#00492b",
+                        "error-container": "#b92902",
+                        "primary": "#72fe8f",
+                        "outline-variant": "#484847",
+                        "on-primary": "#005f26",
+                        "on-background": "#ffffff",
+                        "surface": "#0e0e0e",
+                        "tertiary-fixed": "#0fe3ff",
+                        "on-error-container": "#ffd2c8",
+                        "tertiary-fixed-dim": "#00d4ee",
+                        "secondary-fixed-dim": "#6deca8",
+                        "primary-dim": "#63ef82",
+                        "surface-container-lowest": "#000000",
+                        "on-secondary": "#005e39",
+                        "on-tertiary": "#005762",
+                        "surface-container-low": "#131313",
+                        "on-primary-container": "#002a0c",
+                        "error": "#ff7351",
+                        "surface-variant": "#262626",
+                        "on-surface": "#ffffff",
+                        "inverse-surface": "#fcf9f8",
+                        "on-primary-fixed-variant": "#006a2b",
+                        "tertiary-dim": "#00d4ee",
+                        "secondary-fixed": "#7cfbb5",
+                        "primary-container": "#1cb853",
+                        "surface-bright": "#2c2c2c",
+                        "outline": "#767575",
+                        "background": "#0e0e0e",
+                        "tertiary": "#88ebff",
+                        "on-error": "#450900",
+                        "error-dim": "#d53d18",
+                        "surface-container": "#1a1a1a",
+                        "on-tertiary-fixed-variant": "#005763",
+                        "on-tertiary-container": "#004d58",
+                        "primary-fixed-dim": "#63ef82",
+                        "primary-fixed": "#72fe8f",
+                        "secondary-container": "#006d42",
+                        "on-secondary-fixed-variant": "#006940",
+                        "surface-tint": "#72fe8f",
+                        "secondary-dim": "#6deca8",
+                        "on-primary-fixed": "#004a1c",
+                        "tertiary-container": "#0fe3ff",
+                        "on-tertiary-fixed": "#003840",
+                        "on-secondary-container": "#e2ffe9",
+                        "inverse-on-surface": "#565555",
+                        "surface-container-high": "#20201f",
+                        "secondary": "#7cfbb5",
+                        "surface-container-highest": "#262626",
+                        "inverse-primary": "#006e2d"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+
+<link href="/assets/css/prototype.css" rel="stylesheet"/>
+<link href="/assets/css/app-shell.css" rel="stylesheet"/>
+<script defer="" src="/assets/js/prototype.js"></script>
+<script defer="" src="/assets/js/app-shell.js"></script>
+<script defer="" src="/assets/js/artist.js"></script>
+<link href="/assets/css/sidebar-unified.css" rel="stylesheet"/>
+<script defer="" src="/assets/js/sidebar-unified.js"></script>
+</head>
+<body class="bg-surface-container-lowest text-on-surface" data-page="upload-track" data-section="artist" data-title="Upload Track">
+<!-- SideNavBar Shell -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-neutral-950 flex flex-col py-8 px-4 z-50">
+<div class="mb-10 px-2">
+<h1 class="text-xl font-bold tracking-tighter text-white font-headline">Local Bongo</h1>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-headline mt-1">Artist Suite</p>
+</div>
+<nav class="flex-1 flex flex-col gap-y-2">
+<a class="flex items-center gap-3 px-3 py-3 text-neutral-400 font-medium hover:text-white hover:bg-neutral-800 transition-colors duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-headline uppercase tracking-tight text-sm">Home</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 text-neutral-400 font-medium hover:text-white hover:bg-neutral-800 transition-colors duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-headline uppercase tracking-tight text-sm">Dashboard</span>
+</a>
+<!-- Active State: Upload -->
+<a class="flex items-center gap-3 px-3 py-3 text-primary font-bold border-r-2 border-primary bg-neutral-900 transition-colors duration-200 rounded-l-lg group" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">cloud_upload</span>
+<span class="font-headline uppercase tracking-tight text-sm">Upload</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-3 text-neutral-400 font-medium hover:text-white hover:bg-neutral-800 transition-colors duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined">person_pin</span>
+<span class="font-headline uppercase tracking-tight text-sm">Profile</span>
+</a>
+</nav>
+<div class="mt-auto px-2">
+<button class="w-full py-3 bg-primary-container text-on-primary-container font-headline font-extrabold uppercase tracking-tighter rounded-full hover:brightness-110 active:scale-95 transition-all">
+                Release Track
+            </button>
+</div>
+</aside>
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] flex justify-between items-center px-8 h-16 z-40 bg-neutral-950/70 backdrop-blur-xl">
+<div class="flex items-center gap-4">
+<h2 class="font-headline font-bold text-lg text-white">Artist Dashboard</h2>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative flex items-center bg-surface-container rounded-full px-4 py-1.5 w-64">
+<span class="material-symbols-outlined text-on-surface-variant text-xl">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm text-on-surface placeholder:text-on-surface-variant w-full ml-2" placeholder="Search tracks..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-neutral-400 hover:text-white active:scale-95 transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-neutral-400 hover:text-white active:scale-95 transition-all">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="Portrait of a modern music artist with dramatic lighting and professional studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBJiBRCE6rZg4kNJiuM3lgJ4FJqdSez82tQ-D9TTYsCNzBhNvmGvR9KQ5aHLUSIqlhAkjT0_pRQY7bx64bYc_lO2T0qpQQ3EIX6Bg68Xu7swye-rEH0lauUmQVyaUnBiTJ02-SbU0hwBh2wKseEMmazlEOSx6xxC6ZixuTWc8jopRUIFo3EOmY4JZQJTJoB07ksufza7-yA11Yj0dTZoBsjq_F9g6oDsLJUWCLB8MLfb-3fN-SJrnNcvPH68WQuanmeH0yuaUpQW0"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-24 px-12 pb-12 min-h-screen">
+<div class="max-w-5xl mx-auto">
+<header class="mb-12">
+<h3 class="font-headline text-5xl font-extrabold tracking-tighter mb-2">Upload Track</h3>
+<p class="text-on-surface-variant font-body max-w-xl">Share your latest sonic creation with the world. Ensure your metadata is accurate for optimal discovery.</p>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+<!-- Left: File Upload Zone -->
+<section class="lg:col-span-5 space-y-6">
+<div class="aspect-square bg-surface-container rounded-xl flex flex-col items-center justify-center border-2 border-dashed border-outline-variant hover:border-primary-container transition-colors cursor-pointer group">
+<div class="w-20 h-20 rounded-full bg-surface-variant flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'FILL' 1;">music_note</span>
+</div>
+<label class="px-8 py-3 bg-primary text-on-primary font-headline font-bold rounded-full mb-3 hover:brightness-110 transition-all cursor-pointer" for="audio_file">
+                            Choose MP3
+                        </label>
+<input accept=".mp3,audio/mpeg" class="hidden" form="upload-track-form" id="audio_file" name="audio_file" required="" type="file"/>
+<p class="text-on-surface-variant text-sm font-label">Drop or choose an MP3. Max size: 20 MB</p>
+</div>
+<div class="hidden bg-surface-container p-6 rounded-xl border border-outline-variant/20" data-upload-file-card>
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant">audio_file</span>
+<div>
+<p class="text-sm font-bold truncate max-w-[220px]" data-upload-file-name>No file selected</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest" data-upload-file-size>0 MB</p>
+</div>
+</div>
+<button class="text-error hover:scale-110 transition-transform" data-upload-clear-audio type="button">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-end">
+<span class="text-[10px] font-headline uppercase font-bold text-primary">Ready to upload</span>
+<span class="text-[10px] font-headline font-bold" data-upload-file-type>MP3</span>
+</div>
+<div class="w-full h-1.5 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full w-full"></div>
+</div>
+</div>
+</div>
+<div class="hidden overflow-hidden rounded-2xl border border-outline-variant/20 bg-surface-container" data-cover-preview-card>
+<div class="aspect-[4/3] bg-surface-container-highest">
+<img alt="Cover preview" class="h-full w-full object-cover" data-cover-preview-image src=""/>
+</div>
+<div class="flex items-center justify-between px-5 py-4">
+<div>
+<p class="text-sm font-bold text-white">Cover preview</p>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant" data-cover-preview-name>No image selected</p>
+</div>
+<button class="text-error hover:scale-110 transition-transform" data-upload-clear-cover type="button">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Right: Form Details -->
+<form action="/artist/upload-track" class="lg:col-span-7 space-y-8" enctype="multipart/form-data" id="upload-track-form" method="POST">
+<div class="space-y-6">
+<!-- Song Title -->
+<div class="space-y-2">
+<label class="text-[10px] font-headline font-bold uppercase tracking-widest text-on-surface-variant ml-1">Song Title</label>
+<input class="w-full bg-surface-container-highest border-none rounded-xl px-4 py-4 text-white focus:ring-2 focus:ring-primary-container transition-all" name="title" placeholder="Enter track title" required="" type="text"/>
+</div>
+<!-- Artist Name -->
+<div class="space-y-2">
+<label class="text-[10px] font-headline font-bold uppercase tracking-widest text-on-surface-variant ml-1">Artist Name</label>
+<div class="relative">
+<input class="w-full bg-surface-variant/50 border-none rounded-xl px-4 py-4 text-on-surface-variant cursor-not-allowed" data-upload-artist-name readonly="" type="text" value="Loading artist..."/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-sm opacity-50">lock</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-6">
+<!-- Genre -->
+<div class="space-y-2">
+<label class="text-[10px] font-headline font-bold uppercase tracking-widest text-on-surface-variant ml-1">Genre</label>
+<select class="w-full bg-surface-container-highest border-none rounded-xl px-4 py-4 text-white focus:ring-2 focus:ring-primary-container transition-all appearance-none" data-upload-genre-select name="genre">
+<option value="">Loading genres...</option>
+</select>
+</div>
+<!-- Date (Decorative for Grid balance) -->
+<div class="space-y-2">
+<label class="text-[10px] font-headline font-bold uppercase tracking-widest text-on-surface-variant ml-1">Release Date</label>
+<input class="w-full bg-surface-container-highest border-none rounded-xl px-4 py-4 text-white focus:ring-2 focus:ring-primary-container transition-all" name="release_date" type="date"/>
+</div>
+</div>
+<!-- Description -->
+<div class="space-y-2">
+<label class="text-[10px] font-headline font-bold uppercase tracking-widest text-on-surface-variant ml-1">Description (Optional)</label>
+<textarea class="w-full bg-surface-container-highest border-none rounded-xl px-4 py-4 text-white focus:ring-2 focus:ring-primary-container transition-all resize-none" name="description" placeholder="Tell the story behind the sound..." rows="4"></textarea>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] font-headline font-bold uppercase tracking-widest text-on-surface-variant ml-1" for="cover_image_file">Cover Image (Optional)</label>
+<input accept="image/png,image/jpeg,image/webp" class="w-full bg-surface-container-highest border-none rounded-xl px-4 py-3 text-white" id="cover_image_file" name="cover_image_file" type="file"/>
+<p class="text-[11px] text-on-surface-variant">JPEG, PNG, or WEBP up to 5 MB.</p>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-4 pt-4">
+<button class="flex-1 py-4 bg-primary text-on-primary font-headline font-extrabold uppercase tracking-tight rounded-full hover:brightness-110 active:scale-95 transition-all" name="intent" type="submit" value="publish">
+                            Upload
+                        </button>
+<button class="px-8 py-4 bg-transparent text-white font-headline font-bold uppercase tracking-tight rounded-full border border-outline-variant hover:bg-surface-variant transition-all" name="intent" type="submit" value="draft">
+                            Save draft
+                        </button>
+</div>
+</form>
+</div>
+<!-- Suggestion Bento (Discovery/Context) -->
+<section class="mt-24 grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="col-span-1 md:col-span-2 bg-gradient-to-br from-surface-container to-surface-dim p-8 rounded-2xl relative overflow-hidden group">
+<div class="relative z-10 max-w-sm">
+<h4 class="font-headline text-2xl font-bold mb-2">Upload Checklist</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">Use the final MP3 master, confirm title and genre, and add optional cover art so the release is ready for public discovery immediately.</p>
+</div>
+<span class="material-symbols-outlined absolute -bottom-4 -right-4 text-[120px] opacity-5 group-hover:scale-110 transition-transform">equalizer</span>
+</div>
+<div class="bg-primary-container/10 border border-primary-container/20 p-8 rounded-2xl flex flex-col justify-between">
+<span class="material-symbols-outlined text-primary text-3xl">verified</span>
+<div>
+<h4 class="font-headline font-bold text-white mb-1">Database-backed release</h4>
+<p class="text-xs text-on-surface-variant">Submitting this form stores the track in MySQL and uploads media into local storage for streaming and downloads.</p>
+</div>
+</div>
+</section>
+</div>
+</main>
+<dialog class="w-full max-w-md rounded-[28px] border border-white/10 bg-[#111111] p-0 text-white backdrop:bg-black/70" data-upload-progress-dialog>
+<div class="p-8">
+<div class="flex items-start justify-between gap-4">
+<div>
+<p class="text-[10px] font-bold uppercase tracking-[0.35em] text-primary">Uploading</p>
+<h3 class="mt-3 text-3xl font-headline font-black tracking-tighter">Sending track to the catalog</h3>
+</div>
+<button class="hidden text-on-surface-variant" data-upload-progress-close type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<p class="mt-4 text-sm leading-6 text-on-surface-variant" data-upload-progress-message>Preparing your release files...</p>
+<div class="mt-8">
+<div class="mb-2 flex items-center justify-between text-xs font-bold uppercase tracking-[0.22em] text-on-surface-variant">
+<span>Progress</span>
+<span data-upload-progress-value>0%</span>
+</div>
+<div class="h-2 overflow-hidden rounded-full bg-surface-variant">
+<div class="h-full w-0 rounded-full bg-primary transition-all" data-upload-progress-bar></div>
+</div>
+</div>
+</div>
+</dialog>
+<!-- Background Decorative Gradient -->
+<div class="fixed top-0 right-0 -z-10 w-[500px] h-[500px] bg-primary/5 blur-[120px] pointer-events-none"></div>
+</body></html>

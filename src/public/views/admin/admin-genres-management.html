@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "background": "#0e0e0e",
+            "tertiary-container": "#0fe3ff",
+            "on-secondary-container": "#e2ffe9",
+            "outline": "#767575",
+            "secondary-fixed-dim": "#6deca8",
+            "on-tertiary-fixed-variant": "#005763",
+            "error-container": "#b92902",
+            "tertiary-fixed-dim": "#00d4ee",
+            "surface-variant": "#262626",
+            "surface-container": "#1a1a1a",
+            "on-tertiary": "#005762",
+            "surface-container-high": "#20201f",
+            "tertiary-fixed": "#0fe3ff",
+            "on-tertiary-fixed": "#003840",
+            "on-surface": "#ffffff",
+            "inverse-primary": "#006e2d",
+            "error": "#ff7351",
+            "on-secondary-fixed": "#00492b",
+            "secondary-container": "#006d42",
+            "primary-fixed": "#72fe8f",
+            "on-primary": "#005f26",
+            "on-surface-variant": "#adaaaa",
+            "on-secondary-fixed-variant": "#006940",
+            "tertiary": "#88ebff",
+            "secondary-fixed": "#7cfbb5",
+            "primary-fixed-dim": "#63ef82",
+            "surface-dim": "#0e0e0e",
+            "on-primary-fixed": "#004a1c",
+            "secondary-dim": "#6deca8",
+            "on-error-container": "#ffd2c8",
+            "surface-container-lowest": "#000000",
+            "tertiary-dim": "#00d4ee",
+            "inverse-on-surface": "#565555",
+            "primary": "#72fe8f",
+            "primary-container": "#1cb853",
+            "on-primary-fixed-variant": "#006a2b",
+            "secondary": "#7cfbb5",
+            "on-primary-container": "#002a0c",
+            "on-tertiary-container": "#004d58",
+            "on-secondary": "#005e39",
+            "surface-bright": "#2c2c2c",
+            "inverse-surface": "#fcf9f8",
+            "surface-tint": "#72fe8f",
+            "primary-dim": "#63ef82",
+            "surface-container-highest": "#262626",
+            "surface": "#0e0e0e",
+            "on-background": "#ffffff",
+            "error-dim": "#d53d18",
+            "surface-container-low": "#131313",
+            "outline-variant": "#484847",
+            "on-error": "#450900"
+          },
+          fontFamily: {
+            "headline": ["Manrope"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body { background-color: #0e0e0e; color: #ffffff; font-family: 'Inter', sans-serif; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    .drag-handle { cursor: grab; }
+    .drag-handle:active { cursor: grabbing; }
+  </style>
+
+<link href="/assets/css/prototype.css" rel="stylesheet"/>
+<link href="/assets/css/app-shell.css" rel="stylesheet"/>
+<script defer="" src="/assets/js/prototype.js"></script>
+<script defer="" src="/assets/js/app-shell.js"></script>
+<script defer="" src="/assets/js/admin.js"></script>
+<link href="/assets/css/sidebar-unified.css" rel="stylesheet"/>
+<script defer="" src="/assets/js/sidebar-unified.js"></script>
+</head>
+<body class="flex min-h-screen overflow-hidden" data-page="admin-genres-management" data-section="admin" data-title="Admin Genres Management">
+<!-- SideNavBar: Authority from JSON -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-[#000000] dark:bg-[#000000] flex flex-col p-6 space-y-8 z-50">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 bg-gradient-to-br from-primary to-primary-container rounded-lg"></div>
+<span class="text-xl font-black tracking-tighter text-white">Local Bongo</span>
+</div>
+<div class="flex flex-col space-y-2 flex-grow">
+<!-- Active state determined by Page Intent: Catalog -->
+<a class="flex items-center space-x-3 px-4 py-3 text-primary font-bold bg-[#262626] rounded-lg transition-all duration-200 scale-[1.02] brightness-110 active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="library_music">library_music</span>
+<span class="font-headline tracking-tight text-sm">Catalog</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 text-[#adaaaa] font-medium hover:bg-[#1a1a1a] hover:text-white transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+<span class="font-headline tracking-tight text-sm">Analytics</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 text-[#adaaaa] font-medium hover:bg-[#1a1a1a] hover:text-white transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="gavel">gavel</span>
+<span class="font-headline tracking-tight text-sm">Moderation</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 text-[#adaaaa] font-medium hover:bg-[#1a1a1a] hover:text-white transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="sell">sell</span>
+<span class="font-headline tracking-tight text-sm">Metadata</span>
+</a>
+<a class="flex items-center space-x-3 px-4 py-3 text-[#adaaaa] font-medium hover:bg-[#1a1a1a] hover:text-white transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-headline tracking-tight text-sm">Settings</span>
+</a>
+</div>
+<div class="pt-6 border-t border-outline-variant/10">
+<button class="w-full bg-gradient-to-br from-primary to-primary-container text-on-primary-container font-bold py-3 rounded-full flex items-center justify-center space-x-2 transition-all duration-200 hover:brightness-110 active:scale-95">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+<span class="font-headline text-sm tracking-tight">Upload Track</span>
+</button>
+<div class="mt-6 flex items-center space-x-3">
+<div class="w-10 h-10 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="professional portrait of a creative administrator in high-end studio lighting with dark aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxgv18nWtFL2xnYeSGAyEwb3hJHQK52oo1GRIksmKEgsWyjnIeBqDh24mVCiqWLFqzQ7Eko3CQELMDbEv4XAXj4AnQNoMk-k5TPfbi3M0UrrRAH2H-tFCHc-wpLbYzGpTYjj5cFeK2Taicui1Ow4xfj0R0Wfs2Kr3e9stkICY3bjEhhi3v7Uu6pscIQqyaWY131rWy1jRjbjVXqwNwLdbZokeCLpTkoWir23TYUAv2-LG2k_aZyDx3EGMFV_QIVZ9z8MFYX3fIAVc"/>
+</div>
+<div class="flex flex-col">
+<span class="text-white text-sm font-bold font-headline tracking-tight">Admin Profile</span>
+<span class="text-on-surface-variant text-[10px] uppercase tracking-widest font-body">Catalog Oversight</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-64 min-h-screen bg-surface flex flex-col relative">
+<!-- TopNavBar: Authority from JSON -->
+<nav class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 bg-[#000000]/70 backdrop-blur-xl flex items-center justify-between px-8 z-40">
+<div class="flex items-center bg-surface-container-highest rounded-full px-4 py-1.5 w-96">
+<span class="material-symbols-outlined text-on-surface-variant text-sm" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-xs text-on-surface w-full font-body placeholder:text-on-surface-variant/50" placeholder="Search taxonomy..." type="text"/>
+</div>
+<div class="flex items-center space-x-6">
+<button class="text-[#adaaaa] hover:text-white transition-colors brightness-125 flex items-center">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-[#adaaaa] hover:text-white transition-colors brightness-125 flex items-center">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</nav>
+<!-- Page Content Section -->
+<div class="pt-24 px-12 pb-12 flex-1">
+<!-- Header Section -->
+<header class="flex justify-between items-end mb-10">
+<div class="max-w-2xl">
+<h1 class="text-5xl font-black font-headline tracking-tighter text-white mb-2 leading-none">Genres Taxonomy</h1>
+<p class="text-on-surface-variant font-body text-sm max-w-lg leading-relaxed">Manage the structural classification of the sonic library. Define parent categories, track distribution, and global visibility flags.</p>
+</div>
+<button class="bg-primary text-on-primary-container px-6 py-2.5 rounded-full font-bold font-headline text-sm flex items-center space-x-2 transition-all hover:scale-102 hover:brightness-110 active:scale-95">
+<span class="material-symbols-outlined text-[18px]" data-icon="add_circle">add_circle</span>
+<span>Add Genre</span>
+</button>
+</header>
+<!-- Warning Banner -->
+<div class="bg-error-container/10 border-l-4 border-error py-4 px-6 mb-8 flex items-center space-x-4">
+<span class="material-symbols-outlined text-error" data-icon="warning">warning</span>
+<span class="text-error text-sm font-medium font-body italic">Deactivating a genre affects all associated tracks. Ensure metadata redirection is configured before deactivation.</span>
+</div>
+<!-- High-Density Table View -->
+<div class="bg-surface-container-low rounded-xl overflow-hidden border-none">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-highest/50 text-on-surface-variant text-[11px] uppercase tracking-[0.1em] font-bold">
+<th class="px-6 py-4 w-12"></th>
+<th class="px-6 py-4">Genre Name</th>
+<th class="px-6 py-4">Track Count</th>
+<th class="px-6 py-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/5 font-body" id="admin-genres-body">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-variant/30 transition-colors group">
+<td class="px-6 py-4">
+<span class="material-symbols-outlined text-on-surface-variant/30 drag-handle group-hover:text-primary transition-colors" data-icon="drag_indicator">drag_indicator</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center space-x-3">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="text-sm font-semibold text-white">Techno (Main)</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs text-on-surface-variant bg-surface-container px-2.5 py-1 rounded-full">14,203 tracks</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end space-x-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors flex items-center" title="Edit">
+<span class="material-symbols-outlined text-[20px]" data-icon="edit_square">edit_square</span>
+</button>
+<button class="text-on-surface-variant hover:text-error transition-colors flex items-center" title="Deactivate">
+<span class="material-symbols-outlined text-[20px]" data-icon="block">block</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-variant/30 transition-colors group">
+<td class="px-6 py-4">
+<span class="material-symbols-outlined text-on-surface-variant/30 drag-handle group-hover:text-primary transition-colors" data-icon="drag_indicator">drag_indicator</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center space-x-3">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="text-sm font-semibold text-white">Deep House</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs text-on-surface-variant bg-surface-container px-2.5 py-1 rounded-full">8,941 tracks</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end space-x-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors flex items-center" title="Edit">
+<span class="material-symbols-outlined text-[20px]" data-icon="edit_square">edit_square</span>
+</button>
+<button class="text-on-surface-variant hover:text-error transition-colors flex items-center" title="Deactivate">
+<span class="material-symbols-outlined text-[20px]" data-icon="block">block</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-variant/30 transition-colors group">
+<td class="px-6 py-4">
+<span class="material-symbols-outlined text-on-surface-variant/30 drag-handle group-hover:text-primary transition-colors" data-icon="drag_indicator">drag_indicator</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center space-x-3">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="text-sm font-semibold text-white">Ambient Textures</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs text-on-surface-variant bg-surface-container px-2.5 py-1 rounded-full">3,110 tracks</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end space-x-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors flex items-center" title="Edit">
+<span class="material-symbols-outlined text-[20px]" data-icon="edit_square">edit_square</span>
+</button>
+<button class="text-on-surface-variant hover:text-error transition-colors flex items-center" title="Deactivate">
+<span class="material-symbols-outlined text-[20px]" data-icon="block">block</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-variant/30 transition-colors group">
+<td class="px-6 py-4">
+<span class="material-symbols-outlined text-on-surface-variant/30 drag-handle group-hover:text-primary transition-colors" data-icon="drag_indicator">drag_indicator</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center space-x-3">
+<div class="w-2 h-2 rounded-full bg-outline-variant"></div>
+<span class="text-sm font-semibold text-on-surface-variant italic">Acid Jazz (Inactive)</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs text-on-surface-variant bg-surface-container px-2.5 py-1 rounded-full">512 tracks</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end space-x-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors flex items-center" title="Edit">
+<span class="material-symbols-outlined text-[20px]" data-icon="edit_square">edit_square</span>
+</button>
+<button class="text-primary hover:text-primary-container transition-colors flex items-center" title="Activate">
+<span class="material-symbols-outlined text-[20px]" data-icon="check_circle">check_circle</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-variant/30 transition-colors group">
+<td class="px-6 py-4">
+<span class="material-symbols-outlined text-on-surface-variant/30 drag-handle group-hover:text-primary transition-colors" data-icon="drag_indicator">drag_indicator</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center space-x-3">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="text-sm font-semibold text-white">Drum &amp; Bass</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs text-on-surface-variant bg-surface-container px-2.5 py-1 rounded-full">5,422 tracks</span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end space-x-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors flex items-center" title="Edit">
+<span class="material-symbols-outlined text-[20px]" data-icon="edit_square">edit_square</span>
+</button>
+<button class="text-on-surface-variant hover:text-error transition-colors flex items-center" title="Deactivate">
+<span class="material-symbols-outlined text-[20px]" data-icon="block">block</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination/Footer -->
+<footer class="mt-8 flex justify-between items-center px-2">
+<span class="text-xs font-body text-on-surface-variant/60">Showing 1 to 5 of 48 genres</span>
+<div class="flex space-x-2">
+<button class="p-2 rounded-lg bg-surface-container text-on-surface-variant hover:text-white transition-all">
+<span class="material-symbols-outlined text-[18px]" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="p-2 rounded-lg bg-surface-container text-on-surface-variant hover:text-white transition-all">
+<span class="material-symbols-outlined text-[18px]" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</footer>
+</div>
+<!-- Background Decorative Element (The Obsidian Gallery Feel) -->
+<div class="absolute -bottom-24 -right-24 w-96 h-96 bg-primary/5 blur-[120px] rounded-full pointer-events-none"></div>
+<div class="absolute top-1/2 left-1/4 w-64 h-64 bg-tertiary/5 blur-[100px] rounded-full pointer-events-none"></div>
+</main>
+</body></html>

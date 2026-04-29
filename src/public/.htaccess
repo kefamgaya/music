@@ -1,0 +1,43 @@
+RewriteEngine On
+
+# Disable leftover WordPress endpoints/routes
+RewriteRule ^wp-admin(?:/.*)?$ - [R=404,L,NC]
+RewriteRule ^wp-content(?:/.*)?$ - [R=404,L,NC]
+RewriteRule ^wp-includes(?:/.*)?$ - [R=404,L,NC]
+RewriteRule ^wp-.*\.php$ - [R=404,L,NC]
+RewriteRule ^xmlrpc\.php$ - [R=404,L,NC]
+RewriteRule ^readme\.html$ - [R=404,L,NC]
+
+# Root -> production homepage
+RewriteRule ^$ /router.php [L,QSA]
+
+# Old homepage URLs -> domain root
+RewriteRule ^home/?$ / [R=301,L]
+RewriteRule ^home-discovery-hub-spotify-style/?$ / [R=301,L]
+
+# Redirect direct endpoint PHP URLs to clean public URLs
+RewriteCond %{THE_REQUEST} \s/+auth/(login|register|request-reset|complete-reset|logout|csrf|reset-code)\.php[?\s] [NC]
+RewriteRule ^auth/(login|register|request-reset|complete-reset|logout|csrf|reset-code)\.php$ /auth/$1 [R=301,L]
+
+RewriteCond %{THE_REQUEST} \s/+artist/(data|upload-track|update-track|save-settings|save-profile)\.php[?\s] [NC]
+RewriteRule ^artist/(data|upload-track|update-track|save-settings|save-profile)\.php$ /artist/$1 [R=301,L]
+
+RewriteCond %{THE_REQUEST} \s/+admin/(data|action|review-action)\.php[?\s] [NC]
+RewriteRule ^admin/(data|action|review-action)\.php$ /admin/$1 [R=301,L]
+
+RewriteCond %{THE_REQUEST} \s/+api/(public-data|stream|download|cover-image|artist-image)\.php[?\s] [NC]
+RewriteRule ^api/(public-data|stream|download|cover-image|artist-image)\.php$ /api/$1 [R=301,L]
+
+# Clean endpoint URLs -> PHP handlers
+RewriteRule ^auth/(login|register|request-reset|complete-reset|logout|csrf|reset-code)/?$ auth/$1.php [L,QSA]
+RewriteRule ^artist/(data|upload-track|update-track|save-settings|save-profile)/?$ artist/$1.php [L,QSA]
+RewriteRule ^admin/(data|action|review-action)/?$ admin/$1.php [L,QSA]
+RewriteRule ^api/(public-data|stream|download|cover-image|artist-image)/?$ api/$1.php [L,QSA]
+
+# Keep real files/directories and PHP endpoints untouched
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Pretty slug URLs -> mapped static screens
+RewriteRule ^([a-z0-9-]+)/?$ /router.php?slug=$1 [L,QSA]

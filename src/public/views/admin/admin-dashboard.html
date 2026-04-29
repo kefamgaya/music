@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary-fixed-variant": "#006940",
+              "primary-fixed-dim": "#63ef82",
+              "surface-container-high": "#20201f",
+              "surface-variant": "#262626",
+              "error": "#ff7351",
+              "on-tertiary-container": "#004d58",
+              "tertiary-container": "#0fe3ff",
+              "on-tertiary": "#005762",
+              "inverse-on-surface": "#565555",
+              "surface-container": "#1a1a1a",
+              "surface-container-highest": "#262626",
+              "on-secondary-fixed": "#00492b",
+              "secondary-fixed": "#7cfbb5",
+              "on-error": "#450900",
+              "surface-container-lowest": "#000000",
+              "on-surface": "#ffffff",
+              "primary-fixed": "#72fe8f",
+              "on-secondary": "#005e39",
+              "surface": "#0e0e0e",
+              "on-tertiary-fixed": "#003840",
+              "secondary-container": "#006d42",
+              "primary-container": "#1cb853",
+              "on-primary": "#005f26",
+              "inverse-surface": "#fcf9f8",
+              "on-secondary-container": "#e2ffe9",
+              "on-background": "#ffffff",
+              "tertiary-fixed-dim": "#00d4ee",
+              "tertiary-fixed": "#0fe3ff",
+              "surface-bright": "#2c2c2c",
+              "primary": "#72fe8f",
+              "outline-variant": "#484847",
+              "secondary": "#7cfbb5",
+              "background": "#0e0e0e",
+              "primary-dim": "#63ef82",
+              "on-error-container": "#ffd2c8",
+              "secondary-dim": "#6deca8",
+              "inverse-primary": "#006e2d",
+              "secondary-fixed-dim": "#6deca8",
+              "tertiary-dim": "#00d4ee",
+              "tertiary": "#88ebff",
+              "on-primary-container": "#002a0c",
+              "error-dim": "#d53d18",
+              "error-container": "#b92902",
+              "outline": "#767575",
+              "on-tertiary-fixed-variant": "#005763",
+              "on-primary-fixed-variant": "#006a2b",
+              "on-primary-fixed": "#004a1c",
+              "surface-tint": "#72fe8f",
+              "surface-dim": "#0e0e0e",
+              "surface-container-low": "#131313",
+              "on-surface-variant": "#adaaaa"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { background-color: #000000; color: #ffffff; font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+
+<link href="/assets/css/prototype.css" rel="stylesheet"/>
+<link href="/assets/css/app-shell.css" rel="stylesheet"/>
+<script defer="" src="/assets/js/prototype.js"></script>
+<script defer="" src="/assets/js/app-shell.js"></script>
+<script defer="" src="/assets/js/admin.js"></script>
+<link href="/assets/css/sidebar-unified.css" rel="stylesheet"/>
+<script defer="" src="/assets/js/sidebar-unified.js"></script>
+</head>
+<body class="flex min-h-screen overflow-x-hidden" data-page="admin-dashboard" data-section="admin" data-title="Admin Dashboard">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-zinc-950 bg-[#0e0e0e] border-r border-white/5 flex flex-col py-8 px-4 font-headline tracking-tight z-50">
+<div class="mb-12 px-2">
+<h1 class="text-xl font-bold tracking-tighter text-white uppercase">Local Bongo</h1>
+<p class="text-xs text-zinc-500 font-medium">Management Suite</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-primary font-bold border-r-2 border-primary hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-zinc-500 hover:text-zinc-300 hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="text-sm">Users</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-zinc-500 hover:text-zinc-300 hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="mic_external_on">mic_external_on</span>
+<span class="text-sm">Artists</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-zinc-500 hover:text-zinc-300 hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="audiotrack">audiotrack</span>
+<span class="text-sm">Tracks</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-zinc-500 hover:text-zinc-300 hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined" data-icon="category">category</span>
+<span class="text-sm">Genres</span>
+</a>
+</nav>
+<div class="mt-auto px-2 flex items-center gap-3 pt-6 border-t border-white/5">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-zinc-800">
+<img alt="System Administrator Profile" class="w-full h-full object-cover" data-alt="Close-up portrait of a professional man in a minimalist office setting with soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEqru-WEVn2GEzLmYLbuoGax9xdWJlZKanIj2bDpXvsuJPJxz8LRWvsgLnD66o9LGKuYg7EwP8qTTEQmvJxKz-oSepLjhYmZy60vBevK0okWzAaSHFXRritmkQAZpxMvojRsaOHcKwPfRNamUcUcr8nK2NHfh-agsHR6KE15Gfe1ZJdHCoBV9Xj9Ki5_41r9Mybx_7XmisduOJ8zEpwJNsTw4WwCo3Iw6sxuBXURhKJ-DT8KFYox5ySgC7y_AlCIPkPFq7V1wgkb8"/>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-white">Admin</span>
+<span class="text-[10px] text-zinc-500 uppercase tracking-widest">Master Access</span>
+</div>
+</div>
+</aside>
+<div class="flex-1 ml-64 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 bg-black/70 backdrop-blur-xl bg-[#0e0e0e] border-b border-white/5 flex items-center justify-between px-8 font-headline text-sm z-40">
+<div class="flex items-center w-96 relative">
+<span class="material-symbols-outlined absolute left-3 text-zinc-500" data-icon="search">search</span>
+<input class="bg-surface-container-highest border-none rounded-full py-1.5 pl-10 pr-4 w-full text-xs text-on-surface focus:ring-1 focus:ring-primary/50 transition-all" placeholder="Search system assets..." type="text"/>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 text-zinc-400">
+<button class="hover:text-white transition-opacity active:opacity-80">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="hover:text-white transition-opacity active:opacity-80">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+<button class="bg-primary hover:brightness-110 text-on-primary-container px-6 py-2 rounded-full font-bold text-xs transition-all active:scale-95">
+                    Admin Panel
+                </button>
+</div>
+</header>
+<!-- Main Content -->
+<main class="mt-16 p-8 flex-1">
+<div class="max-w-[1400px] mx-auto space-y-8">
+<!-- KPI Section -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Registered Artists -->
+<div class="bg-surface-container-low border border-white/5 p-6 rounded-xl flex flex-col justify-between h-32 hover:bg-surface-container transition-colors">
+<div class="flex justify-between items-start">
+<span class="text-xs font-medium text-on-surface-variant uppercase tracking-wider">Registered Artists</span>
+<span class="material-symbols-outlined text-primary" data-icon="group">group</span>
+</div>
+<div class="flex items-baseline gap-3">
+<span class="text-3xl font-extrabold font-headline tracking-tighter" data-admin-kpi="artists">14,282</span>
+<span class="text-[10px] font-bold text-primary bg-primary/10 px-1.5 py-0.5 rounded">+12%</span>
+</div>
+</div>
+<!-- Total Tracks -->
+<div class="bg-surface-container-low border border-white/5 p-6 rounded-xl flex flex-col justify-between h-32 hover:bg-surface-container transition-colors">
+<div class="flex justify-between items-start">
+<span class="text-xs font-medium text-on-surface-variant uppercase tracking-wider">Total Tracks</span>
+<span class="material-symbols-outlined text-tertiary" data-icon="audiotrack">audiotrack</span>
+</div>
+<div class="flex items-baseline gap-3">
+<span class="text-3xl font-extrabold font-headline tracking-tighter" data-admin-kpi="tracks">842,109</span>
+<span class="text-[10px] font-bold text-primary bg-primary/10 px-1.5 py-0.5 rounded">+5.4%</span>
+</div>
+</div>
+<!-- Streams -->
+<div class="bg-surface-container-low border border-white/5 p-6 rounded-xl flex flex-col justify-between h-32 hover:bg-surface-container transition-colors">
+<div class="flex justify-between items-start">
+<span class="text-xs font-medium text-on-surface-variant uppercase tracking-wider">Streams (Period)</span>
+<span class="material-symbols-outlined text-secondary" data-icon="sensors">sensors</span>
+</div>
+<div class="flex items-baseline gap-3">
+<span class="text-3xl font-extrabold font-headline tracking-tighter" data-admin-kpi="streams">4.2M</span>
+<span class="text-[10px] font-bold text-primary bg-primary/10 px-1.5 py-0.5 rounded">+22%</span>
+</div>
+</div>
+<!-- Downloads -->
+<div class="bg-surface-container-low border border-white/5 p-6 rounded-xl flex flex-col justify-between h-32 hover:bg-surface-container transition-colors">
+<div class="flex justify-between items-start">
+<span class="text-xs font-medium text-on-surface-variant uppercase tracking-wider">Downloads (Period)</span>
+<span class="material-symbols-outlined text-error" data-icon="download">download</span>
+</div>
+<div class="flex items-baseline gap-3">
+<span class="text-3xl font-extrabold font-headline tracking-tighter" data-admin-kpi="downloads">124K</span>
+<span class="text-[10px] font-bold text-error bg-error/10 px-1.5 py-0.5 rounded">-1.2%</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+<!-- Recent Uploads Table -->
+<div class="xl:col-span-2 bg-surface-container-low border border-white/5 rounded-xl overflow-hidden">
+<div class="px-6 py-4 border-b border-white/5 flex items-center justify-between">
+<h2 class="font-headline font-bold text-lg tracking-tight">Recent Uploads</h2>
+<button class="text-xs text-primary font-bold hover:underline">View All</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-lowest">
+<tr>
+<th class="px-6 py-3 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Track Title</th>
+<th class="px-6 py-3 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Artist</th>
+<th class="px-6 py-3 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Upload Date</th>
+<th class="px-6 py-3 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant text-right">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/5" id="admin-recent-uploads-body">
+<tr class="hover:bg-white/[0.02] transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-zinc-800 rounded overflow-hidden">
+<img alt="Album Art" class="w-full h-full object-cover" data-alt="Vibrant abstract digital art with neon swirls of green and purple against a dark backdrop" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqiO5eHCfSZJQs7HSmLsqvRvT19Phjc7rAJb3lT_G-gYhQ2KPQEEgmmGBxyLxMKHHGQgS6Khwe_rIQyx3WtJ_PS1_doI8oVJI-oNizKaxS-_FWJAZi-rJgX_Bd8BiI6nw9e-V2p_QkbWY2AhaZb-rtcNYGYA3ahT_BYcC0eInFJq5IMXO6RXnKYyFcr6NTVYbyQdfIeNWbGIVHG-kPJ8Z4tXPoVgmiePShXX5lVOh6ncNlj3QtgfxYdW7VIMmP1_xlflkwn5punlw"/>
+</div>
+<span class="text-sm font-semibold">Neon Void</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-zinc-300">Spectral Flux</td>
+<td class="px-6 py-4 text-xs text-zinc-500">Oct 24, 2023</td>
+<td class="px-6 py-4 text-right">
+<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-primary/10 text-primary uppercase tracking-tighter">Published</span>
+</td>
+</tr>
+<tr class="hover:bg-white/[0.02] transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-zinc-800 rounded overflow-hidden">
+<img alt="Album Art" class="w-full h-full object-cover" data-alt="Moody cinematic shot of a vintage synthesizer in a dimly lit studio with blue ambient lights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_5meEXqIwtsoLtDU5KFcodwcQImJJRy_Ta_YYJQLnbCwCwi8ZJkU1me0Qv_5uQE1nFzpGR3c00b0hmyu373mGqQzYF3P-W0bgYHJt9RCuAS2XZTNOSS3FKBc7uB8yTochSXARRHN8-muUoAOlBCawEIK_MiTYH-72NPhqAaIHHt_IRppADYZ8TEOyK-ZN_Z5REbfbsIMskpuLj5II5R_-TPMc1GMtQ0u-XmBXFblbOnuxK-_e1eZP9A0BFmBVGamlyaDnXkvZnZM"/>
+</div>
+<span class="text-sm font-semibold">Analog Dreams</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-zinc-300">RetroWave Junkie</td>
+<td class="px-6 py-4 text-xs text-zinc-500">Oct 24, 2023</td>
+<td class="px-6 py-4 text-right">
+<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-tertiary/10 text-tertiary uppercase tracking-tighter">Pending</span>
+</td>
+</tr>
+<tr class="hover:bg-white/[0.02] transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-zinc-800 rounded overflow-hidden">
+<img alt="Album Art" class="w-full h-full object-cover" data-alt="Dramatic black and white photograph of a grand concert hall with focus on the stage lights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHMFdMk-eYd4PutsYzAceiJri18fIUTZkK3ogg_vvzL7Hu_uKyPYHUyu8_DA1g1YCVItmfBzlPMc2MkK9hGokuh_uymsV9dmZqJV0_p_JletH7IyF2GImNbM1_o1dFzfQknbKQibLMlF2nJlAIgIKCy5vQvU8urXXr0ejo6wzxXZZB01oPZzR5m09PkjmLlpyW7_iCVfQ6o3Z38pLTqoib-P1Z81OIdevI_INi0nkoij5aFQS8uEDGFRVM6KNDdHJyJ5TfSNnrsl0"/>
+</div>
+<span class="text-sm font-semibold">Starlight Sonata</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-zinc-300">Maestro V</td>
+<td class="px-6 py-4 text-xs text-zinc-500">Oct 23, 2023</td>
+<td class="px-6 py-4 text-right">
+<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-primary/10 text-primary uppercase tracking-tighter">Published</span>
+</td>
+</tr>
+<tr class="hover:bg-white/[0.02] transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-zinc-800 rounded overflow-hidden">
+<img alt="Album Art" class="w-full h-full object-cover" data-alt="Experimental digital illustration of fragmented light prisms in shades of emerald and teal" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzjghmpMxhierfd2BLFb3t3Rgk_Wb_MhS4nD7NnI_69qDD2hSg_pQMMnsqc_qi9W2B0xbVOnNt0KUadmVEFGjPtJm024K_jtxD7597LyN2RMKf0pzGvAEzhPsCx84MOwo0G8n2tJJ0ZpG8IZ4s7T_oDLWGlPpZLkbH7oOsxWkUxiYtX-nvmWOXeQy-q2mQBh5_FS_biD5XNIsIHSbBjW1y0QZvRSIAY-2Ht2M3yU-J68bTdSoaSafEqfSfikO9LhBp2QGtMjZTato"/>
+</div>
+<span class="text-sm font-semibold">Gitch Garden</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-zinc-300">Data Corrupt</td>
+<td class="px-6 py-4 text-xs text-zinc-500">Oct 22, 2023</td>
+<td class="px-6 py-4 text-right">
+<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-error/10 text-error uppercase tracking-tighter">Flagged</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Moderation Sidebar -->
+<div class="space-y-6">
+<div class="bg-surface-container-low border border-white/5 rounded-xl p-6">
+<h3 class="font-headline font-bold text-lg mb-6">Moderation Queue</h3>
+<div class="space-y-4">
+<div class="bg-surface-container-highest rounded-lg p-4 flex items-center justify-between border-l-4 border-error">
+<div>
+<p class="text-[10px] font-bold text-error uppercase tracking-wider mb-1">Copyright Flags</p>
+<p class="text-2xl font-extrabold font-headline">42</p>
+</div>
+<span class="material-symbols-outlined text-error/30 text-4xl" data-icon="report">report</span>
+</div>
+<div class="bg-surface-container-highest rounded-lg p-4 flex items-center justify-between border-l-4 border-tertiary">
+<div>
+<p class="text-[10px] font-bold text-tertiary uppercase tracking-wider mb-1">Pending Review</p>
+<p class="text-2xl font-extrabold font-headline">128</p>
+</div>
+<span class="material-symbols-outlined text-tertiary/30 text-4xl" data-icon="pending_actions">pending_actions</span>
+</div>
+</div>
+<a class="mt-8 flex items-center justify-between group bg-white/5 p-4 rounded-lg hover:bg-white/10 transition-all" href="#">
+<span class="text-sm font-bold">Open Moderation Center</span>
+<span class="material-symbols-outlined text-primary group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+<!-- System Health / Quick Stats -->
+<div class="bg-primary/5 border border-primary/20 rounded-xl p-6">
+<div class="flex items-center gap-2 mb-4">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="text-xs font-bold uppercase tracking-widest text-primary">System Online</span>
+</div>
+<p class="text-sm text-on-surface-variant mb-4 leading-relaxed">
+                                Server loads are optimal. Storage capacity is at 64%. Next scheduled maintenance in 12 days.
+                            </p>
+<div class="h-1 bg-white/10 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-2/3"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bento Style Secondary Row -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="md:col-span-1 bg-surface-container-low border border-white/5 rounded-xl p-6 relative overflow-hidden group">
+<div class="relative z-10">
+<h4 class="font-headline font-bold mb-1">Artist Spotlight</h4>
+<p class="text-xs text-zinc-500 mb-4">Fastest growing artist this week</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden">
+<img alt="Artist Profile" class="w-full h-full object-cover" data-alt="Portrait of a young expressive artist with headphones, colorful background lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGcE6gsj6MKtIkpOWJz2WHU3jua5fXlgpliv0feqqbkLk6qSQLjc1m68lV-UQUmG3UC5unxUPj6BA5bJ3IebE_tQ24d4WeHrmMtCPkDvJh_LoJzpLxcMViQVZwftC8jZJTF9K0WEiHyNRW6PSjOnb9JgsyuxE6E0gycA3xUAhEuwq9y6XLKWwBFD6WsKGJo_58uqU0sObq00V0E2qqzYPr8C_2TBM-VwZgp7HLgBRohB6Kr-XZuFgTanc7uHaDNxlaTRHlepqCNGU"/>
+</div>
+<div>
+<p class="font-bold">LUNA RAYS</p>
+<p class="text-[10px] text-primary">+450% reach</p>
+</div>
+</div>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-5 group-hover:opacity-10 transition-opacity">
+<span class="material-symbols-outlined text-9xl" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<div class="md:col-span-2 bg-surface-container-low border border-white/5 rounded-xl p-6 flex flex-col justify-center bg-gradient-to-br from-surface-container-low to-surface-container-highest">
+<div class="flex items-center justify-between">
+<div>
+<h4 class="font-headline font-bold text-lg mb-1">Global Traffic Density</h4>
+<p class="text-sm text-zinc-500">Live stream monitoring via primary nodes</p>
+</div>
+<div class="flex -space-x-3">
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-zinc-800 flex items-center justify-center text-[10px] font-bold">NA</div>
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-zinc-800 flex items-center justify-center text-[10px] font-bold">EU</div>
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-zinc-800 flex items-center justify-center text-[10px] font-bold">AS</div>
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-zinc-700 flex items-center justify-center text-[10px] font-bold">+2</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

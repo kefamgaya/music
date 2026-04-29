@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Trending - Local Bongo</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "surface-container-lowest": "#000000",
+                "surface-container": "#1a1a1a",
+                "inverse-surface": "#fcf9f8",
+                "tertiary": "#88ebff",
+                "secondary": "#7cfbb5",
+                "primary-container": "#1cb853",
+                "inverse-on-surface": "#565555",
+                "on-error-container": "#ffd2c8",
+                "surface-bright": "#2c2c2c",
+                "on-secondary-container": "#e2ffe9",
+                "on-surface-variant": "#adaaaa",
+                "secondary-fixed-dim": "#6deca8",
+                "error-container": "#b92902",
+                "secondary-fixed": "#7cfbb5",
+                "surface-container-highest": "#262626",
+                "surface-variant": "#262626",
+                "background": "#0e0e0e",
+                "surface-tint": "#72fe8f",
+                "on-surface": "#ffffff",
+                "tertiary-fixed": "#0fe3ff",
+                "tertiary-container": "#0fe3ff",
+                "on-background": "#ffffff",
+                "inverse-primary": "#006e2d",
+                "error": "#ff7351",
+                "on-primary-container": "#002a0c",
+                "surface": "#0e0e0e",
+                "on-primary": "#005f26",
+                "tertiary-dim": "#00d4ee",
+                "primary-dim": "#63ef82",
+                "outline": "#767575",
+                "on-secondary-fixed": "#00492b",
+                "on-tertiary-container": "#004d58",
+                "on-tertiary": "#005762",
+                "primary": "#72fe8f",
+                "surface-dim": "#0e0e0e",
+                "primary-fixed-dim": "#63ef82",
+                "outline-variant": "#484847",
+                "on-primary-fixed-variant": "#006a2b",
+                "secondary-dim": "#6deca8",
+                "on-tertiary-fixed-variant": "#005763",
+                "on-secondary-fixed-variant": "#006940",
+                "on-error": "#450900",
+                "surface-container-high": "#20201f",
+                "on-secondary": "#005e39",
+                "secondary-container": "#006d42",
+                "error-dim": "#d53d18",
+                "surface-container-low": "#131313",
+                "primary-fixed": "#72fe8f",
+                "tertiary-fixed-dim": "#00d4ee",
+                "on-tertiary-fixed": "#003840",
+                "on-primary-fixed": "#004a1c"
+              },
+              fontFamily: {
+                "headline": ["Manrope"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0e0e0e;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #262626;
+            border-radius: 10px;
+        }
+    </style>
+
+<link href="/assets/css/prototype.css" rel="stylesheet"/>
+<link href="/assets/css/app-shell.css" rel="stylesheet"/>
+<script defer="" src="/assets/js/prototype.js"></script>
+<script defer="" src="/assets/js/app-shell.js"></script>
+<script defer="" src="/assets/js/public-pages.js"></script>
+<link href="/assets/css/sidebar-unified.css" rel="stylesheet"/>
+<script defer="" src="/assets/js/sidebar-unified.js"></script>
+</head>
+<body class="bg-surface-container-lowest text-on-surface custom-scrollbar overflow-x-hidden" data-page="trending-tracks" data-section="discovery" data-title="Trending Tracks">
+<!-- TopNavBar -->
+<header class="bg-black/70 backdrop-blur-xl sticky top-0 w-full z-50 flex justify-between items-center px-8 h-16">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-primary font-headline">Local Bongo</span>
+<nav class="hidden md:flex gap-6">
+<a class="text-white font-bold border-b-2 border-primary pb-1 font-headline" href="#">Trending</a>
+<a class="text-[#adaaaa] hover:text-white transition-colors font-headline" href="#">New Releases</a>
+<a class="text-[#adaaaa] hover:text-white transition-colors font-headline" href="#">Popular</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-white transition-all cursor-pointer">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-white transition-all cursor-pointer">settings</span>
+<div class="w-8 h-8 rounded-full bg-surface-container overflow-hidden ring-1 ring-white/10">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="close-up portrait of a creative individual with stylish glasses in moody neon lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwI3VYY9e8qh0REOhIUfFWwRVRZQqJazwgSDJ3lYkrNIeE3oAF0pu7YKHUAC1noGFX8rBsSbEsigdBrz_RkZqkohuGzSFfc1KhP6mQBngMyIpvYLoHQBCgeXCRb_ZIUgXY5WueoAHNQbSlDMCAUMKCtH7DIG29whAUTc_t7UdhVmtd2rV7GlobH5noJwqaILUKQuHu1d3qrT4IO-bF38oaBxLX8VsfyzPQKRxiRqvagwV5MWNwOS8SjVIIBTBRv-H91pJvtje9IJk"/>
+</div>
+</div>
+</header>
+<div class="flex min-h-screen">
+<!-- SideNavBar (Persistent on Desktop) -->
+<aside class="hidden md:flex h-screen w-64 fixed left-0 top-0 flex-col p-6 gap-4 bg-[#0e0e0e] z-40 pt-24">
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-4 p-3 text-[#adaaaa] hover:text-white hover:bg-[#262626] rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-body text-sm">Home</span>
+</a>
+<a class="flex items-center gap-4 p-3 text-[#adaaaa] hover:text-white hover:bg-[#262626] rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">library_music</span>
+<span class="font-body text-sm">Library</span>
+</a>
+<a class="flex items-center gap-4 p-3 text-[#adaaaa] hover:text-white hover:bg-[#262626] rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="font-body text-sm">Liked Songs</span>
+</a>
+<a class="flex items-center gap-4 p-3 text-[#adaaaa] hover:text-white hover:bg-[#262626] rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-body text-sm">Artists</span>
+</a>
+<a class="flex items-center gap-4 p-3 text-[#adaaaa] hover:text-white hover:bg-[#262626] rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined">album</span>
+<span class="font-body text-sm">Albums</span>
+</a>
+</div>
+<div class="mt-auto">
+<button class="w-full py-3 bg-primary text-on-primary-container font-bold rounded-full transition-transform active:scale-95 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg">add</span>
+                    Create Playlist
+                </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 pb-24">
+<!-- Trending Hero Section -->
+<section class="px-8 pt-12 pb-8">
+<div class="max-w-6xl mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+<div>
+<h1 class="text-6xl font-black tracking-tighter font-headline mb-2 text-white">Trending</h1>
+<p class="text-on-surface-variant font-body text-lg">Based on streams and downloads.</p>
+</div>
+<!-- Time Filter Chips -->
+<div class="flex gap-2">
+<button class="px-6 py-2 rounded-full bg-primary text-on-primary-container font-bold text-sm transition-all">Today</button>
+<button class="px-6 py-2 rounded-full bg-surface-container text-on-surface-variant hover:text-white font-bold text-sm transition-all">This Week</button>
+<button class="px-6 py-2 rounded-full bg-surface-container text-on-surface-variant hover:text-white font-bold text-sm transition-all">All Time</button>
+</div>
+</div>
+<!-- Ranked List Header -->
+<div class="grid grid-cols-[48px_64px_1fr_200px_48px] gap-4 px-4 py-3 text-xs font-bold uppercase tracking-widest text-on-surface-variant border-b border-white/5 mb-2">
+<span>#</span>
+<span></span>
+<span>Track Details</span>
+<span class="text-right">Stats</span>
+<span></span>
+</div>
+<!-- Ranked List (1-20) -->
+<div class="flex flex-col">
+<!-- Row 1 -->
+<div class="grid grid-cols-[48px_64px_1fr_200px_48px] gap-4 px-4 py-4 items-center group hover:bg-white/5 transition-colors border-b border-white/5">
+<span class="text-lg font-black text-primary font-headline">1</span>
+<div class="w-12 h-12 rounded-sm overflow-hidden bg-surface-container">
+<img alt="Track Art" class="w-full h-full object-cover" data-alt="album cover featuring abstract liquid chrome shapes against a dark velvet background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDs_kJyEaXEGqVvwqu2HVNBqZY6MqFFm5sYwr6PMgzsiQ1XEVPooQ6nBh3wdmfIzTdKmDoY2RzWMQJuM0WuQTvf0Dm-tIYFqLlRWGrig816CqHI83o5XTrmN9T6b8gjO_iqO-KMs14VPUDIg9BfMzANpLxfcety8O0IGWYT6aDj9C1ot2EcaXAv93Md3xD7oXAuYzkgHP-rlr87gvt8ng-9trFMm3mDNQo8Mq07-SurVlHv46Z9KAhUFAwVGbsLdmElzSxG7LXjsNc"/>
+</div>
+<div class="flex flex-col">
+<span class="font-bold text-white text-base truncate">Ethereal Pulse</span>
+<span class="text-on-surface-variant text-sm truncate">Lumina Ray</span>
+</div>
+<div class="flex flex-col items-end text-xs text-on-surface-variant gap-1">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">play_arrow</span>
+<span>2.4M streams</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">download</span>
+<span>540K downloads</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-white transition-colors cursor-pointer">chevron_right</span>
+</div>
+<!-- Row 2 -->
+<div class="grid grid-cols-[48px_64px_1fr_200px_48px] gap-4 px-4 py-4 items-center group hover:bg-white/5 transition-colors border-b border-white/5">
+<span class="text-lg font-black text-white font-headline">2</span>
+<div class="w-12 h-12 rounded-sm overflow-hidden bg-surface-container">
+<img alt="Track Art" class="w-full h-full object-cover" data-alt="cinematic photography of a single glowing neon light tube in a dark minimalist room" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmAm14cWANZ8egCAF4NA1SbN2BYtoNeaXrsfgVjq9nU2Ez7GN63i91_q-ebvsa9OzwX5P9kMgK-vy7P2cR5-G1tLNFhAjl6NjN3arGEuig31jpbpfxvbHFmLNlA7PrQcZ9fe625RmFyBWUss6ncv27W1PRF0AP6RxJK3FHcQdyrkqP-HAI_i6MIf3GzS75xNUG5fXcmQJlmedyPdvPywOuL7Lsn4boo07tdcMRVPSx0iuM1JCc6Ng_QVxCiQcWExuBus_23NxZKug"/>
+</div>
+<div class="flex flex-col">
+<span class="font-bold text-white text-base truncate">Void Echo</span>
+<span class="text-on-surface-variant text-sm truncate">The Monolith</span>
+</div>
+<div class="flex flex-col items-end text-xs text-on-surface-variant gap-1">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">play_arrow</span>
+<span>1.9M streams</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">download</span>
+<span>310K downloads</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-white transition-colors cursor-pointer">chevron_right</span>
+</div>
+<!-- Row 3 -->
+<div class="grid grid-cols-[48px_64px_1fr_200px_48px] gap-4 px-4 py-4 items-center group hover:bg-white/5 transition-colors border-b border-white/5">
+<span class="text-lg font-black text-white font-headline">3</span>
+<div class="w-12 h-12 rounded-sm overflow-hidden bg-surface-container">
+<img alt="Track Art" class="w-full h-full object-cover" data-alt="digital art of deep blue waves with crystal-like geometric patterns" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYx-3dRdgHOvNSPhZ5_CKydDX8N3w8BROE8qPmmBOXmcgFygIUVRVn1vqhd2KgiZNk8VvemECLKo7OscJxNZFAc-osU8U3tG7mtMIp1mEfjUt4URe3HlN7zjQVXYU-Hy-Xq_EQJgCRzbCys0d4_vgL09nhZYfIw41lBdxjW5rQgVcmtqPhPhtS0XXTG9rbYxloMPfbegxXPwiuIrSQFtwteEjeeFa0zUjYOH_NXiUpoMQFkH4PN3eSYv23eg7Zdiwub6FG6TFF4Z0"/>
+</div>
+<div class="flex flex-col">
+<span class="font-bold text-white text-base truncate">Subzero Flow</span>
+<span class="text-on-surface-variant text-sm truncate">Crystal Logic</span>
+</div>
+<div class="flex flex-col items-end text-xs text-on-surface-variant gap-1">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">play_arrow</span>
+<span>1.5M streams</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">download</span>
+<span>280K downloads</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-white transition-colors cursor-pointer">chevron_right</span>
+</div>
+<!-- Repeated for 4-10 (Simplified for Demo, but follows UI pattern) -->
+<div class="grid grid-cols-[48px_64px_1fr_200px_48px] gap-4 px-4 py-4 items-center group hover:bg-white/5 transition-colors border-b border-white/5">
+<span class="text-lg font-black text-white font-headline opacity-50">4</span>
+<div class="w-12 h-12 rounded-sm overflow-hidden bg-surface-container">
+<img alt="Track Art" class="w-full h-full object-cover" data-alt="minimalist black and white photo of a brutalist architecture facade" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwrKWx6bt2E7u_xo1LArgG_N-7hDyVRtLWC3jUBrEYATM3uqazdYnmOcQTtLSgHPLaTbPdjJ4XK0N47xnjbdCqv1VoABPVJmE8zau4jH62jSoJryGORvS6rKgx6yKp_azW6Dj7rwxC3nUzP6Usbsp6p0dgLK82F8jdRLec5gBavabWaHmgL6EX9fumYC-44hbWxF6rkx7ucIO3VHrf6-UUgSgDb6pQTWqg3F5NqlLRu09JgjD5ZoMSxbduYxHZK5rGqUBXKCpIhq4"/>
+</div>
+<div class="flex flex-col">
+<span class="font-bold text-white text-base truncate">Brutalist Dreams</span>
+<span class="text-on-surface-variant text-sm truncate">Static Flux</span>
+</div>
+<div class="flex flex-col items-end text-xs text-on-surface-variant gap-1">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">play_arrow</span>
+<span>1.2M streams</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">download</span>
+<span>190K downloads</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-white transition-colors cursor-pointer">chevron_right</span>
+</div>
+<!-- Row 5 -->
+<div class="grid grid-cols-[48px_64px_1fr_200px_48px] gap-4 px-4 py-4 items-center group hover:bg-white/5 transition-colors border-b border-white/5">
+<span class="text-lg font-black text-white font-headline opacity-50">5</span>
+<div class="w-12 h-12 rounded-sm overflow-hidden bg-surface-container">
+<img alt="Track Art" class="w-full h-full object-cover" data-alt="vibrant abstract explosion of emerald green and gold paint in water" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxB_yORT1cZvqUA8drqxibuJO8j9m60ugCBPyRxiQoW4ULwUhMvdOQ8RCfJnaOdPCimU6GARAUWCyspI1vYw8SPGYAKwrhEP1DDer6h4VUntHD1Nv5wsXeMcC_2HZ0KpcFmFLlS4X-fSf_HliqbfWmOUKKBBsykeXSwDqyTHYgFP6Vit2uD-uAz-t3A7gmwsiTSJ8D_l0BgNffdQL73gLKb6BJqjejEhif9_13yNCIZ81-K_S1CtUs09YdQvxyb3Gl8Qk0TCwalxA"/>
+</div>
+<div class="flex flex-col">
+<span class="font-bold text-white text-base truncate">Neon Rainforest</span>
+<span class="text-on-surface-variant text-sm truncate">Bio Rhythm</span>
+</div>
+<div class="flex flex-col items-end text-xs text-on-surface-variant gap-1">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">play_arrow</span>
+<span>980K streams</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">download</span>
+<span>110K downloads</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-white transition-colors cursor-pointer">chevron_right</span>
+</div>
+<!-- Continued to 20... (Generating a subset for layout) -->
+<div class="py-8 text-center">
+<button class="text-sm font-bold text-on-surface-variant hover:text-white transition-all uppercase tracking-widest">Load More (15 remaining)</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- BottomNavBar (Persistent Player & Nav) -->
+<footer class="fixed bottom-0 w-full h-20 z-50 bg-[#131313]/90 backdrop-blur-2xl flex justify-between items-center px-10 border-t border-white/5">
+<!-- Current Playback Info (Shared Space) -->
+<div class="hidden md:flex items-center gap-4 w-1/3">
+<div class="w-12 h-12 rounded bg-surface-container overflow-hidden">
+<img alt="Current Track" class="w-full h-full object-cover" data-alt="macro close-up of a vinyl record needle on a green colored disc" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9Y5i7a5CujBFFrp8_91nHPU-h7E7qL1TZYUzCUKFYKNjwSZLPwWdNX9lRVqqECYX9o25nUELLx6vQGKXuG19C41IZmlBD4GBnH8m-S4-6jmTv2v4ZMl_Aetx8CySqHWrllXjy_sGGxXteU3fM7RmiwCqCLvfrDuSb4wvkHvMHzmO1qQG8eMCEl33paoLb6FJOV-EYjexYyWdKs9m0IcCo0SzAV1upWQQF8MO41QF9ghnqV0f60JBrHUELaxd6sGb3IZG_ftqRBJs"/>
+</div>
+<div class="flex flex-col">
+<span class="text-white text-sm font-bold font-body">Ethereal Pulse</span>
+<span class="text-on-surface-variant text-xs font-body">Lumina Ray</span>
+</div>
+<span class="material-symbols-outlined text-primary ml-2 cursor-pointer" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<!-- Navigation / Controls -->
+<div class="flex flex-1 justify-center items-center gap-8">
+<div class="flex flex-col items-center group cursor-pointer">
+<span class="material-symbols-outlined text-[#adaaaa] group-hover:text-white transition-colors">play_circle</span>
+<span class="text-[10px] text-[#adaaaa] group-hover:text-white font-body">Playing</span>
+</div>
+<div class="flex flex-col items-center group cursor-pointer">
+<span class="material-symbols-outlined text-[#adaaaa] group-hover:text-white transition-colors">skip_next</span>
+<span class="text-[10px] text-[#adaaaa] group-hover:text-white font-body">Next</span>
+</div>
+<div class="flex flex-col items-center group cursor-pointer text-primary scale-110">
+<span class="material-symbols-outlined">queue_music</span>
+<span class="text-[10px] font-body">Queue</span>
+</div>
+<div class="flex flex-col items-center group cursor-pointer">
+<span class="material-symbols-outlined text-[#adaaaa] group-hover:text-white transition-colors">devices</span>
+<span class="text-[10px] text-[#adaaaa] group-hover:text-white font-body">Devices</span>
+</div>
+</div>
+<!-- Volume/Extras (Shared Space) -->
+<div class="hidden md:flex items-center justify-end gap-4 w-1/3">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">volume_up</span>
+<div class="w-24 h-1 bg-surface-variant rounded-full relative">
+<div class="absolute top-0 left-0 w-2/3 h-full bg-primary rounded-full"></div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-lg">fullscreen</span>
+</div>
+</footer>
+</body></html>

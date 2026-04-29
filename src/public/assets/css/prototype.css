@@ -1,0 +1,45 @@
+:root {
+  --bg: #0e0e0e;
+  --surface: #1a1a1a;
+  --surface-strong: #262626;
+  --text: #ffffff;
+  --text-muted: #adaaaa;
+  --primary: #72fe8f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: radial-gradient(circle at 10% 10%, #1d1d1d 0%, var(--bg) 45%, #050505 100%);
+  color: var(--text);
+}
+
+a,
+button {
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+a:hover,
+button:hover {
+  opacity: 0.92;
+}
+
+button:active,
+a:active {
+  transform: translateY(1px);
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}

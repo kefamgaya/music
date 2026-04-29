@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#72fe8f",
+            "on-tertiary": "#005762",
+            "on-error": "#450900",
+            "on-secondary-container": "#e2ffe9",
+            "inverse-surface": "#fcf9f8",
+            "on-background": "#ffffff",
+            "secondary": "#7cfbb5",
+            "tertiary-dim": "#00d4ee",
+            "inverse-primary": "#006e2d",
+            "tertiary-container": "#0fe3ff",
+            "primary-fixed-dim": "#63ef82",
+            "secondary-fixed": "#7cfbb5",
+            "primary-container": "#1cb853",
+            "on-primary": "#005f26",
+            "tertiary-fixed": "#0fe3ff",
+            "background": "#0e0e0e",
+            "surface-variant": "#262626",
+            "on-tertiary-container": "#004d58",
+            "surface-container-low": "#131313",
+            "surface-container-high": "#20201f",
+            "surface-tint": "#72fe8f",
+            "error": "#ff7351",
+            "tertiary": "#88ebff",
+            "on-secondary": "#005e39",
+            "on-tertiary-fixed-variant": "#005763",
+            "on-primary-fixed": "#004a1c",
+            "on-tertiary-fixed": "#003840",
+            "secondary-container": "#006d42",
+            "tertiary-fixed-dim": "#00d4ee",
+            "on-primary-container": "#002a0c",
+            "primary-dim": "#63ef82",
+            "surface-container-highest": "#262626",
+            "surface-bright": "#2c2c2c",
+            "on-surface": "#ffffff",
+            "error-container": "#b92902",
+            "on-secondary-fixed-variant": "#006940",
+            "outline": "#767575",
+            "inverse-on-surface": "#565555",
+            "primary-fixed": "#72fe8f",
+            "on-primary-fixed-variant": "#006a2b",
+            "surface": "#0e0e0e",
+            "error-dim": "#d53d18",
+            "on-error-container": "#ffd2c8",
+            "secondary-fixed-dim": "#6deca8",
+            "outline-variant": "#484847",
+            "surface-dim": "#0e0e0e",
+            "surface-container-lowest": "#000000",
+            "surface-container": "#1a1a1a",
+            "on-surface-variant": "#adaaaa",
+            "secondary-dim": "#6deca8",
+            "on-secondary-fixed": "#00492b"
+          },
+          fontFamily: {
+            "headline": ["Manrope"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    body {
+      background-color: #0e0e0e;
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+
+<link href="/assets/css/prototype.css" rel="stylesheet"/>
+<link href="/assets/css/app-shell.css" rel="stylesheet"/>
+<script defer="" src="/assets/js/prototype.js"></script>
+<script defer="" src="/assets/js/app-shell.js"></script>
+<script defer="" src="/assets/js/artist.js"></script>
+<link href="/assets/css/sidebar-unified.css" rel="stylesheet"/>
+<script defer="" src="/assets/js/sidebar-unified.js"></script>
+</head>
+<body class="flex min-h-screen" data-page="my-tracks-manage" data-section="artist" data-title="My Tracks (Manage)">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-zinc-950/70 backdrop-blur-xl flex flex-col h-full p-6 border-r border-zinc-800/10 z-50">
+<div class="mb-10">
+<h1 class="text-xl font-black tracking-tighter text-white uppercase font-headline">Local Bongo</h1>
+<p class="text-xs font-label text-on-surface-variant tracking-widest mt-1">Artist Suite</p>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 text-zinc-400 font-medium hover:bg-zinc-800/30 hover:text-white transition-all duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined group-active:scale-95 transition-transform" data-icon="home">home</span>
+<span class="font-headline tracking-tight">Home</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white font-bold bg-zinc-800/50 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-primary" data-icon="dashboard">dashboard</span>
+<span class="font-headline tracking-tight">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-zinc-400 font-medium hover:bg-zinc-800/30 hover:text-white transition-all duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined group-active:scale-95 transition-transform" data-icon="upload">upload</span>
+<span class="font-headline tracking-tight">Upload</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-zinc-400 font-medium hover:bg-zinc-800/30 hover:text-white transition-all duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined group-active:scale-95 transition-transform" data-icon="person">person</span>
+<span class="font-headline tracking-tight">Profile</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-zinc-800/20">
+<div class="flex items-center gap-3 px-2">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden">
+<img alt="User profile" data-alt="close-up portrait of a music artist with neon green lighting accentuating their profile in a dark studio setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3g34ES2tT_g7v6Z7R5Vz2W8RTI2TAbddm1q26pE4hjSB1XmUEDWDiE4BgfW9FlbLznrX4Nuk64UJjzK782dF4OZ74AAET0guPuQNjiPgHKADOQl3GIaB9RnQzPU5rzu4CIX4ASKz_PWK7ZwiOwdjLDD47QN8aRfubM_NPy0RbIOkVwxCUOeM3iPTb0S7Hy03MG28BkF2zPPn9Zhb-TBYiVPBPWqD44vzubIFANaQbhSeVPgjxj7gcfLXRtXOd3Fb-E3lvoMhIMu4"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-bold truncate">Alex Monolith</p>
+<p class="text-xs text-on-surface-variant truncate">Pro Artist</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 ml-64 min-h-screen bg-surface-container-lowest">
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] z-40 bg-zinc-950/70 backdrop-blur-xl flex justify-between items-center px-8 h-16 ml-64">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="w-full bg-surface-container-highest border-none rounded-full py-2 pl-10 pr-4 text-sm focus:ring-1 focus:ring-primary/30 transition-all font-body" placeholder="Search your catalog..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 text-zinc-400">
+<button class="material-symbols-outlined hover:text-white transition-colors opacity-80 hover:opacity-100" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined hover:text-white transition-colors opacity-80 hover:opacity-100" data-icon="settings">settings</button>
+</div>
+<button class="bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-bold text-sm hover:brightness-110 transition-all active:scale-95">Upgrade</button>
+</div>
+</header>
+<!-- Page Content -->
+<div class="pt-24 px-12 pb-12">
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-12">
+<div>
+<h2 class="text-6xl font-headline font-black tracking-tighter text-white uppercase">My Tracks</h2>
+<p class="text-on-surface-variant font-label mt-2 tracking-wide">Manage your global discography and release statuses.</p>
+</div>
+<a class="bg-gradient-to-br from-primary to-primary-container text-on-primary-container px-8 py-4 rounded-full font-headline font-extrabold text-sm flex items-center gap-2 hover:brightness-110 hover:scale-[1.02] active:scale-95 transition-all" href="/upload-track">
+<span class="material-symbols-outlined text-lg" data-icon="add_circle">add_circle</span>
+          Upload new track
+        </a>
+</div>
+<!-- Tracks Table Layout (No Shadow, No Borders except dividers) -->
+<div class="bg-transparent">
+<!-- Table Header -->
+<div class="grid grid-cols-[80px_1fr_150px_120px_120px_60px] gap-4 px-6 py-4 text-xs font-label uppercase tracking-[0.2em] text-on-surface-variant/60">
+<div>Artwork</div>
+<div>Track details</div>
+<div>Status</div>
+<div class="text-right">Streams</div>
+<div class="text-right">Downloads</div>
+<div></div>
+</div>
+<!-- Track List -->
+<div class="divide-y divide-surface-variant/50" data-tracks-list="true">
+<!-- Row 1 -->
+<div class="grid grid-cols-[80px_1fr_150px_120px_120px_60px] gap-4 px-6 py-6 items-center hover:bg-surface-container transition-colors group">
+<div class="w-14 h-14 rounded-lg bg-surface-container-high overflow-hidden">
+<img alt="Track Artwork" class="w-full h-full object-cover" data-alt="Abstract vibrant geometric shapes with neon green and deep black textures, cinematic lighting, 8k resolution" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9FMH1j6Rj6JQ1l6R8usutvuOG0ItuCYm8QN18i1sAp-lMF9vtmaBug0b8IGDUCDpLPGpOmzrceimeTatjl3BrLBwOclCYVmGEzTgxrZ5a1K7Kpx6cI1Jp_NN3f3Eft2nlNDSZnOVJlsWxnBRF3igHb9E7eTCwr5-gr9ujyqFzGvud-5JA7ULjpncnE2hhHyP_UkwlhOh4Io3kT9CreTaWtA5RYkVix-EK9rr9XQDUcIZJcNaddLbycFwmzJHqSZB5pehrHCI6wNI"/>
+</div>
+<div>
+<p class="font-headline font-bold text-white text-lg tracking-tight">Obsidian Pulse</p>
+<p class="text-xs text-on-surface-variant font-label">Electro / Dark Synth</p>
+</div>
+<div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-bold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                Published
+              </span>
+</div>
+<div class="text-right font-headline font-bold text-white tabular-nums">1,284,092</div>
+<div class="text-right font-headline font-bold text-on-surface-variant tabular-nums">42,103</div>
+<div class="text-right">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-white transition-colors" data-icon="more_vert">more_vert</button>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="grid grid-cols-[80px_1fr_150px_120px_120px_60px] gap-4 px-6 py-6 items-center hover:bg-surface-container transition-colors group">
+<div class="w-14 h-14 rounded-lg bg-surface-container-high overflow-hidden">
+<img alt="Track Artwork" class="w-full h-full object-cover" data-alt="Atmospheric photography of a grand piano in a dark, foggy room with a single spotlight hitting the keys" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdXqLrtLA17JdxCoJocNrVSqtHXQeSGy85_Whj7pnHekShC3UoW1DCiEvdDcXI1_OWmmdmtKZUAbTO_QFUSmjjZm96DqfWzCd2OwS62JZXpDDOipfpT4r3AVw4cA1oibyWBjlUSV7UBONhnYV8_LYWbuiYU0tojqTumqpa1J2ts7imUFOGDsaWTbSa2iPUAnBHAx1jNWUbSN2vfil4niJP00Aix5s2Z5SPyl0pYkg1PaEspGN7Sjlhp8e6YC0x0N2U8GxEhU_nLqo"/>
+</div>
+<div>
+<p class="font-headline font-bold text-white text-lg tracking-tight">Midnight Monolith</p>
+<p class="text-xs text-on-surface-variant font-label">Ambient / Neo-Classical</p>
+</div>
+<div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-highest text-on-surface-variant text-[10px] font-bold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-on-surface-variant/40"></span>
+                Processing
+              </span>
+</div>
+<div class="text-right font-headline font-bold text-white/20 tabular-nums">—</div>
+<div class="text-right font-headline font-bold text-white/20 tabular-nums">—</div>
+<div class="text-right">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-white transition-colors" data-icon="more_vert">more_vert</button>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="grid grid-cols-[80px_1fr_150px_120px_120px_60px] gap-4 px-6 py-6 items-center hover:bg-surface-container transition-colors group">
+<div class="w-14 h-14 rounded-lg bg-surface-container-high overflow-hidden">
+<img alt="Track Artwork" class="w-full h-full object-cover" data-alt="Macro shot of a vinyl record groove reflecting iridescent rainbow light against a deep matte black background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqqgnT5pQab6TQeVL7YEteGtoAGAPVtH6vao91Jc9BYgnTGVgZ7XcPjQYKF4ENw_d2fHu6DIaf7hQ2T5tIdkNwxTeq7jYR46e0kan90Sr9iXJo-K0x9wC3C8g-DxzrXLvJ2F5i0nD4rREWVoLe3xaMj2w5zpTm6ceEizZs4BcTY2nLHCwWj62NfADUeUf0FuJcjyimfNL3yAmV7rJYR73tPRDqnobZNflidbCpPCU6Ho0xooNvGi7-jpZA0LIfZQqU19aqoX27hlE"/>
+</div>
+<div>
+<p class="font-headline font-bold text-white text-lg tracking-tight">Cybernetic Echo</p>
+<p class="text-xs text-on-surface-variant font-label">Techno / Industrial</p>
+</div>
+<div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-bold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                Published
+              </span>
+</div>
+<div class="text-right font-headline font-bold text-white tabular-nums">842,551</div>
+<div class="text-right font-headline font-bold text-on-surface-variant tabular-nums">12,980</div>
+<div class="text-right relative">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-white transition-colors" data-icon="more_vert">more_vert</button>
+<!-- Overflow Menu (Simulated visible state on one row for design demonstration) -->
+<div class="absolute right-0 top-full mt-2 w-48 bg-surface-bright rounded-lg p-2 z-10 border border-outline-variant/10">
+<button class="w-full flex items-center gap-3 px-3 py-2 rounded text-sm text-white hover:bg-surface-variant transition-colors font-label">
+<span class="material-symbols-outlined text-sm" data-icon="edit">edit</span>
+                  Edit
+                </button>
+<button class="w-full flex items-center gap-3 px-3 py-2 rounded text-sm text-error hover:bg-error-container/20 transition-colors font-label">
+<span class="material-symbols-outlined text-sm" data-icon="delete">delete</span>
+                  Delete
+                </button>
+</div>
+</div>
+</div>
+<!-- Row 4 -->
+<div class="grid grid-cols-[80px_1fr_150px_120px_120px_60px] gap-4 px-6 py-6 items-center hover:bg-surface-container transition-colors group">
+<div class="w-14 h-14 rounded-lg bg-surface-container-high overflow-hidden">
+<img alt="Track Artwork" class="w-full h-full object-cover" data-alt="Distorted electric guitar silhouette against a burning orange and deep black sunset horizon, grainy film aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6DqYm4EtlZJnMAdt5wyt7Isg0QPpl66RjlruEY_Nwt4Imis4Ij-z_807PQlPz_Ir4cok2iOhi2nmdlQigDDIFXuY3wi2fjtESkc_hlnH7oqcBoAXtBN0W5G3cZf6INvc7-2dN4E_8n1EXnLi3QpQUUZZ_iT6oEtMyEOSYHDBfeqPo574dgUs1asOicTT28wZ5svG3N9LOLzZrHpQJCV_rOx-8JXv-e_Ay1bqVTECJHavoRugR3MlDva0Q7PvIsO6IuW-A1cu0GvQ"/>
+</div>
+<div>
+<p class="font-headline font-bold text-white text-lg tracking-tight">Friction Theory</p>
+<p class="text-xs text-on-surface-variant font-label">Experimental Rock</p>
+</div>
+<div>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-bold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                Published
+              </span>
+</div>
+<div class="text-right font-headline font-bold text-white tabular-nums">2,410,029</div>
+<div class="text-right font-headline font-bold text-on-surface-variant tabular-nums">98,221</div>
+<div class="text-right">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-white transition-colors" data-icon="more_vert">more_vert</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Stats Glance (Bento Pattern) -->
+<div class="mt-24 grid grid-cols-3 gap-8">
+<div class="bg-surface-container-low p-8 rounded-xl border border-white/5">
+<p class="text-on-surface-variant font-label text-xs uppercase tracking-widest mb-4">Total Streams</p>
+<h3 class="text-4xl font-headline font-black text-primary">4.5M</h3>
+<p class="text-xs text-secondary mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+            +12% this month
+          </p>
+</div>
+<div class="bg-surface-container-low p-8 rounded-xl border border-white/5">
+<p class="text-on-surface-variant font-label text-xs uppercase tracking-widest mb-4">Active Fans</p>
+<h3 class="text-4xl font-headline font-black text-white">124K</h3>
+<p class="text-xs text-on-surface-variant mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="groups">groups</span>
+            Global reach
+          </p>
+</div>
+<div class="bg-surface-container-low p-8 rounded-xl border border-white/5">
+<p class="text-on-surface-variant font-label text-xs uppercase tracking-widest mb-4">Total Downloads</p>
+<h3 class="text-4xl font-headline font-black text-white">153K</h3>
+<p class="text-xs text-primary mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="check_circle">check_circle</span>
+            99% Verification rate
+          </p>
+</div>
+</div>
+</div>
+</main>
+</body></html>

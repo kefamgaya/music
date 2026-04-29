@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;700;800&amp;family=Inter:wght@300;400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-highest": "#262626",
+              "inverse-primary": "#006e2d",
+              "inverse-on-surface": "#565555",
+              "surface-container-high": "#20201f",
+              "secondary": "#7cfbb5",
+              "on-tertiary-fixed": "#003840",
+              "on-secondary-container": "#e2ffe9",
+              "tertiary-container": "#0fe3ff",
+              "secondary-dim": "#6deca8",
+              "on-primary-fixed": "#004a1c",
+              "surface-tint": "#72fe8f",
+              "secondary-container": "#006d42",
+              "on-secondary-fixed-variant": "#006940",
+              "primary-fixed": "#72fe8f",
+              "on-tertiary-container": "#004d58",
+              "primary-fixed-dim": "#63ef82",
+              "surface-container": "#1a1a1a",
+              "error-dim": "#d53d18",
+              "on-tertiary-fixed-variant": "#005763",
+              "background": "#0e0e0e",
+              "outline": "#767575",
+              "on-error": "#450900",
+              "tertiary": "#88ebff",
+              "surface-bright": "#2c2c2c",
+              "secondary-fixed": "#7cfbb5",
+              "primary-container": "#1cb853",
+              "tertiary-dim": "#00d4ee",
+              "inverse-surface": "#fcf9f8",
+              "on-primary-fixed-variant": "#006a2b",
+              "on-surface": "#ffffff",
+              "surface-variant": "#262626",
+              "error": "#ff7351",
+              "on-primary-container": "#002a0c",
+              "surface-container-low": "#131313",
+              "surface-container-lowest": "#000000",
+              "on-tertiary": "#005762",
+              "on-secondary": "#005e39",
+              "secondary-fixed-dim": "#6deca8",
+              "primary-dim": "#63ef82",
+              "on-error-container": "#ffd2c8",
+              "tertiary-fixed-dim": "#00d4ee",
+              "tertiary-fixed": "#0fe3ff",
+              "surface": "#0e0e0e",
+              "on-background": "#ffffff",
+              "on-primary": "#005f26",
+              "primary": "#72fe8f",
+              "outline-variant": "#484847",
+              "error-container": "#b92902",
+              "on-secondary-fixed": "#00492b",
+              "on-surface-variant": "#adaaaa",
+              "surface-dim": "#0e0e0e"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #0e0e0e;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+        }
+        .monolith-gradient {
+            background: linear-gradient(135deg, #72fe8f 0%, #1cb853 100%);
+        }
+    </style>
+
+<link href="/assets/css/prototype.css" rel="stylesheet"/>
+<link href="/assets/css/app-shell.css" rel="stylesheet"/>
+<script defer="" src="/assets/js/prototype.js"></script>
+<script defer="" src="/assets/js/app-shell.js"></script>
+<script defer="" src="/assets/js/public-pages.js"></script>
+<link href="/assets/css/sidebar-unified.css" rel="stylesheet"/>
+<script defer="" src="/assets/js/sidebar-unified.js"></script>
+</head>
+<body class="bg-background selection:bg-primary selection:text-on-primary" data-page="about-mission" data-section="info" data-title="About & Mission">
+<!-- TopAppBar -->
+<nav class="bg-black/70 backdrop-blur-xl fixed top-0 w-full z-50 flex justify-between items-center px-6 py-4 w-full">
+<div class="text-xl font-black text-white tracking-tighter font-headline">Local Bongo</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-zinc-400 font-medium hover:text-white transition-colors duration-300 font-headline" href="#">Discover</a>
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-headline" href="#">Mission</a>
+<a class="text-zinc-400 font-medium hover:text-white transition-colors duration-300 font-headline" href="#">Artists</a>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-zinc-400 hover:text-white cursor-pointer" data-icon="account_circle">account_circle</span>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="pt-24 pb-32 px-6 max-w-4xl mx-auto">
+<!-- Back Link -->
+<div class="mb-12">
+<a class="inline-flex items-center gap-2 text-primary font-label text-sm font-bold group" href="#">
+<span class="material-symbols-outlined text-sm group-hover:-translate-x-1 transition-transform" data-icon="arrow_back">arrow_back</span>
+                Back to home
+            </a>
+</div>
+<!-- Hero Title -->
+<header class="mb-20">
+<h1 class="text-6xl md:text-8xl font-black font-headline tracking-tighter leading-none mb-6">
+                SOUND OVER <span class="text-primary">SPECTACLE.</span>
+</h1>
+<p class="text-on-surface-variant text-lg md:text-xl font-body max-w-2xl leading-relaxed">
+                We are building Local Bongo as a raw, audio-first sanctuary for the voices defining the Tanzanian underground.
+            </p>
+</header>
+<!-- Illustration Placeholder Block -->
+<div class="w-full aspect-[21/9] bg-surface-container rounded-xl overflow-hidden mb-24 relative">
+<div class="absolute inset-0 monolith-gradient opacity-10"></div>
+<img alt="Minimalist abstract representation of sound waves moving through a dark Tanzanian landscape" class="w-full h-full object-cover grayscale brightness-75 hover:grayscale-0 transition-all duration-700" data-alt="Abstract dark aesthetic featuring glowing green geometric sound waves vibrating across a textured charcoal black surface with deep shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtt2548ZjcclfDf5MVckJHnI4lKtmYfcNTJnjQWDJDB579HxfjDvvabtqRlRNfukBcV_qb38dGRu8SEoYE5HnofJnlIxZvx98VGn1lHux38CRxDk1cytvICH-Fhg-PI6o2YFRhzjq5n7DOkA7ITgCuAqz28f8E7SySjjdELER1mjuemUeaoKF9-TyLlxJUnvIDkfAtX9mP4MurBaeXZ7pd0-Z0X_eMg5DN1qtZKNIZojOWJeIyJGm2LKNk44FozIeuYs9ztdDeJxE"/>
+<div class="absolute bottom-6 left-6 flex items-center gap-4">
+<div class="h-1 w-12 bg-primary"></div>
+<span class="font-label text-[10px] uppercase tracking-[0.2em] text-white">Local Bongo Blueprint v1.0</span>
+</div>
+</div>
+<!-- Section 1: Our Mission -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-8 mb-32 items-start">
+<div class="md:col-span-4">
+<h2 class="text-xs font-black font-headline uppercase tracking-[0.3em] text-primary">01 / OUR MISSION</h2>
+</div>
+<div class="md:col-span-8">
+<p class="text-3xl font-headline font-bold leading-tight text-on-surface">
+                    Empowering the next generation of Tanzanian underground artists with a platform that values sound over spectacle.
+                </p>
+<p class="mt-6 text-on-surface-variant font-body leading-relaxed">
+                    In a world of short-form video and algorithmic noise, the music often gets lost. Local Bongo strips away the visual distractions to refocus the listener on the craft. We provide the infrastructure for local talent to reach a global stage without needing a production budget for high-end visuals.
+                </p>
+</div>
+</section>
+<!-- Section 2: Why audio-first -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-8 mb-32 items-start">
+<div class="md:col-span-4">
+<h2 class="text-xs font-black font-headline uppercase tracking-[0.3em] text-primary">02 / WHY AUDIO-FIRST</h2>
+</div>
+<div class="md:col-span-8">
+<div class="bg-surface-container p-10 rounded-xl">
+<p class="text-3xl font-headline font-bold leading-tight text-on-surface mb-8">
+                        No video, no high-bandwidth distractions. We focus on the music.
+                    </p>
+<ul class="space-y-6">
+<li class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary mt-1" data-icon="graphic_eq">graphic_eq</span>
+<span class="text-on-surface-variant font-body">Lossless compression optimized for mobile networks.</span>
+</li>
+<li class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary mt-1" data-icon="bolt">bolt</span>
+<span class="text-on-surface-variant font-body">Zero-lag playback on low-spec hardware.</span>
+</li>
+<li class="flex items-start gap-4">
+<span class="material-symbols-outlined text-primary mt-1" data-icon="waves">waves</span>
+<span class="text-on-surface-variant font-body">Audio-exclusive features: High-fidelity stems and instrumentals.</span>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- Section 3: Built for Tanzania -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-8 mb-20 items-start">
+<div class="md:col-span-4">
+<h2 class="text-xs font-black font-headline uppercase tracking-[0.3em] text-primary">03 / BUILT FOR TANZANIA</h2>
+</div>
+<div class="md:col-span-8">
+<div class="relative overflow-hidden group">
+<p class="text-3xl font-headline font-bold leading-tight text-on-surface mb-6">
+                        A local solution for the local scene. Optimized for low-data environments without compromising quality.
+                    </p>
+<p class="text-on-surface-variant font-body leading-relaxed mb-10">
+                        From the streets of Dar es Salaam to the highlands of Arusha, connectivity shouldn't be a barrier to culture. Local Bongo Stream uses 60% less data than standard streaming services while maintaining crystal-clear 320kbps output.
+                    </p>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-high p-6 rounded-lg text-center">
+<div class="text-4xl font-black font-headline text-primary mb-1">60%</div>
+<div class="text-[10px] uppercase tracking-widest text-on-surface-variant font-label">Data Savings</div>
+</div>
+<div class="bg-surface-container-high p-6 rounded-lg text-center">
+<div class="text-4xl font-black font-headline text-primary mb-1">0.2s</div>
+<div class="text-[10px] uppercase tracking-widest text-on-surface-variant font-label">Buffer Speed</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Call to Action -->
+<section class="mt-40 text-center py-20 bg-surface-container-lowest rounded-3xl border border-outline-variant/10">
+<h3 class="text-4xl font-black font-headline tracking-tighter mb-8">READY TO JOIN THE UNDERGROUND?</h3>
+<button class="monolith-gradient text-on-primary-container px-12 py-4 rounded-full font-headline font-bold text-lg hover:scale-105 active:scale-95 transition-all duration-300">
+                START LISTENING
+            </button>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-2 bg-black/80 backdrop-blur-lg z-50">
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-headline text-[10px] font-bold uppercase tracking-widest mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-white bg-zinc-800/50 rounded-xl px-6 py-2" href="#">
+<span class="material-symbols-outlined" data-icon="explore">explore</span>
+<span class="font-headline text-[10px] font-bold uppercase tracking-widest mt-1">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="subscriptions">subscriptions</span>
+<span class="font-headline text-[10px] font-bold uppercase tracking-widest mt-1">Library</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-headline text-[10px] font-bold uppercase tracking-widest mt-1">Profile</span>
+</a>
+</nav>
+<!-- Footer -->
+<footer class="mt-20 border-t border-outline-variant/10 px-6 py-12 max-w-4xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-start gap-12">
+<div>
+<div class="text-lg font-black text-white tracking-tighter mb-4">Local Bongo</div>
+<p class="text-on-surface-variant text-sm max-w-xs font-body">The obsidian gallery for Tanzanian sound. Audio-first, data-light, artist-centric.</p>
+</div>
+<div class="grid grid-cols-2 gap-16">
+<div>
+<h4 class="text-[10px] uppercase tracking-widest text-white font-black mb-4">Network</h4>
+<ul class="space-y-2 text-sm text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Submit Music</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Artist Suite</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Press Kit</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-[10px] uppercase tracking-widest text-white font-black mb-4">Legal</h4>
+<ul class="space-y-2 text-sm text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Privacy</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Terms</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Cookies</a></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="mt-12 text-[10px] uppercase tracking-[0.4em] text-outline text-center">
+            © 2024 Local Bongo. All rights reserved.
+        </div>
+</footer>
+</body></html>

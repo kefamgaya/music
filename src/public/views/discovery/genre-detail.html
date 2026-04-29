@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;700;800&amp;family=Inter:wght@300;400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-secondary-container": "#e2ffe9",
+            "tertiary-dim": "#00d4ee",
+            "surface-container-high": "#20201f",
+            "on-secondary-fixed": "#00492b",
+            "on-error": "#450900",
+            "inverse-surface": "#fcf9f8",
+            "tertiary-fixed": "#0fe3ff",
+            "on-secondary-fixed-variant": "#006940",
+            "primary-dim": "#63ef82",
+            "secondary-fixed-dim": "#6deca8",
+            "primary-container": "#1cb853",
+            "error-dim": "#d53d18",
+            "on-surface-variant": "#adaaaa",
+            "on-primary-container": "#002a0c",
+            "surface-variant": "#262626",
+            "primary-fixed-dim": "#63ef82",
+            "tertiary": "#88ebff",
+            "on-tertiary-fixed": "#003840",
+            "tertiary-container": "#0fe3ff",
+            "secondary-dim": "#6deca8",
+            "inverse-primary": "#006e2d",
+            "on-secondary": "#005e39",
+            "surface-tint": "#72fe8f",
+            "surface-container-highest": "#262626",
+            "surface-container": "#1a1a1a",
+            "inverse-on-surface": "#565555",
+            "primary-fixed": "#72fe8f",
+            "primary": "#72fe8f",
+            "secondary-fixed": "#7cfbb5",
+            "surface-bright": "#2c2c2c",
+            "error-container": "#b92902",
+            "surface-container-low": "#131313",
+            "secondary-container": "#006d42",
+            "on-primary": "#005f26",
+            "on-primary-fixed": "#004a1c",
+            "surface-container-lowest": "#000000",
+            "on-background": "#ffffff",
+            "error": "#ff7351",
+            "surface": "#0e0e0e",
+            "on-primary-fixed-variant": "#006a2b",
+            "outline-variant": "#484847",
+            "outline": "#767575",
+            "background": "#0e0e0e",
+            "tertiary-fixed-dim": "#00d4ee",
+            "on-tertiary-fixed-variant": "#005763",
+            "on-error-container": "#ffd2c8",
+            "on-tertiary-container": "#004d58",
+            "on-tertiary": "#005762",
+            "surface-dim": "#0e0e0e",
+            "secondary": "#7cfbb5",
+            "on-surface": "#ffffff"
+          },
+          fontFamily: {
+            "headline": ["Manrope"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #262626;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #484847;
+    }
+  </style>
+
+<link href="/assets/css/prototype.css" rel="stylesheet"/>
+<link href="/assets/css/app-shell.css" rel="stylesheet"/>
+<script defer="" src="/assets/js/prototype.js"></script>
+<script defer="" src="/assets/js/app-shell.js"></script>
+<script defer="" src="/assets/js/public-pages.js"></script>
+<link href="/assets/css/sidebar-unified.css" rel="stylesheet"/>
+<script defer="" src="/assets/js/sidebar-unified.js"></script>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body selection:bg-primary selection:text-on-primary" data-page="genre-detail" data-section="discovery" data-title="Genre Detail">
+<!-- Side Navigation Bar (Anchor) -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-[#0e0e0e] flex flex-col h-full py-8 space-y-6 z-40 hidden md:flex">
+<div class="px-6 mb-8">
+<h1 class="text-2xl font-black text-white font-headline">Local Bongo</h1>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-4 text-[#adaaaa] pl-5 hover:bg-[#1a1a1a] hover:text-white transition-all py-3 font-headline font-bold text-sm" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+        Home
+      </a>
+<a class="flex items-center gap-4 text-white border-l-4 border-primary pl-4 hover:bg-[#1a1a1a] transition-all py-3 font-headline font-bold text-sm" href="#">
+<span class="material-symbols-outlined" data-icon="explore">explore</span>
+        Discovery
+      </a>
+<a class="flex items-center gap-4 text-[#adaaaa] pl-5 hover:bg-[#1a1a1a] hover:text-white transition-all py-3 font-headline font-bold text-sm" href="#">
+<span class="material-symbols-outlined" data-icon="library_music">library_music</span>
+        Library
+      </a>
+<a class="flex items-center gap-4 text-[#adaaaa] pl-5 hover:bg-[#1a1a1a] hover:text-white transition-all py-3 font-headline font-bold text-sm" href="#">
+<span class="material-symbols-outlined" data-icon="download_for_offline">download_for_offline</span>
+        Downloads
+      </a>
+</nav>
+<div class="px-6 mt-auto">
+<button class="w-full py-3 px-4 bg-primary-container text-on-primary-container rounded-full font-headline font-extrabold text-sm hover:brightness-110 active:scale-95 transition-all">
+        Upgrade to Pro
+      </button>
+</div>
+</aside>
+<!-- Top AppBar (Anchor) -->
+<header class="fixed top-0 right-0 left-0 md:left-64 bg-black/70 backdrop-blur-xl z-50 flex justify-between items-center px-6 py-4 w-full">
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-surface-variant rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined text-white" data-icon="arrow_back">arrow_back</span>
+</button>
+<div class="relative group hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm" data-icon="search">search</span>
+<input class="bg-surface-container-highest border-none rounded-full pl-10 pr-4 py-2 text-sm w-64 focus:ring-1 focus:ring-primary-container transition-all" placeholder="Search Local Bongo" type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-[#adaaaa] hover:text-white transition-colors duration-200 brightness-110 active:scale-95">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<button class="text-[#adaaaa] hover:text-white transition-colors duration-200 brightness-110 active:scale-95">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 pb-32 pl-0 md:pl-64 min-h-screen">
+<!-- Hero Section: Dynamic Genre Background -->
+<section class="relative px-8 py-12 overflow-hidden flex flex-col justify-end min-h-[409px]">
+<div class="absolute inset-0 z-0">
+<img class="w-full h-full object-cover opacity-40 grayscale hover:grayscale-0 transition-all duration-1000" data-alt="Intense close-up of a DJ mixer with vibrant neon green lights reflecting on metallic surfaces in a dark underground club atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOD-6QGHfonkQQ1hplNlUFcT0Utm1kThsiFFfSVWMWNgdtW0UsgRELbtVhyKh7qtK2gfXvYnpUrOXHSrJrrV-h3DcRCTC4p6E7qteGP8HWZJPX-YE1_3IYVNygaIWTbMJQyuDe_l7DIyV1gxzyCMvFaZFi3sVvLWP_263gEzwN4rVAKZx_t3w6Cli4GFoxHKooNOvIvfBLkgNOO7M58OUiNG9asMAjYT5FoMoVSG48r8X6ivVmuk08QH9_CXZPwjiSABY3c1eRRDA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-surface-container-lowest/80 to-transparent"></div>
+</div>
+<div class="relative z-10 max-w-4xl">
+<div class="flex items-center gap-2 mb-4">
+<span class="px-3 py-1 bg-primary/20 text-primary-container text-[10px] font-bold uppercase tracking-widest rounded-full border border-primary/30">Electronic Genre</span>
+</div>
+<h2 class="text-7xl md:text-9xl font-headline font-black tracking-tighter text-white mb-6">SINGELI</h2>
+<p class="text-on-surface-variant max-w-2xl text-lg leading-relaxed font-light">
+          Emerging from the heart of Tanzania, Singeli is a hyper-kinetic, high-BPM fusion of traditional sounds and aggressive digital production. A sonic monolith of raw energy and relentless polyrhythms.
+        </p>
+</div>
+</section>
+<!-- Content Sections -->
+<div class="px-8 mt-8">
+<!-- Subtabs Navigation -->
+<div class="flex items-center gap-8 mb-10 border-b border-outline-variant/10">
+<button class="pb-4 text-white font-headline font-bold text-sm border-b-2 border-primary-container transition-all">
+          Popular in genre
+        </button>
+<button class="pb-4 text-on-surface-variant font-headline font-bold text-sm hover:text-white transition-all">
+          New in genre
+        </button>
+</div>
+<!-- Track List (Editorial Table Style) -->
+<section class="space-y-1">
+<!-- Table Header -->
+<div class="grid grid-cols-[48px_1fr_1fr_80px] gap-4 px-4 py-2 text-[10px] uppercase tracking-widest text-outline font-bold">
+<div class="text-center">#</div>
+<div>Track &amp; Artist</div>
+<div class="hidden md:block">Album / Collection</div>
+<div class="text-right">
+<span class="material-symbols-outlined text-base" data-icon="schedule">schedule</span>
+</div>
+</div>
+<!-- Track Item 1 -->
+<div class="grid grid-cols-[48px_1fr_1fr_80px] items-center gap-4 px-4 py-3 rounded-xl hover:bg-surface-container transition-all group cursor-pointer">
+<div class="text-center text-on-surface-variant font-headline text-sm group-hover:hidden">01</div>
+<div class="text-center text-primary-container hidden group-hover:block">
+<span class="material-symbols-outlined text-base" data-icon="play_arrow" data-variation="fill">play_arrow</span>
+</div>
+<div class="flex items-center gap-4">
+<img class="w-12 h-12 rounded-lg object-cover" data-alt="Abstract 3D render of vibrant green liquid swirls on a black background, representing sonic energy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwlh5rOvHaA7uou1s0EfKBjCLhmQa3qFiLQ1CSkx6akx6LiuFScjVdFaR1IiYt4H040SMWl9PN63P_-3yeZUyqDnU67PQLUN4iiNqnAwSjR01WgSg1T9ZcFXF64pZG1IQusoiRou3U4kolh4_Lc5Ld36Q4rraIpIZkxspy5uXxmkNB0-e8kdO8Q6qo4MFW4RriA5EfvxAd9z4A9tldwzoBlcP74IOOSmc9DbTUsCn2kASSZfABFEs5AicL_-AeOB2AbY5iC5DVDCk"/>
+<div>
+<h4 class="text-white font-headline font-bold text-base leading-tight">Dunia Haina Huruma</h4>
+<p class="text-on-surface-variant text-xs mt-0.5">MC Mecha</p>
+</div>
+</div>
+<div class="hidden md:block text-on-surface-variant text-sm truncate">The Singeli Revolution Vol. 1</div>
+<div class="text-right text-on-surface-variant font-body text-sm">3:14</div>
+</div>
+<!-- Track Item 2 -->
+<div class="grid grid-cols-[48px_1fr_1fr_80px] items-center gap-4 px-4 py-3 rounded-xl hover:bg-surface-container transition-all group cursor-pointer">
+<div class="text-center text-on-surface-variant font-headline text-sm group-hover:hidden">02</div>
+<div class="text-center text-primary-container hidden group-hover:block">
+<span class="material-symbols-outlined text-base" data-icon="play_arrow" data-variation="fill">play_arrow</span>
+</div>
+<div class="flex items-center gap-4">
+<img class="w-12 h-12 rounded-lg object-cover" data-alt="Close up of a sound wave visualization in vibrant neon green on a dark digital display" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSXr1Je4scTiUN5e7dsQ4SnHLnwQexM-M7FDzADGhhcogrSAwTgCQUVNOdb7zxDntyHTP68rUgXZ6QdgfMD7Q9clwDTlpLKvjXCfPsKwUTvObdUIbRshWRnUGlBHircUsvhWT27DEa3XpZTAVHVhWuro-3UmOL_Dx9OYnEktTwenYML_MVWzC0Jgd0Aq29BR5wSLXneXTTIwBZh3noYYMzpw5qxuV4MENoIzH2XlHJvzd3JWDkWaRSxH3pxj8cuyL_hsWTc2SkWqc"/>
+<div>
+<h4 class="text-white font-headline font-bold text-base leading-tight">Mambo ya Kichwa</h4>
+<p class="text-on-surface-variant text-xs mt-0.5">Dulla Makabila</p>
+</div>
+</div>
+<div class="hidden md:block text-on-surface-variant text-sm truncate">Makabila Classics</div>
+<div class="text-right text-on-surface-variant font-body text-sm">2:58</div>
+</div>
+<!-- Track Item 3 -->
+<div class="grid grid-cols-[48px_1fr_1fr_80px] items-center gap-4 px-4 py-3 rounded-xl hover:bg-surface-container transition-all group cursor-pointer">
+<div class="text-center text-on-surface-variant font-headline text-sm group-hover:hidden">03</div>
+<div class="text-center text-primary-container hidden group-hover:block">
+<span class="material-symbols-outlined text-base" data-icon="play_arrow" data-variation="fill">play_arrow</span>
+</div>
+<div class="flex items-center gap-4">
+<img class="w-12 h-12 rounded-lg object-cover" data-alt="Atmospheric shot of heavy bass speakers vibrating in a dark foggy space with green laser lights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACD0kURhp7SRSdi2CZ8KVhYkVFhuyXrAee4t5bTQp4bq3jpQaO7Y0EqGeUMYEYccOyHDU9Pn4SKGSZqitO_8qSx9qkcvp5qI_qHL0c-YWdY61gdkwlNqnsbB4pwbTvy-TeGr1IRA50iT_Ri96cLGa7ri7fm20yUF075bLZwQ2IlNJIofrfy8zHFsDHb7J992I_clZtYzEistKYgf0u4FmoJGmSkpXSsrI2JRJNbqqvo-_V6fsMa6C9fafld33jPaqWfgGxOlA7Bo0"/>
+<div>
+<h4 class="text-white font-headline font-bold text-base leading-tight">Sina Hali</h4>
+<p class="text-on-surface-variant text-xs mt-0.5">Harmonize (Singeli Remix)</p>
+</div>
+</div>
+<div class="hidden md:block text-on-surface-variant text-sm truncate">Bongo Flava x Singeli</div>
+<div class="text-right text-on-surface-variant font-body text-sm">4:05</div>
+</div>
+<!-- Track Item 4 -->
+<div class="grid grid-cols-[48px_1fr_1fr_80px] items-center gap-4 px-4 py-3 rounded-xl hover:bg-surface-container transition-all group cursor-pointer">
+<div class="text-center text-on-surface-variant font-headline text-sm group-hover:hidden">04</div>
+<div class="text-center text-primary-container hidden group-hover:block">
+<span class="material-symbols-outlined text-base" data-icon="play_arrow" data-variation="fill">play_arrow</span>
+</div>
+<div class="flex items-center gap-4">
+<img class="w-12 h-12 rounded-lg object-cover" data-alt="Vivid abstract image of a silver microphone with neon green lighting against a black backdrop" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBj4iN6cJj8xVfvecWScuFu0WEvbCfd8-5tlJ12y5Le56xU2uW0H7vbDZ4ON_VZhqM0ixGHF0iG-dhPwSmvadkbbIrx8WUomydUlhGul-hEpmX8SarvEAYpOuqxK8h95bhbSMsSNUf-Ffvzj1_pfoIm9GehWR7-bPZ9_0PLwp1NMn32hiNUlWmOQs6LXTAk3BVAyBEdli0yeY7wrr25lB9lCSJgsKZJhNU6fvg_dVnGdCdJ167jbZaUjxHsdTdgW4tMoJ7sMs23i54"/>
+<div>
+<h4 class="text-white font-headline font-bold text-base leading-tight">Shika</h4>
+<p class="text-on-surface-variant text-xs mt-0.5">Sholo Mwamba</p>
+</div>
+</div>
+<div class="hidden md:block text-on-surface-variant text-sm truncate">Street King</div>
+<div class="text-right text-on-surface-variant font-body text-sm">3:42</div>
+</div>
+</section>
+<!-- Featured Artists Section (Asymmetric Bento Grid Idea) -->
+<section class="mt-20">
+<div class="flex justify-between items-end mb-8">
+<div>
+<h3 class="text-4xl font-headline font-black tracking-tighter text-white">GENRE MASTERS</h3>
+<p class="text-on-surface-variant text-sm uppercase tracking-widest mt-2">The Architects of Singeli</p>
+</div>
+<button class="text-primary-container text-xs font-bold uppercase tracking-widest hover:underline">View All Artists</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<!-- Artist 1 -->
+<div class="relative group aspect-square overflow-hidden rounded-2xl bg-surface-container-high">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 group-hover:scale-110" data-alt="Portrait of a male artist in streetwear against a dramatic dark grey urban wall" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHL3S59shkA9x4osb8ypdJHtEl28ltLpwvVserFq42PtuPefnT11cja83gAuYLfdIbrHfPY5tEdStpy1_8ObdMspkkExRrJI-woOtVTqs0tEaJ8JqvF_4PP0kMxsuRB6ELwzDxcr-1GyRWxKQEyLAbqgA7F1vhXwCutOnRJJkEZwLJtxOFFY_sgoLPSIwe2csLaGZrJ-Olp0EvmMMraqfhYKamQqljVTWCgrW4hz92LQXU8kjI7im-5sApXl07nIgkxGCxxH3PQ4k"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-60 group-hover:opacity-90 transition-opacity"></div>
+<div class="absolute bottom-6 left-6">
+<h5 class="text-xl font-headline font-black text-white">MC Mecha</h5>
+<p class="text-primary-container text-[10px] uppercase tracking-widest font-bold">The Pioneer</p>
+</div>
+</div>
+<!-- Artist 2 -->
+<div class="relative group aspect-square overflow-hidden rounded-2xl bg-surface-container-high">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 group-hover:scale-110" data-alt="Dynamic shot of a musician performing in shadows with a single bright green spotlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQaKQ4xJCVwPaxaQajTiIXo2gWtOqKD2YM8oDd01oc1cQ12si5fzWk5-AM6ASx8ToAMZeruwCpLpHOoAQGuEZ_KBMsdkyKl_yTRGsQ7o88WUCaWM_mQENsibIZPLZy6gg_HKY_d2Nu-3LYFmlsaJz0c6R3ZwCLPaKWmvs1CQUhL2aobE4P1Sbzx_A3FeoNQX9SBn70PqUXhnVVcIeIukkJAoNb9j5CNMuoiDFZb0rmkOffPNfSR4m8Cpy3sMz3lS0jYbKaGJ70neM"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-60 group-hover:opacity-90 transition-opacity"></div>
+<div class="absolute bottom-6 left-6">
+<h5 class="text-xl font-headline font-black text-white">Dulla Makabila</h5>
+<p class="text-primary-container text-[10px] uppercase tracking-widest font-bold">Lyricist</p>
+</div>
+</div>
+<!-- Artist 3 -->
+<div class="relative group aspect-square overflow-hidden rounded-2xl bg-surface-container-high">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 group-hover:scale-110" data-alt="Close up of headphones resting on a high-tech mixing board with glowing green indicators" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLUfQEb_g3CsOXj5bptvEJsZDAu8LjYuJHnHYM6NdV9tDFQTx6_v-N31btbagkYoiWgYb1MYR8t82jOHa7orpv7rsypdHtTnxIiyyATA8Zjvx7W_6yD3srtQ9KIVZui5fQMxNmq7rMKGP4CK8sAWyH7JtSlLcfCFQaq4QNGCivRSEkbHQdXuRdIDvgOJ2NqhdD0LH0ne9E0BprAArPmMNIx0uIbsAvhlhCEPW4ZnPODWYSuBLxav4o3a5iDDo7mWX6SCgfT9T0h9Y"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-60 group-hover:opacity-90 transition-opacity"></div>
+<div class="absolute bottom-6 left-6">
+<h5 class="text-xl font-headline font-black text-white">Sholo Mwamba</h5>
+<p class="text-primary-container text-[10px] uppercase tracking-widest font-bold">The Icon</p>
+</div>
+</div>
+<!-- Artist 4 -->
+<div class="relative group aspect-square overflow-hidden rounded-2xl bg-surface-container-high">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 group-hover:scale-110" data-alt="Minimalist artistic portrait of a performer with strong lighting and shadow play" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9akWJWmDcaHmn_EU1znWRcZtqmZVE3JUrN5_cX45JaF0P4Mm_V2D35-DgrvNSCRnYXe568ItQEI1Ai1s6y9wsgWU-FmUBhoukYQ4oUt2xb3Wdq1axXhGYIAhkWKQaamb0pXPgoM2Oj3QswGFM3SPQDqaMU7gc0kIyAYsP7IPoNBvE3_e3dz3o1auauelBRDwOKUIQmcbLk7LDTwavjrPdtcMo8ywKc7WJQeaJO0nKoXFCYAvXbHQuC4ckKP2dH7j1DNBBlUF31vw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-60 group-hover:opacity-90 transition-opacity"></div>
+<div class="absolute bottom-6 left-6">
+<h5 class="text-xl font-headline font-black text-white">Man Fongo</h5>
+<p class="text-primary-container text-[10px] uppercase tracking-widest font-bold">New Gen</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Bottom Nav (Anchor for Player/Mobile Nav) -->
+<footer class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 h-24 bg-[#131313]/90 backdrop-blur-2xl z-50 border-t border-white/5">
+<!-- Player Context (Left Side) -->
+<div class="hidden md:flex items-center gap-4 w-1/4">
+<img class="w-14 h-14 rounded-lg" data-alt="Small album art for currently playing track" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFFWiFjkWmg31P_mBbvp09ckNKXcZBmUf4D9SEpm-YPwjy-3BwxYBlJpHjtGC0cXCh7OWNq2z35Ydafh16WPmULNU1TxjR2jav2ldISLd7Ogcw42bgUq8kuBoX2Ch-ogVXb6nwk24m3652apZz2QZjldsv8Ypi5LnBe6UyPxp6oAhmJtDczxIVL8GfuLVogug-fyprjrKl6HCh4wUgs4R0zB8bVqxzpkd-sJZdOJa9Eo4SWBzJnvDENCX2AcAXJh1Q4YUWci55JtA"/>
+<div class="overflow-hidden">
+<h6 class="text-white font-headline font-bold text-sm truncate">Dunia Haina Huruma</h6>
+<p class="text-on-surface-variant text-[10px] uppercase tracking-wider">MC Mecha</p>
+</div>
+<button class="text-primary-container">
+<span class="material-symbols-outlined" data-icon="favorite" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+</div>
+<!-- Navigation Items -->
+<div class="flex justify-around items-center flex-1 md:flex-none md:gap-12">
+<a class="text-[#adaaaa] flex flex-col items-center gap-1 hover:text-white transition-all active:scale-95 group" href="#">
+<span class="material-symbols-outlined" data-icon="music_note">music_note</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest">Playing</span>
+</a>
+<a class="text-primary flex flex-col items-center gap-1 hover:text-white transition-all active:scale-95 group" href="#">
+<span class="material-symbols-outlined" data-icon="queue_music">queue_music</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest">Queue</span>
+</a>
+<a class="text-[#adaaaa] flex flex-col items-center gap-1 hover:text-white transition-all active:scale-95 group" href="#">
+<span class="material-symbols-outlined" data-icon="match_word">match_word</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest">Lyrics</span>
+</a>
+<a class="text-[#adaaaa] flex flex-col items-center gap-1 hover:text-white transition-all active:scale-95 group" href="#">
+<span class="material-symbols-outlined" data-icon="devices">devices</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest">Devices</span>
+</a>
+</div>
+<!-- Playback Controls (Right Side) -->
+<div class="hidden md:flex items-center justify-end gap-6 w-1/4">
+<div class="flex items-center gap-4">
+<button class="text-white"><span class="material-symbols-outlined" data-icon="shuffle">shuffle</span></button>
+<button class="text-white"><span class="material-symbols-outlined" data-icon="skip_previous">skip_previous</span></button>
+<button class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center hover:scale-105 active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="play_arrow" data-variation="fill">play_arrow</span>
+</button>
+<button class="text-white"><span class="material-symbols-outlined" data-icon="skip_next">skip_next</span></button>
+<button class="text-white"><span class="material-symbols-outlined" data-icon="repeat">repeat</span></button>
+</div>
+</div>
+</footer>
+</body></html>

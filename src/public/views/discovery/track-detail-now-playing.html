@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Local Bongo - Now Playing</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;family=Inter:wght@300..700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-secondary-container": "#e2ffe9",
+            "tertiary-dim": "#00d4ee",
+            "surface-container-high": "#20201f",
+            "on-secondary-fixed": "#00492b",
+            "on-error": "#450900",
+            "inverse-surface": "#fcf9f8",
+            "tertiary-fixed": "#0fe3ff",
+            "on-secondary-fixed-variant": "#006940",
+            "primary-dim": "#63ef82",
+            "secondary-fixed-dim": "#6deca8",
+            "primary-container": "#1cb853",
+            "error-dim": "#d53d18",
+            "on-surface-variant": "#adaaaa",
+            "on-primary-container": "#002a0c",
+            "surface-variant": "#262626",
+            "primary-fixed-dim": "#63ef82",
+            "tertiary": "#88ebff",
+            "on-tertiary-fixed": "#003840",
+            "tertiary-container": "#0fe3ff",
+            "secondary-dim": "#6deca8",
+            "inverse-primary": "#006e2d",
+            "on-secondary": "#005e39",
+            "surface-tint": "#72fe8f",
+            "surface-container-highest": "#262626",
+            "surface-container": "#1a1a1a",
+            "inverse-on-surface": "#565555",
+            "primary-fixed": "#72fe8f",
+            "primary": "#72fe8f",
+            "secondary-fixed": "#7cfbb5",
+            "surface-bright": "#2c2c2c",
+            "error-container": "#b92902",
+            "surface-container-low": "#131313",
+            "secondary-container": "#006d42",
+            "on-primary": "#005f26",
+            "on-primary-fixed": "#004a1c",
+            "surface-container-lowest": "#000000",
+            "on-background": "#ffffff",
+            "error": "#ff7351",
+            "surface": "#0e0e0e",
+            "on-primary-fixed-variant": "#006a2b",
+            "outline-variant": "#484847",
+            "outline": "#767575",
+            "background": "#0e0e0e",
+            "tertiary-fixed-dim": "#00d4ee",
+            "on-tertiary-fixed-variant": "#005763",
+            "on-error-container": "#ffd2c8",
+            "on-tertiary-container": "#004d58",
+            "on-tertiary": "#005762",
+            "surface-dim": "#0e0e0e",
+            "secondary": "#7cfbb5",
+            "on-surface": "#ffffff"
+          },
+          fontFamily: {
+            "headline": ["Manrope"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    body {
+      background-color: #0e0e0e;
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+    }
+    .monolith-gradient {
+      background: linear-gradient(135deg, #72fe8f 0%, #1cb853 100%);
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #0e0e0e;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #262626;
+      border-radius: 10px;
+    }
+  </style>
+
+<link href="/assets/css/prototype.css" rel="stylesheet"/>
+<link href="/assets/css/app-shell.css" rel="stylesheet"/>
+<script defer="" src="/assets/js/prototype.js"></script>
+<script defer="" src="/assets/js/app-shell.js"></script>
+<script defer="" src="/assets/js/public-pages.js"></script>
+<link href="/assets/css/sidebar-unified.css" rel="stylesheet"/>
+<script defer="" src="/assets/js/sidebar-unified.js"></script>
+</head>
+<body class="bg-surface-dim selection:bg-primary selection:text-on-primary-container" data-page="track-detail-now-playing" data-section="discovery" data-title="Track Detail / Now Playing">
+<!-- Side Navigation Rail (Desktop) -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-[#0e0e0e] flex flex-col py-8 space-y-6 z-50 hidden md:flex">
+<div class="px-8 mb-4">
+<h1 class="text-2xl font-black text-white font-headline leading-tight">Local<br/><span class="text-primary tracking-tighter">Bongo</span></h1>
+</div>
+<nav class="flex-1">
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-4 text-[#adaaaa] pl-5 py-3 hover:bg-[#1a1a1a] hover:text-white transition-all group" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-headline font-bold text-sm">Home</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-4 text-[#adaaaa] pl-5 py-3 hover:bg-[#1a1a1a] hover:text-white transition-all group" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-headline font-bold text-sm">Discovery</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-4 text-white border-l-4 border-primary pl-4 py-3 bg-[#1a1a1a]/50" href="#">
+<span class="material-symbols-outlined">library_music</span>
+<span class="font-headline font-bold text-sm">Library</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-4 text-[#adaaaa] pl-5 py-3 hover:bg-[#1a1a1a] hover:text-white transition-all group" href="#">
+<span class="material-symbols-outlined">download_for_offline</span>
+<span class="font-headline font-bold text-sm">Downloads</span>
+</a>
+</li>
+</ul>
+</nav>
+<div class="px-6">
+<button class="w-full monolith-gradient text-on-primary-container font-headline font-extrabold py-3 rounded-full active:scale-95 transition-transform text-sm uppercase tracking-wider">
+        Upgrade to Pro
+      </button>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="md:pl-64 min-h-screen pb-32">
+<!-- Top Header -->
+<header class="fixed top-0 right-0 left-0 md:left-64 bg-black/70 backdrop-blur-xl z-40 flex justify-between items-center px-8 py-4">
+<div class="flex items-center gap-4 flex-1 max-w-xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="w-full bg-surface-container-highest border-none rounded-full py-2 pl-10 pr-4 text-sm focus:ring-1 focus:ring-primary placeholder:text-on-surface-variant/50" placeholder="Search track, artist, album..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6 ml-8">
+<button class="text-on-surface-variant hover:text-white transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="text-on-surface-variant hover:text-white transition-colors">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Content Section -->
+<section class="pt-28 px-8 max-w-7xl mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+<!-- Artwork Column (Asymmetric Grid) -->
+<div class="lg:col-span-5 space-y-8">
+<div class="aspect-square w-full bg-surface-container rounded-xl overflow-hidden group relative">
+<img alt="Track Artwork" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Abstract cinematic 3D render of vibrant emerald liquid crystals floating in a deep obsidian void with dramatic high-contrast lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCswflTs1YIuVHzc1KmmqAqwJRKYPH36DpuVA-NBP7Hmbj8jZtcP-xrjWKzcdw0kF6YXHUZXrwJ5GDggYmSsGjmEMTi7XKDKtd5mEvLkuwkyZVevmvwOwb6jE4BDxRKHXEjNH11Axzv98I90O2ClJmHzTY5qMmkEGsJL2UKuGkqr1A_vOXkN5wnHmFV0TmpBoq9xLlylfVKVbcMb0F3oWrWvX7_0LTlIcbQVlK2guhQl2pwC_qsngxQnwwk3d6rXPqjdcsG0MiOYls"/>
+<div class="absolute top-4 left-4">
+<span class="bg-black/60 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-bold tracking-widest text-primary uppercase flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">bolt</span> Optimized for low data
+              </span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="bg-surface-container-highest text-on-surface-variant px-4 py-1.5 rounded-full text-xs font-bold tracking-tight">ELECTRONIC</span>
+<span class="bg-surface-container-highest text-on-surface-variant px-4 py-1.5 rounded-full text-xs font-bold tracking-tight">AMBIENT</span>
+</div>
+<div class="flex gap-4">
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="text-xs font-bold">12.4k</span>
+</button>
+<button class="flex items-center gap-2 text-on-surface-variant hover:text-white transition-colors">
+<span class="material-symbols-outlined">share</span>
+<span class="text-xs font-bold">Share</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Info & Controls Column -->
+<div class="lg:col-span-7 flex flex-col gap-10">
+<div class="space-y-4">
+<h2 class="text-6xl font-black font-headline tracking-tighter leading-none">MONOLITHIC<br/>FREQUENCY</h2>
+<p class="text-primary font-headline text-2xl font-medium tracking-tight">Aetheris &amp; Voidwalker</p>
+</div>
+<!-- Stats Grid -->
+<div class="grid grid-cols-3 gap-1 bg-surface-container rounded-xl overflow-hidden">
+<div class="bg-surface-container-low p-4 flex flex-col gap-1">
+<span class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Streams</span>
+<span class="text-xl font-headline font-black">2.8M</span>
+</div>
+<div class="bg-surface-container-low p-4 flex flex-col gap-1">
+<span class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Downloads</span>
+<span class="text-xl font-headline font-black">450K</span>
+</div>
+<div class="bg-surface-container-low p-4 flex flex-col gap-1">
+<span class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Filesize</span>
+<span class="text-xl font-headline font-black text-primary">3.2 MB</span>
+</div>
+</div>
+<!-- Description -->
+<div class="space-y-3">
+<div class="flex justify-between items-center border-b border-white/5 pb-2">
+<h3 class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">Description</h3>
+<button class="text-xs font-bold text-primary">READ MORE</button>
+</div>
+<p class="text-sm text-on-surface-variant leading-relaxed line-clamp-3">
+              An immersive sonic journey carved from deep-space radio emissions and granular synthesis. Designed specifically for low-bandwidth environments without compromising on the depth of the soundstage. Part of the "Obsidian Gallery" sessions.
+            </p>
+</div>
+<!-- Main Controls -->
+<div class="bg-surface-container-high p-8 rounded-xl space-y-6">
+<!-- Scrub Bar -->
+<div class="space-y-2">
+<div class="relative w-full h-1.5 bg-surface-variant rounded-full overflow-hidden">
+<!-- Buffer Indicator -->
+<div class="absolute top-0 left-0 h-full bg-white/10 w-[85%]"></div>
+<!-- Progress -->
+<div class="absolute top-0 left-0 h-full bg-primary w-[35%]"></div>
+</div>
+<div class="flex justify-between items-center text-[10px] font-bold tracking-widest text-on-surface-variant">
+<span>01:42</span>
+<span>04:56</span>
+</div>
+</div>
+<!-- Interaction Row -->
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-6">
+<button class="text-on-surface hover:text-primary transition-colors"><span class="material-symbols-outlined text-3xl">shuffle</span></button>
+<button class="text-on-surface hover:text-primary transition-colors"><span class="material-symbols-outlined text-4xl">skip_previous</span></button>
+<button class="w-16 h-16 monolith-gradient rounded-full flex items-center justify-center text-on-primary-container active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<button class="text-on-surface hover:text-primary transition-colors"><span class="material-symbols-outlined text-4xl">skip_next</span></button>
+<button class="text-on-surface hover:text-primary transition-colors"><span class="material-symbols-outlined text-3xl">repeat</span></button>
+</div>
+<div class="flex gap-3">
+<button class="bg-surface-variant hover:bg-surface-bright text-white px-6 py-3 rounded-full flex items-center gap-2 transition-all active:scale-95">
+<span class="material-symbols-outlined text-lg">download</span>
+<span class="text-xs font-bold uppercase tracking-wider">Get (3.2 MB)</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Share Section -->
+<div class="space-y-4">
+<h3 class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">Share Track</h3>
+<div class="flex gap-4">
+<button class="flex-1 bg-surface-container py-3 rounded-lg flex items-center justify-center gap-2 hover:bg-surface-variant transition-colors group">
+<img alt="WhatsApp" class="w-4 h-4 grayscale group-hover:grayscale-0 transition-all" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcy-rG3D3N6eL8WFECMJ46RfliXLL-N1YUn1sCglXwQAaLceCoXvbrrCm_emExqWQHVTIPPABwFYq4TzwHrcl_vVTTeBTp_xTepF-0pdX8REApFKiX4-E-hK0u0yANYV9nq9Dpx_OQK0fmX8TuDt_yR8KnkLgBoI91lbgiGATVnrhEGAzegdIDzNjDw9AcPOFXt5RTx9BuQJHIbpmzFoAVcMVmiNzqzpBpaIBWexL7SFx4e2XUAssZlFLSCUKyAnOu1QuHb6S10LU"/>
+<span class="text-xs font-bold">WhatsApp</span>
+</button>
+<button class="flex-1 bg-surface-container py-3 rounded-lg flex items-center justify-center gap-2 hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-lg text-on-surface-variant">link</span>
+<span class="text-xs font-bold">Copy Link</span>
+</button>
+<button class="bg-surface-container w-12 rounded-lg flex items-center justify-center hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-lg">more_horiz</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation (Mobile Only / Persistent Status) -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 h-24 bg-[#131313]/90 backdrop-blur-2xl z-50 border-t border-white/5 md:hidden">
+<a class="text-[#adaaaa] flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-2xl group-hover:text-white">music_note</span>
+<span class="font-body text-[10px] uppercase tracking-widest">Playing</span>
+</a>
+<a class="text-primary flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">queue_music</span>
+<span class="font-body text-[10px] uppercase tracking-widest">Queue</span>
+</a>
+<a class="text-[#adaaaa] flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-2xl group-hover:text-white">match_word</span>
+<span class="font-body text-[10px] uppercase tracking-widest">Lyrics</span>
+</a>
+<a class="text-[#adaaaa] flex flex-col items-center gap-1 group" href="#">
+<span class="material-symbols-outlined text-2xl group-hover:text-white">devices</span>
+<span class="font-body text-[10px] uppercase tracking-widest">Devices</span>
+</a>
+</nav>
+<!-- Persistent Player Mini (Desktop Only) -->
+<div class="fixed bottom-0 left-0 right-0 bg-[#0e0e0e] h-20 border-t border-white/5 flex items-center px-8 z-50 hidden md:flex">
+<div class="flex items-center gap-4 w-1/4">
+<img class="w-12 h-12 rounded object-cover" data-alt="Small thumbnail of the emerald liquid crystal artwork" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaLeGly5trtW3raIMt6x5sFsll_jAXwxgDI72T702PfqsRyGTtBjO8hcYkKYf--iPLmU1VpTY7j_FnBmMhVuQ_rjqJmI_suIVRLWY1-1Fy0x69j0QMpXF7uko3FvoMOBZ29K9Ub7iJwelaCDsMCu67_mo0eoMLHrnMeRrZcwH-2T4JD57beDmr7NbpbZkC9jgFgDbYMkuONRJ4xaxxTXvf0pjOyXuCe-MxpseNU95XfZ_5HIxJzbUvvU8WsZm2IBZZNudsYKJ8ph4"/>
+<div>
+<p class="text-sm font-bold truncate">MONOLITHIC FREQUENCY</p>
+<p class="text-[10px] text-on-surface-variant font-bold tracking-widest uppercase">Aetheris</p>
+</div>
+<button class="ml-2 text-primary"><span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">favorite</span></button>
+</div>
+<div class="flex flex-col items-center flex-1 max-w-2xl px-8">
+<div class="flex items-center gap-6 mb-1">
+<span class="material-symbols-outlined text-xl text-on-surface-variant hover:text-white cursor-pointer">shuffle</span>
+<span class="material-symbols-outlined text-2xl text-on-surface hover:text-white cursor-pointer">skip_previous</span>
+<div class="w-8 h-8 bg-white rounded-full flex items-center justify-center text-black hover:scale-105 active:scale-95 transition-transform cursor-pointer">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+<span class="material-symbols-outlined text-2xl text-on-surface hover:text-white cursor-pointer">skip_next</span>
+<span class="material-symbols-outlined text-xl text-on-surface-variant hover:text-white cursor-pointer">repeat</span>
+</div>
+<div class="w-full flex items-center gap-2">
+<span class="text-[10px] font-bold text-on-surface-variant">01:42</span>
+<div class="flex-1 h-1 bg-surface-variant rounded-full relative group cursor-pointer">
+<div class="absolute inset-0 bg-primary w-[35%] rounded-full group-hover:bg-primary-dim"></div>
+<div class="absolute left-[35%] top-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant">04:56</span>
+</div>
+</div>
+<div class="w-1/4 flex justify-end items-center gap-4">
+<span class="material-symbols-outlined text-xl text-on-surface-variant cursor-pointer hover:text-white">lyrics</span>
+<span class="material-symbols-outlined text-xl text-on-surface-variant cursor-pointer hover:text-white">queue_music</span>
+<span class="material-symbols-outlined text-xl text-on-surface-variant cursor-pointer hover:text-white">devices</span>
+<div class="flex items-center gap-2 w-24">
+<span class="material-symbols-outlined text-xl text-on-surface-variant">volume_up</span>
+<div class="flex-1 h-1 bg-surface-variant rounded-full">
+<div class="h-full bg-on-surface-variant w-[70%] rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</body></html>

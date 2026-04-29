@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-dim": "#0e0e0e",
+            "on-surface-variant": "#adaaaa",
+            "on-secondary-fixed": "#00492b",
+            "error-container": "#b92902",
+            "primary": "#72fe8f",
+            "outline-variant": "#484847",
+            "on-primary": "#005f26",
+            "on-background": "#ffffff",
+            "surface": "#0e0e0e",
+            "tertiary-fixed": "#0fe3ff",
+            "on-error-container": "#ffd2c8",
+            "tertiary-fixed-dim": "#00d4ee",
+            "secondary-fixed-dim": "#6deca8",
+            "primary-dim": "#63ef82",
+            "surface-container-lowest": "#000000",
+            "on-secondary": "#005e39",
+            "on-tertiary": "#005762",
+            "surface-container-low": "#131313",
+            "on-primary-container": "#002a0c",
+            "error": "#ff7351",
+            "surface-variant": "#262626",
+            "on-surface": "#ffffff",
+            "inverse-surface": "#fcf9f8",
+            "on-primary-fixed-variant": "#006a2b",
+            "tertiary-dim": "#00d4ee",
+            "secondary-fixed": "#7cfbb5",
+            "primary-container": "#1cb853",
+            "surface-bright": "#2c2c2c",
+            "outline": "#767575",
+            "background": "#0e0e0e",
+            "tertiary": "#88ebff",
+            "on-error": "#450900",
+            "error-dim": "#d53d18",
+            "surface-container": "#1a1a1a",
+            "on-tertiary-fixed-variant": "#005763",
+            "on-tertiary-container": "#004d58",
+            "primary-fixed-dim": "#63ef82",
+            "primary-fixed": "#72fe8f",
+            "secondary-container": "#006d42",
+            "on-secondary-fixed-variant": "#006940",
+            "surface-tint": "#72fe8f",
+            "secondary-dim": "#6deca8",
+            "on-primary-fixed": "#004a1c",
+            "tertiary-container": "#0fe3ff",
+            "on-tertiary-fixed": "#003840",
+            "on-secondary-container": "#e2ffe9",
+            "inverse-on-surface": "#565555",
+            "surface-container-high": "#20201f",
+            "secondary": "#7cfbb5",
+            "surface-container-highest": "#262626",
+            "inverse-primary": "#006e2d"
+          },
+          fontFamily: {
+            "headline": ["Manrope"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    body {
+      background-color: #000000;
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+    }
+    .glass-header {
+      backdrop-filter: blur(20px);
+    }
+  </style>
+
+<link href="/assets/css/prototype.css" rel="stylesheet"/>
+<link href="/assets/css/app-shell.css" rel="stylesheet"/>
+<script defer="" src="/assets/js/prototype.js"></script>
+<script defer="" src="/assets/js/app-shell.js"></script>
+<script defer="" src="/assets/js/artist.js"></script>
+<link href="/assets/css/sidebar-unified.css" rel="stylesheet"/>
+<script defer="" src="/assets/js/sidebar-unified.js"></script>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body selection:bg-primary selection:text-on-primary-container" data-page="artist-dashboard" data-section="artist" data-title="Artist Dashboard">
+<!-- SideNavBar Anchor -->
+<aside class="bg-neutral-950 h-screen w-64 fixed left-0 top-0 flex flex-col h-full py-8 px-4 z-50 overflow-y-auto">
+<div class="mb-10 px-2">
+<div class="text-xl font-bold tracking-tighter text-white font-headline">Local Bongo</div>
+<div class="text-[10px] font-headline uppercase tracking-widest text-on-surface-variant opacity-60">Artist Suite</div>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-neutral-400 font-medium hover:text-white hover:bg-neutral-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-headline uppercase tracking-tight text-sm">Home</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-primary font-bold border-r-2 border-primary bg-neutral-900 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-headline uppercase tracking-tight text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-neutral-400 font-medium hover:text-white hover:bg-neutral-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">cloud_upload</span>
+<span class="font-headline uppercase tracking-tight text-sm">Upload</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-lg text-neutral-400 font-medium hover:text-white hover:bg-neutral-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">person_pin</span>
+<span class="font-headline uppercase tracking-tight text-sm">Profile</span>
+</a>
+</nav>
+<div class="mt-auto pt-8 border-t border-white/5 px-2">
+<button class="w-full py-4 rounded-full bg-gradient-to-br from-primary to-primary-container text-on-primary-container font-headline font-bold text-sm uppercase tracking-wider hover:brightness-110 active:scale-95 transition-all">
+        Release Track
+      </button>
+<div class="flex items-center gap-3 mt-8">
+<img alt="Artist Profile Avatar" class="w-10 h-10 rounded-full object-cover grayscale brightness-125" data-alt="portrait of a focused male music artist with dreadlocks in a professional recording studio setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC31YeKnXi5luOcl6VWnl3YUyZF-eq-flo0kLFyNsKV5nAyHBRqpKg3oX0Cjo5miWRl1JUd3EEAWuoHosm51Oy7Os1qWHy90jUstrhiNBcKrTqhbgEKiXOOumIIBnbJhLEwKpO1j-EaM6WgfK_AMiWl-etAm9CpkcEiDaFqtt1GnXfquGcxTG7j7nj9_T6rsk3ROU0gUUeJ4fg-FepUzR4PAkeYkXnHAasJtp_E3lrFPbqe0qhH4TLTVX5SBBlae0V2ObjBUJDQUcc"/>
+<div class="overflow-hidden">
+<p class="text-xs font-bold truncate" data-artist-name>Artist</p>
+<p class="text-[10px] text-on-surface-variant truncate" data-artist-role>Artist</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- TopAppBar Anchor -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] bg-neutral-950/70 backdrop-blur-xl flex justify-between items-center px-8 h-16 z-40">
+<div class="flex items-center gap-4">
+<h1 class="font-headline font-bold text-lg text-on-surface">Artist Dashboard</h1>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative group">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant text-sm">search</span>
+<input class="bg-surface-container-highest border-none rounded-full py-1.5 pl-10 pr-4 text-xs w-64 focus:ring-1 focus:ring-primary/30 transition-all placeholder:text-on-surface-variant/50" placeholder="Search analytics..." type="text"/>
+</div>
+<div class="flex gap-4 items-center">
+<span class="material-symbols-outlined text-neutral-400 hover:text-white cursor-pointer active:scale-95 transition-all" title="Notifications">notifications</span>
+<span class="material-symbols-outlined text-neutral-400 hover:text-white cursor-pointer active:scale-95 transition-all" title="Settings">settings</span>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="ml-64 pt-16 min-h-screen bg-surface-container-lowest">
+<!-- Hero Section -->
+<section class="px-12 py-12">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-8">
+<div>
+<p class="text-primary font-headline font-bold text-sm tracking-widest uppercase mb-2">Backstage Access</p>
+<h2 class="text-5xl md:text-7xl font-headline font-extrabold tracking-tighter leading-none mb-4" data-artist-greeting>Hello, Artist</h2>
+<p class="text-on-surface-variant max-w-xl text-lg font-light leading-relaxed" data-artist-bio>Your catalog is live. Track your releases and publish the next one when ready.</p>
+</div>
+<div class="flex gap-4 mb-2">
+<a class="bg-gradient-to-br from-primary to-primary-container px-8 py-4 rounded-full text-on-primary-container font-headline font-extrabold text-sm uppercase tracking-wider hover:brightness-110 hover:scale-[1.02] transition-all inline-flex" href="/upload-track">
+            Upload new track
+          </a>
+</div>
+</div>
+</section>
+<!-- Stats Grid -->
+<section class="px-12 pb-12">
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Stat Card 1 -->
+<div class="bg-surface-container border border-outline-variant/10 p-8 rounded-xl group hover:bg-surface-variant transition-colors duration-300">
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-4">Tracks Uploaded</p>
+<div class="flex items-baseline justify-between">
+<span class="text-4xl font-headline font-extrabold tracking-tighter" data-stat="tracks_uploaded">12</span>
+<span class="material-symbols-outlined text-primary text-xl">audiotrack</span>
+</div>
+</div>
+<!-- Stat Card 2 -->
+<div class="bg-surface-container border border-outline-variant/10 p-8 rounded-xl group hover:bg-surface-variant transition-colors duration-300">
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-4">Total Streams</p>
+<div class="flex items-baseline justify-between">
+<span class="text-4xl font-headline font-extrabold tracking-tighter" data-stat="total_streams">2.8M</span>
+<span class="material-symbols-outlined text-tertiary text-xl">insights</span>
+</div>
+</div>
+<!-- Stat Card 3 -->
+<div class="bg-surface-container border border-outline-variant/10 p-8 rounded-xl group hover:bg-surface-variant transition-colors duration-300">
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-4">Total Downloads</p>
+<div class="flex items-baseline justify-between">
+<span class="text-4xl font-headline font-extrabold tracking-tighter" data-stat="total_downloads">450K</span>
+<span class="material-symbols-outlined text-secondary text-xl">download_for_offline</span>
+</div>
+</div>
+<!-- Stat Card 4 -->
+<div class="bg-surface-container border border-outline-variant/10 p-8 rounded-xl group hover:bg-surface-variant transition-colors duration-300">
+<p class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-4">Likes Received</p>
+<div class="flex items-baseline justify-between">
+<span class="text-4xl font-headline font-extrabold tracking-tighter" data-stat="total_likes">12.4K</span>
+<span class="material-symbols-outlined text-error text-xl">favorite</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Activity & Actions Grid -->
+<section class="px-12 pb-24">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+<!-- Recent Activity List -->
+<div class="lg:col-span-2">
+<div class="flex items-center justify-between mb-8">
+<h3 class="text-2xl font-headline font-bold">Recent Activity</h3>
+<button class="text-xs font-bold text-primary uppercase tracking-widest hover:underline">View All</button>
+</div>
+<div class="space-y-4">
+<div data-dashboard-activity></div>
+</div>
+</div>
+<!-- Quick Actions & Profile Status -->
+<div class="lg:col-span-1">
+<div class="bg-surface-container rounded-2xl p-8 border border-outline-variant/10">
+<h3 class="text-xl font-headline font-bold mb-6">Management</h3>
+<div class="space-y-4">
+<button class="w-full flex items-center justify-between p-4 rounded-xl border border-outline-variant/20 hover:bg-surface-variant hover:border-primary/30 transition-all group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">library_music</span>
+<span class="font-medium">Manage tracks</span>
+</div>
+<span class="material-symbols-outlined text-sm opacity-30 group-hover:opacity-100 transition-opacity">arrow_forward_ios</span>
+</button>
+<button class="w-full flex items-center justify-between p-4 rounded-xl border border-outline-variant/20 hover:bg-surface-variant hover:border-primary/30 transition-all group">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">person_edit</span>
+<span class="font-medium">Edit profile</span>
+</div>
+<span class="material-symbols-outlined text-sm opacity-30 group-hover:opacity-100 transition-opacity">arrow_forward_ios</span>
+</button>
+</div>
+<div class="mt-12 p-6 bg-surface-container-high rounded-xl relative overflow-hidden">
+<div class="relative z-10">
+<p class="text-[10px] font-bold text-primary uppercase tracking-widest mb-1">Fan Sentiment</p>
+<p class="text-lg font-bold">Trending High</p>
+<div class="mt-4 h-1 w-full bg-white/5 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[88%]"></div>
+</div>
+<p class="mt-2 text-xs text-on-surface-variant">88% positive feedback on latest uploads</p>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-5 pointer-events-none">
+<span class="material-symbols-outlined text-8xl" style="font-variation-settings: 'FILL' 1;">trending_up</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Contextual FAB - Suppression on Dashboard Check: Not suppressed as it's a primary ecosystem screen -->
+<button class="fixed bottom-10 right-10 w-16 h-16 rounded-full bg-primary flex items-center justify-center text-on-primary hover:scale-110 active:scale-95 transition-all z-50">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+</body></html>

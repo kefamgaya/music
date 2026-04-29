@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Edit Artist Profile | Local Bongo</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-dim": "#0e0e0e",
+                        "on-surface-variant": "#adaaaa",
+                        "on-secondary-fixed": "#00492b",
+                        "error-container": "#b92902",
+                        "primary": "#72fe8f",
+                        "outline-variant": "#484847",
+                        "on-primary": "#005f26",
+                        "on-background": "#ffffff",
+                        "surface": "#0e0e0e",
+                        "tertiary-fixed": "#0fe3ff",
+                        "on-error-container": "#ffd2c8",
+                        "tertiary-fixed-dim": "#00d4ee",
+                        "secondary-fixed-dim": "#6deca8",
+                        "primary-dim": "#63ef82",
+                        "surface-container-lowest": "#000000",
+                        "on-secondary": "#005e39",
+                        "on-tertiary": "#005762",
+                        "surface-container-low": "#131313",
+                        "on-primary-container": "#002a0c",
+                        "error": "#ff7351",
+                        "surface-variant": "#262626",
+                        "on-surface": "#ffffff",
+                        "inverse-surface": "#fcf9f8",
+                        "on-primary-fixed-variant": "#006a2b",
+                        "tertiary-dim": "#00d4ee",
+                        "secondary-fixed": "#7cfbb5",
+                        "primary-container": "#1cb853",
+                        "surface-bright": "#2c2c2c",
+                        "outline": "#767575",
+                        "background": "#0e0e0e",
+                        "tertiary": "#88ebff",
+                        "on-error": "#450900",
+                        "error-dim": "#d53d18",
+                        "surface-container": "#1a1a1a",
+                        "on-tertiary-fixed-variant": "#005763",
+                        "on-tertiary-container": "#004d58",
+                        "primary-fixed-dim": "#63ef82",
+                        "primary-fixed": "#72fe8f",
+                        "secondary-container": "#006d42",
+                        "on-secondary-fixed-variant": "#006940",
+                        "surface-tint": "#72fe8f",
+                        "secondary-dim": "#6deca8",
+                        "on-primary-fixed": "#004a1c",
+                        "tertiary-container": "#0fe3ff",
+                        "on-tertiary-fixed": "#003840",
+                        "on-secondary-container": "#e2ffe9",
+                        "inverse-on-surface": "#565555",
+                        "surface-container-high": "#20201f",
+                        "secondary": "#7cfbb5",
+                        "surface-container-highest": "#262626",
+                        "inverse-primary": "#006e2d"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+        }
+        .font-headline {
+            font-family: 'Manrope', sans-serif;
+        }
+    </style>
+
+<link href="/assets/css/prototype.css" rel="stylesheet"/>
+<link href="/assets/css/app-shell.css" rel="stylesheet"/>
+<script defer="" src="/assets/js/prototype.js"></script>
+<script defer="" src="/assets/js/app-shell.js"></script>
+<script defer="" src="/assets/js/artist.js"></script>
+<link href="/assets/css/sidebar-unified.css" rel="stylesheet"/>
+<script defer="" src="/assets/js/sidebar-unified.js"></script>
+</head>
+<body class="bg-surface-container-lowest min-h-screen" data-page="edit-artist-profile" data-section="artist" data-title="Edit Artist Profile">
+<!-- SideNavBar Anchor -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-neutral-950 flex flex-col py-8 px-4 z-50">
+<div class="mb-12">
+<h1 class="text-xl font-bold tracking-tighter text-white font-headline">Local Bongo</h1>
+<p class="text-[10px] uppercase tracking-[0.2em] text-on-surface-variant font-headline mt-1">Artist Suite</p>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-3 py-3 px-4 rounded-lg transition-colors duration-200 text-neutral-400 font-medium hover:text-white font-headline uppercase tracking-tight text-sm" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+                Home
+            </a>
+<a class="flex items-center gap-3 py-3 px-4 rounded-lg transition-colors duration-200 text-neutral-400 font-medium hover:text-white font-headline uppercase tracking-tight text-sm" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 py-3 px-4 rounded-lg transition-colors duration-200 text-neutral-400 font-medium hover:text-white font-headline uppercase tracking-tight text-sm" href="#">
+<span class="material-symbols-outlined" data-icon="cloud_upload">cloud_upload</span>
+                Upload
+            </a>
+<a class="flex items-center gap-3 py-3 px-4 rounded-lg transition-colors duration-200 text-primary font-bold border-r-2 border-primary font-headline uppercase tracking-tight text-sm" href="#">
+<span class="material-symbols-outlined" data-icon="person_pin">person_pin</span>
+                Profile
+            </a>
+</nav>
+<button class="mt-auto bg-primary text-on-primary font-headline font-bold py-4 rounded-full flex items-center justify-center gap-2 hover:brightness-110 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined text-xl" data-icon="add">add</span>
+            Release Track
+        </button>
+</aside>
+<!-- TopAppBar Anchor -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] flex justify-between items-center px-8 h-16 z-40 bg-neutral-950/70 backdrop-blur-xl">
+<div class="flex items-center gap-4">
+<h2 class="text-white font-headline font-bold text-lg">Edit Artist Profile</h2>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative group">
+<span class="material-symbols-outlined text-neutral-400 group-hover:text-white cursor-pointer transition-opacity" data-icon="notifications">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-primary rounded-full"></span>
+</div>
+<span class="material-symbols-outlined text-neutral-400 hover:text-white cursor-pointer transition-opacity" data-icon="settings">settings</span>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-variant border border-outline-variant">
+<img alt="Artist Profile Avatar" class="w-full h-full object-cover" data-alt="Close-up portrait of a digital artist with neon highlights against a dark studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDrghDnX5WK_JDw_iOb8acNJTmihRPCKCkRhoELU0s1gURChvH1KCHqoKQoBZk9rGpFrEArjdOxdSU2OBQQiDokTDUYkEW_W6s07SgL5bwp_-UtPVII2ZfZAU2M8Xq67NoSdS90i8bJTuiBBM-WYPDapqKENa6AmI8kiCLiRI8ESHeNoiyOcJ3yE9JkiUp5Eh_wcBurCgPIdHygoYKZaJ3S0E7exLgtc3HxIpumFILtt0A5DVzvnZCUG-u2QgSgrbBz3ii7-lNlc5g"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-24 pb-16 px-12 max-w-4xl">
+<div class="flex flex-col gap-12">
+<!-- Profile Image Section -->
+<section class="flex items-center gap-8 bg-surface-container p-8 rounded-xl">
+<div class="relative group">
+<div class="w-40 h-40 rounded-full border-4 border-surface-container-highest overflow-hidden bg-surface-container-low">
+<img alt="Artist Profile Avatar" class="w-full h-full object-cover" data-alt="Professional studio headshot of a musician with dramatic low-key lighting and deep shadows" data-profile-image-preview src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0C-tuYQ8wQZdB917ulIXuCAKgK56Uv7xRlEUcyosTos20TOEjRL-bohc4e4_GVUPKivOrOEsPFMdLvIcr1qcVctmJFXYFCFOn1Hs6NkIKpsRLmsg1qQDTbVtm4MGMntHc1z9hxKQ9M6MerL7SaFKO8KcE2Ok02ak2BsL9zTdMhaGyKP0ZP8Plbig0fxc1mf5AV5IewDt1MfOerSoLbnKsDF3GdhxU5YVv4NflNN3m08DHqK77t6i8z3S4t3WyU2L4opdDw2M1xck"/>
+</div>
+<label class="absolute inset-0 flex items-center justify-center bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer rounded-full" for="avatar-upload">
+<span class="material-symbols-outlined text-white text-3xl" data-icon="photo_camera">photo_camera</span>
+</label>
+<input accept="image/png,image/jpeg,image/webp" class="hidden" form="artist-profile-form" id="avatar-upload" name="profile_image_file" type="file"/>
+</div>
+<div class="flex flex-col gap-3">
+<h3 class="font-headline font-bold text-xl text-white">Profile Photo</h3>
+<p class="text-on-surface-variant text-sm max-w-xs">Upload a square image, at least 1000x1000px. This will be shown on all streaming platforms.</p>
+<p class="text-[11px] uppercase tracking-[0.18em] text-on-surface-variant" data-profile-image-name>No custom image selected</p>
+<div class="flex gap-4 mt-2">
+<label class="bg-surface-variant hover:bg-surface-bright text-white text-xs font-bold py-2 px-6 rounded-full transition-colors uppercase tracking-wider cursor-pointer" for="avatar-upload">Change</label>
+<button class="text-error hover:text-error-dim text-xs font-bold py-2 px-4 transition-colors uppercase tracking-wider" data-profile-image-remove type="button">Remove</button>
+</div>
+</div>
+</section>
+<!-- Form Content -->
+<form action="/artist/save-profile" class="flex flex-col gap-8" enctype="multipart/form-data" id="artist-profile-form" method="POST">
+<input name="remove_profile_image" type="hidden" value="0"/>
+<!-- Display Name Field -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-end">
+<label class="font-headline font-bold text-sm text-on-surface-variant uppercase tracking-widest" for="display-name">Display Name</label>
+<span class="text-[10px] text-on-surface-variant font-mono">14 / 32</span>
+</div>
+<input class="bg-surface-container-highest border-none rounded-lg p-4 text-white focus:ring-2 focus:ring-primary transition-all font-body text-lg" id="display-name" name="display_name" placeholder="Enter artist name" required="" type="text" value="Local Bongo"/>
+<p class="text-[11px] text-on-surface-variant mt-1">This is how your name will appear to fans. Changing this may affect your verified status.</p>
+</div>
+<!-- Biography Field -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-end">
+<label class="font-headline font-bold text-sm text-on-surface-variant uppercase tracking-widest" for="biography">Biography</label>
+<span class="text-[10px] text-on-surface-variant font-mono">248 / 1500</span>
+</div>
+<textarea class="bg-surface-container-highest border-none rounded-lg p-4 text-white focus:ring-2 focus:ring-primary transition-all font-body text-base leading-relaxed resize-none" id="biography" name="biography" placeholder="Tell your story..." rows="6">Local Bongo is an underground music platform built for artists and listeners who want an audio-first, low-data experience rooted in the local scene.</textarea>
+<p class="text-[11px] text-on-surface-variant mt-1 italic">Pro Tip: Keep it concise and mention your latest inspirations.</p>
+</div>
+<!-- Genre Chips Section -->
+<div class="flex flex-col gap-4">
+<label class="font-headline font-bold text-sm text-on-surface-variant uppercase tracking-widest">Genre Selection</label>
+<div class="flex flex-wrap gap-3">
+<button class="px-5 py-2 rounded-full bg-secondary-container text-on-secondary-container text-sm font-bold border border-transparent transition-all" type="button">Electronic</button>
+<button class="px-5 py-2 rounded-full bg-surface-variant text-on-surface-variant text-sm font-medium hover:bg-surface-bright transition-all" type="button">Industrial</button>
+<button class="px-5 py-2 rounded-full bg-secondary-container text-on-secondary-container text-sm font-bold border border-transparent transition-all" type="button">Ambient</button>
+<button class="px-5 py-2 rounded-full bg-surface-variant text-on-surface-variant text-sm font-medium hover:bg-surface-bright transition-all" type="button">Techno</button>
+<button class="px-5 py-2 rounded-full bg-surface-variant text-on-surface-variant text-sm font-medium hover:bg-surface-bright transition-all" type="button">Avant-Garde</button>
+<button class="px-5 py-2 rounded-full bg-surface-variant text-primary border border-primary/20 text-sm font-bold hover:bg-primary/10 transition-all flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-lg" data-icon="add">add</span>
+                            Add More
+                        </button>
+</div>
+<input name="genre_summary" type="hidden" value="Electronic, Ambient"/>
+<p class="text-[11px] text-error font-medium">Select at least 2 primary genres for better algorithm matching.</p>
+</div>
+<!-- Form Actions -->
+<div class="flex items-center gap-6 pt-12 mt-4">
+<button class="flex-1 max-w-[280px] bg-gradient-to-br from-primary to-primary-container text-on-primary-container font-headline font-extrabold py-5 rounded-full text-lg uppercase tracking-tighter hover:brightness-110 active:scale-[0.97] transition-all flex items-center justify-center gap-2" type="submit">
+                        Save Changes
+                    </button>
+<button class="text-on-surface-variant font-headline font-bold hover:text-white transition-colors uppercase tracking-widest text-sm" type="button">
+                        Cancel
+                    </button>
+</div>
+</form>
+</div>
+</main>
+<dialog class="w-full max-w-md rounded-[28px] border border-white/10 bg-[#111111] p-0 text-white backdrop:bg-black/70" data-profile-upload-dialog>
+<div class="p-8">
+<div class="flex items-start justify-between gap-4">
+<div>
+<p class="text-[10px] font-bold uppercase tracking-[0.35em] text-primary">Profile Image</p>
+<h3 class="mt-3 text-3xl font-headline font-black tracking-tighter">Uploading artist image</h3>
+</div>
+<button class="hidden text-on-surface-variant" data-profile-upload-close type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<p class="mt-4 text-sm leading-6 text-on-surface-variant" data-profile-upload-message>Preparing image upload...</p>
+<div class="mt-8">
+<div class="mb-2 flex items-center justify-between text-xs font-bold uppercase tracking-[0.22em] text-on-surface-variant">
+<span>Progress</span>
+<span data-profile-upload-value>0%</span>
+</div>
+<div class="h-2 overflow-hidden rounded-full bg-surface-variant">
+<div class="h-full w-0 rounded-full bg-primary transition-all" data-profile-upload-bar></div>
+</div>
+</div>
+</div>
+</dialog>
+<!-- Visual Texture / Background Elements -->
+<div class="fixed top-0 right-0 w-1/3 h-screen bg-gradient-to-l from-primary/5 to-transparent pointer-events-none -z-10"></div>
+<div class="fixed bottom-0 left-0 w-full h-1/4 bg-gradient-to-t from-black to-transparent pointer-events-none -z-10"></div>
+</body></html>

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Local Bongo - Search Results</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-primary-container": "#002a0c",
+                        "on-error": "#450900",
+                        "secondary-fixed": "#7cfbb5",
+                        "secondary-dim": "#6deca8",
+                        "error-dim": "#d53d18",
+                        "surface-container-low": "#131313",
+                        "on-error-container": "#ffd2c8",
+                        "on-tertiary-fixed-variant": "#005763",
+                        "on-tertiary-fixed": "#003840",
+                        "on-background": "#ffffff",
+                        "surface-container-highest": "#262626",
+                        "secondary-fixed-dim": "#6deca8",
+                        "on-secondary-fixed": "#00492b",
+                        "surface-container-lowest": "#000000",
+                        "secondary": "#7cfbb5",
+                        "inverse-on-surface": "#565555",
+                        "primary-fixed-dim": "#63ef82",
+                        "on-secondary-container": "#e2ffe9",
+                        "surface-variant": "#262626",
+                        "on-surface-variant": "#adaaaa",
+                        "surface": "#0e0e0e",
+                        "surface-tint": "#72fe8f",
+                        "error-container": "#b92902",
+                        "outline": "#767575",
+                        "secondary-container": "#006d42",
+                        "on-primary": "#005f26",
+                        "tertiary-fixed": "#0fe3ff",
+                        "on-tertiary-container": "#004d58",
+                        "on-secondary-fixed-variant": "#006940",
+                        "surface-dim": "#0e0e0e",
+                        "tertiary-fixed-dim": "#00d4ee",
+                        "primary": "#72fe8f",
+                        "surface-bright": "#2c2c2c",
+                        "on-surface": "#ffffff",
+                        "tertiary-container": "#0fe3ff",
+                        "tertiary": "#88ebff",
+                        "tertiary-dim": "#00d4ee",
+                        "primary-container": "#1cb853",
+                        "on-primary-fixed": "#004a1c",
+                        "background": "#0e0e0e",
+                        "surface-container": "#1a1a1a",
+                        "on-tertiary": "#005762",
+                        "on-secondary": "#005e39",
+                        "inverse-primary": "#006e2d",
+                        "inverse-surface": "#fcf9f8",
+                        "surface-container-high": "#20201f",
+                        "on-primary-fixed-variant": "#006a2b",
+                        "error": "#ff7351",
+                        "primary-fixed": "#72fe8f",
+                        "primary-dim": "#63ef82",
+                        "outline-variant": "#484847"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #0e0e0e;
+            color: #ffffff;
+            -webkit-font-smoothing: antialiased;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+
+<link href="/assets/css/prototype.css" rel="stylesheet"/>
+<link href="/assets/css/app-shell.css" rel="stylesheet"/>
+<script defer="" src="/assets/js/prototype.js"></script>
+<script defer="" src="/assets/js/app-shell.js"></script>
+<script defer="" src="/assets/js/public-pages.js"></script>
+<link href="/assets/css/sidebar-unified.css" rel="stylesheet"/>
+<script defer="" src="/assets/js/sidebar-unified.js"></script>
+</head>
+<body class="font-body selection:bg-primary selection:text-on-primary-container" data-page="search-results" data-section="discovery" data-title="Search Results">
+<div class="flex h-screen overflow-hidden">
+<!-- SideNavBar Component -->
+<aside class="bg-neutral-950 h-screen w-64 hidden md:flex flex-col font-['Inter'] text-sm font-medium p-4 gap-2 transition-all duration-300 ease-in-out">
+<div class="mb-8 px-2">
+<span class="text-2xl font-black text-white tracking-tighter">Local Bongo</span>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="text-neutral-400 hover:bg-neutral-900 hover:text-white flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+                    Home
+                </a>
+<a class="text-white bg-neutral-800 rounded-lg flex items-center gap-3 px-3 py-2.5 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="search" style="font-variation-settings: 'FILL' 1;">search</span>
+                    Search
+                </a>
+<a class="text-neutral-400 hover:bg-neutral-900 hover:text-white flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="library_music">library_music</span>
+                    Library
+                </a>
+<a class="text-neutral-400 hover:bg-neutral-900 hover:text-white flex items-center gap-3 px-3 py-2.5 rounded-lg transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="add_box">add_box</span>
+                    Create Playlist
+                </a>
+</nav>
+<div class="mt-auto pt-6 border-t border-white/5 flex flex-col gap-4">
+<button class="bg-primary text-on-primary-container font-bold py-3 px-4 rounded-full text-xs uppercase tracking-widest hover:brightness-110 active:scale-95 transition-all">
+                    Upgrade to Premium
+                </button>
+<div class="flex gap-4 px-2 text-[10px] text-neutral-500 uppercase tracking-tighter">
+<a class="hover:text-white" href="#">Legal</a>
+<a class="hover:text-white" href="#">Privacy</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col relative overflow-y-auto no-scrollbar pb-32">
+<!-- TopNavBar (Sticky Search) -->
+<header class="sticky top-0 z-50 bg-black/70 backdrop-blur-xl flex justify-between items-center px-6 h-16 w-full max-w-none font-headline font-bold tracking-tight">
+<div class="flex items-center gap-4 flex-1 max-w-2xl">
+<div class="relative w-full group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400 group-focus-within:text-primary transition-colors" data-icon="search">search</span>
+<input class="w-full bg-surface-container-highest border-none rounded-full py-2.5 pl-12 pr-4 text-sm text-white focus:ring-1 focus:ring-primary/30 font-medium transition-all" placeholder="Search for tracks or artists" type="text" value="Bongo Flava"/>
+</div>
+</div>
+<div class="flex items-center gap-4 ml-6">
+<button class="text-neutral-400 hover:text-white transition-colors scale-95 active:scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-neutral-400 hover:text-white transition-colors scale-95 active:scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-surface-container overflow-hidden">
+<img alt="User profile" class="h-full w-full object-cover" data-alt="professional portrait of a music lover with minimalist background and warm studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9kryy56FdlSSDZWPLHAa6trgXBlSMZY5deyHqUoMS5jw-ABM2UZH1pBOr-bRor8aCdPBxaXC6EC6P2ex17mECQGhCCyHhryVikYG3yBanoTFr3fSBmwA_2fpoRzBqTq0222r8WFWLY9r16dLzoFqrSpGopcsFqcq7pG5grfaigG5XDoW3WMqjZ5-3I27-OcAJR_nbvA-4M0SJ_ZVlFCO92Iw8sgDSXsaZdLTXW4ID4t-_4vHXfnmSIEfArmmzJbiTAkIF5VRce-A"/>
+</div>
+</div>
+</header>
+<!-- Filters -->
+<div class="px-6 py-4 flex gap-2 overflow-x-auto no-scrollbar bg-surface-dim">
+<button class="px-5 py-1.5 rounded-full bg-primary text-on-primary-container text-xs font-bold uppercase tracking-wider">All</button>
+<button class="px-5 py-1.5 rounded-full bg-surface-container-highest text-on-surface-variant hover:text-white text-xs font-bold uppercase tracking-wider transition-colors">Tracks</button>
+<button class="px-5 py-1.5 rounded-full bg-surface-container-highest text-on-surface-variant hover:text-white text-xs font-bold uppercase tracking-wider transition-colors">Artists</button>
+<button class="px-5 py-1.5 rounded-full bg-surface-container-highest text-on-surface-variant hover:text-white text-xs font-bold uppercase tracking-wider transition-colors">Playlists</button>
+</div>
+<!-- Content Container -->
+<div class="px-6 space-y-12 mt-4">
+<!-- Artists Section -->
+<section>
+<h2 class="font-headline text-2xl font-black mb-6 tracking-tighter">Artists</h2>
+<div class="flex flex-wrap gap-8">
+<!-- Artist 1 -->
+<div class="flex flex-col items-center gap-3 w-32 group cursor-pointer">
+<div class="w-24 h-24 rounded-full overflow-hidden bg-surface-container ring-0 group-hover:ring-2 ring-primary transition-all duration-300">
+<img alt="Diamond Platnumz" class="w-full h-full object-cover" data-alt="close-up portrait of a Tanzanian male artist with stylish accessories and intense expression under vibrant neon lights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACRT7GcurvnEVRv3MFD-ulXZtlA9ERRk2dl4NEyAIE0brHm1ORQHQd-EDM5zEJ1kbpscZh7qCtxmxWIU4mYvmNi7y5WMB6PMf7x4rK77SODvdeOmIv--temvtUjarvAEw5K5nb042XTdORSuyGBmmHJNimBpOw6bZ6Sww5m6K8MpGqCD9p4JAlF6eUnOzzhYdSLT_HVpFpB1bglu7_Q2-9Y0v9uCsvMg5Y-VBKOvUNrOsB3GhuHLSJvZ8nfV2VOViZ5Wm0cWMcxOI"/>
+</div>
+<div class="text-center">
+<p class="text-sm font-bold text-white mb-0.5 truncate w-full">Diamond Platnumz</p>
+<span class="bg-surface-container-highest text-primary text-[9px] px-2 py-0.5 rounded uppercase font-black tracking-widest">Bongo Flava</span>
+</div>
+</div>
+<!-- Artist 2 -->
+<div class="flex flex-col items-center gap-3 w-32 group cursor-pointer">
+<div class="w-24 h-24 rounded-full overflow-hidden bg-surface-container ring-0 group-hover:ring-2 ring-primary transition-all duration-300">
+<img alt="Zuchu" class="w-full h-full object-cover" data-alt="vibrant portrait of a female singer with braided hair wearing colorful East African textiles in a modern studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMu82d2MuspwSVZsUtkDb_ffcX2obQ7k5Ixk4k-mSTb5taaxOCEnh-IuHQMpds0JUFSueyzwo5SSTU7_YAyavvFWbLtuyNZ85jqAyon7eEAfUYms1ghxruCHE5kfQpejRLuBYMjstGh-wD8BKhzaIxLO3BQumv49EsKKx7XGaENIuo4HEOAPRE98Idcm-y9tYrsD2gubCo9lseQkv7JAp0I3kU13MTURzfGUxXRKKKGwm2_Sm9oMod7_nr5CaJPGguvyW4U-_wfaA"/>
+</div>
+<div class="text-center">
+<p class="text-sm font-bold text-white mb-0.5 truncate w-full">Zuchu</p>
+<span class="bg-surface-container-highest text-primary text-[9px] px-2 py-0.5 rounded uppercase font-black tracking-widest">Afrobeats</span>
+</div>
+</div>
+<!-- Artist 3 -->
+<div class="flex flex-col items-center gap-3 w-32 group cursor-pointer">
+<div class="w-24 h-24 rounded-full overflow-hidden bg-surface-container ring-0 group-hover:ring-2 ring-primary transition-all duration-300">
+<img alt="Harmonize" class="w-full h-full object-cover" data-alt="musician with cool shades and leather jacket posing against a dark concrete wall with dramatic shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7zSzFclgNyj2Gkp6XxjQjYvCIbXWYhyvcmoJS81rCM6bUN1FKB-MqU5fAs978LArCet2EdyeiFEjsEBRD5iPtPZClPmVaLKQQI5xJuR3xbZpopcgABvUueef2cvaB-Ux1yiL2s07VghPoWp1_OdojC4997EhSu66EuvT8lt8BvBpWSf2kFa1OoVSF_7OpqYbpdHeHIQavq4yeHRpKNzsRWo2MYYFJ7In-rbBNcrE4LPety_y7W0re6qdcaeCer0EMyhdcikYKpis"/>
+</div>
+<div class="text-center">
+<p class="text-sm font-bold text-white mb-0.5 truncate w-full">Harmonize</p>
+<span class="bg-surface-container-highest text-primary text-[9px] px-2 py-0.5 rounded uppercase font-black tracking-widest">Singeli</span>
+</div>
+</div>
+<!-- Artist 4 -->
+<div class="flex flex-col items-center gap-3 w-32 group cursor-pointer">
+<div class="w-24 h-24 rounded-full overflow-hidden bg-surface-container ring-0 group-hover:ring-2 ring-primary transition-all duration-300">
+<img alt="Rayvanny" class="w-full h-full object-cover" data-alt="modern artist wearing oversized hoodie looking at camera with artistic moody lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCw4EWIOXFHT46JSDXa8vL9XMjbPeHXNbLvU_Bntthe8GFih1F-5gN29YmSo0XqTXhMHGuk8xmORhjQAijZaBG-wIuArkDX2I7blJXai1HYmituylRti22i1XjsspEQmcAZl46GVNaMA6E4U8rGizTIATdy_kupg3Ducj_Pjct4WG9io1Am-M4TyICh5kk5v4dmIf6C01sJypLXAAYQ1gKB8fROfNsvNGZBJotPLrYuk4atGQV8nqEmqhUY8CCgrYDvVfTv63EZl1E"/>
+</div>
+<div class="text-center">
+<p class="text-sm font-bold text-white mb-0.5 truncate w-full">Rayvanny</p>
+<span class="bg-surface-container-highest text-primary text-[9px] px-2 py-0.5 rounded uppercase font-black tracking-widest">Amapiano</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Tracks Section -->
+<section>
+<h2 class="font-headline text-2xl font-black mb-6 tracking-tighter">Tracks</h2>
+<div class="bg-surface-container-low rounded-xl overflow-hidden">
+<!-- Track Item -->
+<div class="group flex items-center px-4 py-3 hover:bg-white/5 transition-colors border-b border-white/5 cursor-pointer">
+<div class="w-10 h-10 rounded bg-surface-container overflow-hidden flex-shrink-0">
+<img alt="Track Art" class="w-full h-full object-cover" data-alt="abstract album art with floating geometric shapes and vibrant green and black liquid textures" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbKlk2II5ee2LQdRaW6IxE5kG_wfwphqRnhh8XTgO9IImkW_hUgq6UF6uNfavP6DDIDHy-YR6Uf4NjNlks2Z5cFHgCrKVljDeTacgkRUQja8k0mus4rtuJ9aziO7euDBLgAcFBRY7okR5QVs5a2EHFXn5OefhLtqKNWAnyBeFEtAt67KWEzfidKLIuP0ZXA1BoWQSbZhaBPaIhKuTtWz_eDC9f4IGYDeZJjCwlDWfdMT7gGALyFPqFQYmNXIQvzOkZFHRqt3KBj6o"/>
+</div>
+<div class="ml-4 flex-1 overflow-hidden">
+<p class="text-sm font-bold text-white truncate">Sugar</p>
+<p class="text-xs text-on-surface-variant truncate">Zuchu</p>
+</div>
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 text-lg hover:text-primary transition-all" data-icon="favorite">favorite</span>
+<span class="text-xs font-mono text-on-surface-variant">3:45</span>
+<span class="material-symbols-outlined text-on-surface-variant text-lg" data-icon="more_vert">more_vert</span>
+</div>
+</div>
+<!-- Track Item -->
+<div class="group flex items-center px-4 py-3 hover:bg-white/5 transition-colors border-b border-white/5 cursor-pointer">
+<div class="w-10 h-10 rounded bg-surface-container overflow-hidden flex-shrink-0">
+<img alt="Track Art" class="w-full h-full object-cover" data-alt="minimalist music cover featuring a single gold coin on a deep velvet black background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEV22A-pt98FK04fsIsQM_JOZ49kfUEfuSSfdWMBqUPJsjSnNUuIRsNShib2nzMXF_NHoWtUb4mfA9J4s3JA_cxH8t1bBluTGb1tcoFmtu_xssiyFYCSUN0_zY-k1IWeFbpIBeX8ivBYT8aOcAhvl-ulDSce7tSWx2h5qHapy3-YRHO6Ji0RVyKjDupWED7sTIy6V4Yynj0qxSA524StXI9qo4zm6ZAP-o-AQuvoVoh67k8fAawVImPjB8ZfBVvRGp4-M_bosG4bY"/>
+</div>
+<div class="ml-4 flex-1 overflow-hidden">
+<p class="text-sm font-bold text-white truncate">Number One</p>
+<p class="text-xs text-on-surface-variant truncate">Rayvanny feat. Zuchu</p>
+</div>
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 text-lg hover:text-primary transition-all" data-icon="favorite">favorite</span>
+<span class="text-xs font-mono text-on-surface-variant">4:12</span>
+<span class="material-symbols-outlined text-on-surface-variant text-lg" data-icon="more_vert">more_vert</span>
+</div>
+</div>
+<!-- Track Item -->
+<div class="group flex items-center px-4 py-3 hover:bg-white/5 transition-colors border-b border-white/5 cursor-pointer">
+<div class="w-10 h-10 rounded bg-surface-container overflow-hidden flex-shrink-0">
+<img alt="Track Art" class="w-full h-full object-cover" data-alt="energetic club visual with blurred lights and a silhouetted figure in a recording studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAmNMsCxshloFU0KC0bs3kJei1JRfg4Dy9Oz-KIlqc3elK1aJg7KTGHbZKkMhskN43FYaPmZsrTcwA4YlfMJxJ0b-CxiCJudu8PwrCOaiZZ2dze5QNmHvCY0J5yO3W8FgYdZwl1HXeF5KUmsNYV2za8uP0k4Rzw9lr7edSivXTiGYmkE3q4dz0I46k_LUG02fTsibfyBbUXnWYP8fjSJ-lcSu5eBQ-2OZJl1gTBFpqNP5dSFxtkxgmlnUD5itaEP5RCxL2wvAsLkc"/>
+</div>
+<div class="ml-4 flex-1 overflow-hidden">
+<p class="text-sm font-bold text-white truncate">Waah!</p>
+<p class="text-xs text-on-surface-variant truncate">Diamond Platnumz</p>
+</div>
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 text-lg hover:text-primary transition-all" data-icon="favorite">favorite</span>
+<span class="text-xs font-mono text-on-surface-variant">5:01</span>
+<span class="material-symbols-outlined text-on-surface-variant text-lg" data-icon="more_vert">more_vert</span>
+</div>
+</div>
+<!-- Track Item -->
+<div class="group flex items-center px-4 py-3 hover:bg-white/5 transition-colors border-b border-white/5 cursor-pointer">
+<div class="w-10 h-10 rounded bg-surface-container overflow-hidden flex-shrink-0">
+<img alt="Track Art" class="w-full h-full object-cover" data-alt="aesthetic shot of a vinyl record spinning on a modern turntable with warm lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKfhAH2HeRkOXh6a9LaoerYFdGxWBX7aKymOqJh-xK_X8QR8AEfhrzRCppnJrcHEmRYvOhLexQj5r6Ijj6hqjbZpow90oRgZXbPT7NwqeSzlsIeooCYuULLKTqPurpTsaFC88g7HXG2j1UUSdo4P0pRYavoy8xC_G-Z1WKdkPQUDDIvS_p0X-A34ZSQ6EfyUGV82dxKR2DymR2ogdwm5sTTFYf2nu-l8ZXo_C2idZiNEARkDXKngbVao_BEh0mUc80zMu2x7HmrYU"/>
+</div>
+<div class="ml-4 flex-1 overflow-hidden">
+<p class="text-sm font-bold text-white truncate">Iyo</p>
+<p class="text-xs text-on-surface-variant truncate">Diamond Platnumz</p>
+</div>
+<div class="flex items-center gap-6">
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 text-lg hover:text-primary transition-all" data-icon="favorite">favorite</span>
+<span class="text-xs font-mono text-on-surface-variant">3:28</span>
+<span class="material-symbols-outlined text-on-surface-variant text-lg" data-icon="more_vert">more_vert</span>
+</div>
+</div>
+</div>
+<!-- Empty State Message -->
+<div class="py-16 text-center">
+<p class="text-on-surface-variant text-sm font-medium opacity-60">End of results — try another name.</p>
+</div>
+</section>
+</div>
+</main>
+<!-- Bottom Playback Bar (Custom Generated) -->
+<footer class="fixed bottom-0 left-0 w-full z-50 bg-black/80 backdrop-blur-lg border-t border-white/5 md:flex hidden items-center justify-between px-6 py-3 h-24">
+<div class="flex items-center w-1/3">
+<div class="w-14 h-14 rounded-lg bg-surface-container-high overflow-hidden">
+<img alt="Playing Now" class="w-full h-full object-cover" data-alt="album cover of the currently playing track featuring vibrant green typography on black" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAytuGlE6s41wCCmgzA-2s9TiuEwVNOUkLWeQTBbTZV3nHuhh6VYAabUArfwkI2c5Vn3BdVo4qFgCAh6Q910WUOMnf2YZ1_28f131zagJeYdDqifYzBP9kbmke3HR9dftNKiheUXbIhl5svHkrO1R-d-W3MWLMZD6tS0Odsrecvv5D3iS2qLCem1DrOwab6jGLzwS1Eq1_4JozbrPaMq5YPdXqUkXPCYxgxeevWfL3cBhpgYE3OQ3zIJlXULPMmpYc25NEtJ2OCaSo"/>
+</div>
+<div class="ml-4">
+<p class="text-sm font-bold text-white">Sugar</p>
+<p class="text-xs text-on-surface-variant">Zuchu</p>
+</div>
+<button class="ml-6 text-primary">
+<span class="material-symbols-outlined" data-icon="favorite" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</button>
+</div>
+<div class="flex flex-col items-center w-1/3 max-w-xl">
+<div class="flex items-center gap-6 mb-2">
+<button class="text-neutral-400 hover:text-white transition-colors"><span class="material-symbols-outlined text-xl" data-icon="shuffle">shuffle</span></button>
+<button class="text-white hover:text-primary transition-colors"><span class="material-symbols-outlined text-2xl" data-icon="skip_previous">skip_previous</span></button>
+<button class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center hover:scale-105 active:scale-95 transition-all"><span class="material-symbols-outlined text-3xl" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span></button>
+<button class="text-white hover:text-primary transition-colors"><span class="material-symbols-outlined text-2xl" data-icon="skip_next">skip_next</span></button>
+<button class="text-neutral-400 hover:text-white transition-colors"><span class="material-symbols-outlined text-xl" data-icon="repeat">repeat</span></button>
+</div>
+<div class="w-full flex items-center gap-2 group">
+<span class="text-[10px] font-mono text-neutral-500">1:23</span>
+<div class="flex-1 h-1 bg-neutral-800 rounded-full relative cursor-pointer">
+<div class="absolute left-0 top-0 h-full w-1/3 bg-primary rounded-full group-hover:bg-primary-fixed transition-colors"></div>
+</div>
+<span class="text-[10px] font-mono text-neutral-500">3:45</span>
+</div>
+</div>
+<div class="flex items-center justify-end gap-4 w-1/3">
+<span class="material-symbols-outlined text-neutral-400 hover:text-white cursor-pointer" data-icon="lyrics">lyrics</span>
+<span class="material-symbols-outlined text-neutral-400 hover:text-white cursor-pointer" data-icon="queue_music">queue_music</span>
+<div class="flex items-center gap-2 w-32">
+<span class="material-symbols-outlined text-neutral-400 text-lg" data-icon="volume_up">volume_up</span>
+<div class="flex-1 h-1 bg-neutral-800 rounded-full relative overflow-hidden">
+<div class="absolute left-0 top-0 h-full w-3/4 bg-neutral-400"></div>
+</div>
+</div>
+<span class="material-symbols-outlined text-neutral-400 hover:text-white cursor-pointer" data-icon="fullscreen">fullscreen</span>
+</div>
+</footer>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center pb-safe pt-2 bg-black/80 backdrop-blur-lg rounded-t-2xl">
+<a class="flex flex-col items-center justify-center text-neutral-500 py-2 active:bg-neutral-800" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary py-2 active:bg-neutral-800" href="#">
+<span class="material-symbols-outlined" data-icon="search" style="font-variation-settings: 'FILL' 1;">search</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest mt-1">Search</span>
+</a>
+<a class="flex flex-col items-center justify-center text-neutral-500 py-2 active:bg-neutral-800" href="#">
+<span class="material-symbols-outlined" data-icon="subscriptions">subscriptions</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest mt-1">Library</span>
+</a>
+<a class="flex flex-col items-center justify-center text-neutral-500 py-2 active:bg-neutral-800" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest mt-1">Profile</span>
+</a>
+</nav>
+</div>
+</body></html>

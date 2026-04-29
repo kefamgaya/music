@@ -1,0 +1,9 @@
+storage/audio/*
+storage/images/*
+!storage/audio/.gitkeep
+!storage/images/.gitkeep
+
+.env
+.env.*
+*.log
+.DS_Store

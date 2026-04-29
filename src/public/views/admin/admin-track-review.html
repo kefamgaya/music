@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Local Bongo - Track Review</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "background": "#0e0e0e",
+                        "tertiary-container": "#0fe3ff",
+                        "on-secondary-container": "#e2ffe9",
+                        "outline": "#767575",
+                        "secondary-fixed-dim": "#6deca8",
+                        "on-tertiary-fixed-variant": "#005763",
+                        "error-container": "#b92902",
+                        "tertiary-fixed-dim": "#00d4ee",
+                        "surface-variant": "#262626",
+                        "surface-container": "#1a1a1a",
+                        "on-tertiary": "#005762",
+                        "surface-container-high": "#20201f",
+                        "tertiary-fixed": "#0fe3ff",
+                        "on-tertiary-fixed": "#003840",
+                        "on-surface": "#ffffff",
+                        "inverse-primary": "#006e2d",
+                        "error": "#ff7351",
+                        "on-secondary-fixed": "#00492b",
+                        "secondary-container": "#006d42",
+                        "primary-fixed": "#72fe8f",
+                        "on-primary": "#005f26",
+                        "on-surface-variant": "#adaaaa",
+                        "on-secondary-fixed-variant": "#006940",
+                        "tertiary": "#88ebff",
+                        "secondary-fixed": "#7cfbb5",
+                        "primary-fixed-dim": "#63ef82",
+                        "surface-dim": "#0e0e0e",
+                        "on-primary-fixed": "#004a1c",
+                        "secondary-dim": "#6deca8",
+                        "on-error-container": "#ffd2c8",
+                        "surface-container-lowest": "#000000",
+                        "tertiary-dim": "#00d4ee",
+                        "inverse-on-surface": "#565555",
+                        "primary": "#72fe8f",
+                        "primary-container": "#1cb853",
+                        "on-primary-fixed-variant": "#006a2b",
+                        "secondary": "#7cfbb5",
+                        "on-primary-container": "#002a0c",
+                        "on-tertiary-container": "#004d58",
+                        "on-secondary": "#005e39",
+                        "surface-bright": "#2c2c2c",
+                        "inverse-surface": "#fcf9f8",
+                        "surface-tint": "#72fe8f",
+                        "primary-dim": "#63ef82",
+                        "surface-container-highest": "#262626",
+                        "surface": "#0e0e0e",
+                        "on-background": "#ffffff",
+                        "error-dim": "#d53d18",
+                        "surface-container-low": "#131313",
+                        "outline-variant": "#484847",
+                        "on-error": "#450900"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #0e0e0e;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+        }
+        .custom-waveform {
+            height: 60px;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+        .waveform-bar {
+            width: 3px;
+            background: #262626;
+            border-radius: 2px;
+        }
+        .waveform-bar.active {
+            background: #72fe8f;
+        }
+    </style>
+
+<link href="/assets/css/prototype.css" rel="stylesheet"/>
+<link href="/assets/css/app-shell.css" rel="stylesheet"/>
+<script defer="" src="/assets/js/prototype.js"></script>
+<script defer="" src="/assets/js/app-shell.js"></script>
+<script defer="" src="/assets/js/admin.js"></script>
+<link href="/assets/css/sidebar-unified.css" rel="stylesheet"/>
+<script defer="" src="/assets/js/sidebar-unified.js"></script>
+</head>
+<body class="flex overflow-hidden" data-page="admin-track-review" data-section="admin" data-title="Admin Track Review">
+<!-- SideNavBar (JSON Derived) -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-[#0e0e0e] flex flex-col p-6 space-y-8 z-50">
+<div class="flex flex-col gap-1">
+<span class="text-xl font-black tracking-tighter text-white">Local Bongo</span>
+<span class="font-headline tracking-tight font-bold text-sm text-[#adaaaa]">Catalog Oversight</span>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-3 p-3 text-primary font-bold bg-[#262626] rounded-lg transition-all duration-200 brightness-110" href="#">
+<span class="material-symbols-outlined" data-icon="library_music">library_music</span>
+<span class="font-headline tracking-tight text-sm">Catalog</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-[#adaaaa] font-medium hover:bg-[#1a1a1a] hover:text-white transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+<span class="font-headline tracking-tight text-sm">Analytics</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-[#adaaaa] font-medium hover:bg-[#1a1a1a] hover:text-white transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="gavel">gavel</span>
+<span class="font-headline tracking-tight text-sm">Moderation</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-[#adaaaa] font-medium hover:bg-[#1a1a1a] hover:text-white transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="sell">sell</span>
+<span class="font-headline tracking-tight text-sm">Metadata</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-[#adaaaa] font-medium hover:bg-[#1a1a1a] hover:text-white transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-headline tracking-tight text-sm">Settings</span>
+</a>
+</nav>
+<button class="bg-primary text-black font-bold py-3 px-4 rounded-full flex items-center justify-center gap-2 transition-all duration-200 scale-[1.02] active:scale-95">
+<span class="material-symbols-outlined" data-icon="upload">upload</span>
+            Upload Track
+        </button>
+<div class="flex items-center gap-3 pt-6">
+<img alt="Admin Profile" class="w-10 h-10 rounded-full" data-alt="professional male portrait for admin dashboard avatar in soft studio lighting with neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNQKIdi_NJUuEWOgUJNL9rkRSuQDR1QpU9h1FkRn0cWvVp24BVWkynxax-kFPjamoYgiAdAodsh4GhWQY48uHd1oQg6FdrUn2esdc8Reou26JA-5BwlL4fYNM9UqMS1dNYkwc34xpVarar9XKmkExpygTsBJ5qG8r2kDCAgg3SaH-ioA1hqPeaPjCKBe_qbCSOVZGMt7HkqFDuBEGYG9FGVa9Mm83Kl9XXTR6NrfaEP2Gupq9Lh_vM44yWxdOzMuiL9oDVzfXY8-Y"/>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-white">Admin Profile</span>
+<span class="text-[10px] text-[#adaaaa]">Super User</span>
+</div>
+</div>
+</aside>
+<!-- TopNavBar (JSON Derived) -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 bg-[#000000]/70 backdrop-blur-xl flex items-center justify-between px-8 z-40">
+<div class="flex items-center flex-1 max-w-xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#adaaaa] text-sm" data-icon="search">search</span>
+<input class="w-full bg-surface-container-highest border-none rounded-full py-2 pl-10 pr-4 text-xs font-inter focus:ring-1 focus:ring-primary" placeholder="Search track ID, artist, or tag..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-[#adaaaa] hover:text-white transition-colors brightness-125">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-[#adaaaa] hover:text-white transition-colors brightness-125">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 mt-16 flex-1 p-8 overflow-y-auto h-[calc(100vh-4rem)]">
+<div class="mb-8 flex items-center justify-between">
+<div class="space-y-1">
+<span class="text-on-surface-variant font-label text-xs tracking-widest uppercase">Catalog / Review / #TRK-8821</span>
+<h1 class="text-4xl font-headline font-extrabold tracking-tight text-white">Track Review</h1>
+</div>
+<div class="flex items-center gap-3">
+<span class="bg-secondary-container/20 text-secondary-fixed text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-tighter">Pending Approval</span>
+</div>
+</div>
+<section class="mb-6" id="admin-track-review-live"></section>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left Column: Media & Audio -->
+<div class="lg:col-span-5 space-y-8">
+<!-- Large High-Res Artwork -->
+<div class="aspect-square bg-surface-container rounded-xl overflow-hidden group relative">
+<img alt="Track Artwork" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="abstract digital artwork with vibrant neon liquid waves flowing in deep violet and emerald green hues high contrast" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZga8NjnHFd6DazqbHexudNG2S6JfzwGSX9T2N5FDNU1qsQTuxW0wycZT2IGgma3IAr5H_lKE3K7EmGKug__WgzdPEpDWt75xPER0CKiQBvZ5PlnLgQd6XHFGQbifIHRWgGvUZ8BEPvjGE4kkNa70uPWVtz4DOcl6UarXFRoXD_woTzhnv7hgBu_wWdkIt3AD0U_ODSSljr6oQErDl7XaTmBafWqKiNqUjTJ3UNXneQFy4dEPnv9TzYkZ6aovHu0oX76Ke4Um6i2M"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+</div>
+<!-- Professional Audio Player -->
+<div class="bg-surface-container p-6 rounded-xl space-y-6">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<button class="w-12 h-12 bg-primary flex items-center justify-center rounded-full text-black hover:scale-105 transition-transform active:scale-95">
+<span class="material-symbols-outlined text-3xl" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-white">Obsidian Echoes.mp3</span>
+<span class="text-[10px] text-on-surface-variant font-body">4:32 / 5:12</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="text-on-surface-variant hover:text-white"><span class="material-symbols-outlined text-sm" data-icon="volume_up">volume_up</span></button>
+<button class="text-on-surface-variant hover:text-white"><span class="material-symbols-outlined text-sm" data-icon="replay_10">replay_10</span></button>
+</div>
+</div>
+<!-- Waveform Visualizer -->
+<div class="custom-waveform w-full">
+<!-- Simulated Waveform Bars -->
+<div class="waveform-bar active" style="height: 30%"></div>
+<div class="waveform-bar active" style="height: 45%"></div>
+<div class="waveform-bar active" style="height: 60%"></div>
+<div class="waveform-bar active" style="height: 25%"></div>
+<div class="waveform-bar active" style="height: 80%"></div>
+<div class="waveform-bar active" style="height: 40%"></div>
+<div class="waveform-bar active" style="height: 55%"></div>
+<div class="waveform-bar" style="height: 70%"></div>
+<div class="waveform-bar" style="height: 40%"></div>
+<div class="waveform-bar" style="height: 60%"></div>
+<div class="waveform-bar" style="height: 30%"></div>
+<div class="waveform-bar" style="height: 90%"></div>
+<div class="waveform-bar" style="height: 50%"></div>
+<div class="waveform-bar" style="height: 40%"></div>
+<div class="waveform-bar" style="height: 65%"></div>
+<div class="waveform-bar" style="height: 20%"></div>
+<div class="waveform-bar" style="height: 85%"></div>
+<div class="waveform-bar" style="height: 45%"></div>
+<div class="waveform-bar" style="height: 35%"></div>
+<div class="waveform-bar" style="height: 75%"></div>
+<div class="waveform-bar" style="height: 55%"></div>
+<div class="waveform-bar" style="height: 40%"></div>
+<div class="waveform-bar" style="height: 90%"></div>
+<div class="waveform-bar" style="height: 15%"></div>
+<div class="waveform-bar" style="height: 60%"></div>
+<div class="waveform-bar" style="height: 30%"></div>
+<div class="waveform-bar" style="height: 50%"></div>
+<div class="waveform-bar" style="height: 80%"></div>
+<div class="waveform-bar" style="height: 45%"></div>
+<div class="waveform-bar" style="height: 70%"></div>
+</div>
+</div>
+<!-- Technical File Metadata -->
+<div class="grid grid-cols-3 gap-4">
+<div class="bg-surface-container p-4 rounded-xl text-center">
+<span class="block text-[10px] text-on-surface-variant font-label uppercase tracking-widest mb-1">Format</span>
+<span class="text-sm font-bold text-white font-body">MP3</span>
+</div>
+<div class="bg-surface-container p-4 rounded-xl text-center">
+<span class="block text-[10px] text-on-surface-variant font-label uppercase tracking-widest mb-1">Bitrate</span>
+<span class="text-sm font-bold text-white font-body">320kbps</span>
+</div>
+<div class="bg-surface-container p-4 rounded-xl text-center">
+<span class="block text-[10px] text-on-surface-variant font-label uppercase tracking-widest mb-1">Size</span>
+<span class="text-sm font-bold text-white font-body">8.4MB</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Metadata & Actions -->
+<div class="lg:col-span-7 space-y-8">
+<!-- Metadata Fields -->
+<div class="bg-surface-container p-8 rounded-xl space-y-8">
+<div class="grid grid-cols-2 gap-x-12 gap-y-8">
+<div class="space-y-1">
+<label class="text-[10px] font-label text-on-surface-variant uppercase tracking-widest">Track Title</label>
+<p class="text-xl font-headline font-bold text-white">Obsidian Echoes</p>
+</div>
+<div class="space-y-1">
+<label class="text-[10px] font-label text-on-surface-variant uppercase tracking-widest">Artist</label>
+<p class="text-xl font-headline font-bold text-primary">V0ID_WALKER</p>
+</div>
+<div class="space-y-1">
+<label class="text-[10px] font-label text-on-surface-variant uppercase tracking-widest">Genre</label>
+<p class="text-base font-body text-white">Techno / Atmospheric</p>
+</div>
+<div class="space-y-1">
+<label class="text-[10px] font-label text-on-surface-variant uppercase tracking-widest">Label</label>
+<p class="text-base font-body text-white">Monolith Records</p>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] font-label text-on-surface-variant uppercase tracking-widest">Description</label>
+<p class="text-sm font-body text-on-surface leading-relaxed max-w-2xl">
+                            A deep, pulsating techno journey inspired by industrial architectures and the silence of deep space. Synthesized through custom modular rigs with heavy reverb layering. Designed for dark rooms and late-night sets.
+                        </p>
+</div>
+<div class="flex items-center gap-12 pt-4 border-t border-white/5">
+<div class="space-y-1">
+<label class="text-[10px] font-label text-on-surface-variant uppercase tracking-widest">Created At</label>
+<p class="text-xs font-body text-white">Oct 24, 2023 • 14:32</p>
+</div>
+<div class="space-y-1">
+<label class="text-[10px] font-label text-on-surface-variant uppercase tracking-widest">Last Update</label>
+<p class="text-xs font-body text-white">2 hours ago</p>
+</div>
+</div>
+</div>
+<!-- Performance Stats -->
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container p-6 rounded-xl flex items-center justify-between">
+<div class="space-y-1">
+<span class="text-[10px] font-label text-on-surface-variant uppercase tracking-widest">Total Streams</span>
+<p class="text-2xl font-headline font-black text-white">12,482</p>
+</div>
+<span class="material-symbols-outlined text-primary/40 text-4xl" data-icon="bar_chart">bar_chart</span>
+</div>
+<div class="bg-surface-container p-6 rounded-xl flex items-center justify-between">
+<div class="space-y-1">
+<span class="text-[10px] font-label text-on-surface-variant uppercase tracking-widest">Downloads</span>
+<p class="text-2xl font-headline font-black text-white">1,029</p>
+</div>
+<span class="material-symbols-outlined text-primary/40 text-4xl" data-icon="download_for_offline">download_for_offline</span>
+</div>
+</div>
+<!-- Moderator Notes -->
+<div class="bg-surface-container p-8 rounded-xl space-y-4">
+<div class="flex items-center justify-between">
+<label class="text-[10px] font-label text-on-surface-variant uppercase tracking-widest">Moderator Notes</label>
+<span class="text-[10px] text-on-surface-variant">Last note by: System Audit</span>
+</div>
+<textarea class="w-full bg-surface-container-highest border-none rounded-xl p-4 text-sm font-body focus:ring-1 focus:ring-primary placeholder:text-on-surface-variant/40" placeholder="Enter review details or flags for this track..." rows="4"></textarea>
+</div>
+<!-- Actions Footer -->
+<div class="bg-surface-container p-4 rounded-xl flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<button class="bg-primary text-black font-bold py-3 px-8 rounded-full flex items-center gap-2 hover:brightness-110 transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="check_circle">check_circle</span>
+                            Approve Track
+                        </button>
+<button class="bg-surface-container-highest text-white font-bold py-3 px-6 rounded-full flex items-center gap-2 hover:bg-surface-bright transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="visibility_off">visibility_off</span>
+                            Hide from Feed
+                        </button>
+</div>
+<button class="text-error font-bold py-3 px-6 rounded-full border border-error/20 hover:bg-error/10 flex items-center gap-2 transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="delete">delete</span>
+                        Delete Permanently
+                    </button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

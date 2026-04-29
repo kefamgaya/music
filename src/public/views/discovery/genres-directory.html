@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Genres Directory | Local Bongo</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;family=Inter:wght@300..700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary-container": "#e2ffe9",
+              "tertiary-dim": "#00d4ee",
+              "surface-container-high": "#20201f",
+              "on-secondary-fixed": "#00492b",
+              "on-error": "#450900",
+              "inverse-surface": "#fcf9f8",
+              "tertiary-fixed": "#0fe3ff",
+              "on-secondary-fixed-variant": "#006940",
+              "primary-dim": "#63ef82",
+              "secondary-fixed-dim": "#6deca8",
+              "primary-container": "#1cb853",
+              "error-dim": "#d53d18",
+              "on-surface-variant": "#adaaaa",
+              "on-primary-container": "#002a0c",
+              "surface-variant": "#262626",
+              "primary-fixed-dim": "#63ef82",
+              "tertiary": "#88ebff",
+              "on-tertiary-fixed": "#003840",
+              "tertiary-container": "#0fe3ff",
+              "secondary-dim": "#6deca8",
+              "inverse-primary": "#006e2d",
+              "on-secondary": "#005e39",
+              "surface-tint": "#72fe8f",
+              "surface-container-highest": "#262626",
+              "surface-container": "#1a1a1a",
+              "inverse-on-surface": "#565555",
+              "primary-fixed": "#72fe8f",
+              "primary": "#72fe8f",
+              "secondary-fixed": "#7cfbb5",
+              "surface-bright": "#2c2c2c",
+              "error-container": "#b92902",
+              "surface-container-low": "#131313",
+              "secondary-container": "#006d42",
+              "on-primary": "#005f26",
+              "on-primary-fixed": "#004a1c",
+              "surface-container-lowest": "#000000",
+              "on-background": "#ffffff",
+              "error": "#ff7351",
+              "surface": "#0e0e0e",
+              "on-primary-fixed-variant": "#006a2b",
+              "outline-variant": "#484847",
+              "outline": "#767575",
+              "background": "#0e0e0e",
+              "tertiary-fixed-dim": "#00d4ee",
+              "on-tertiary-fixed-variant": "#005763",
+              "on-error-container": "#ffd2c8",
+              "on-tertiary-container": "#004d58",
+              "on-tertiary": "#005762",
+              "surface-dim": "#0e0e0e",
+              "secondary": "#7cfbb5",
+              "on-surface": "#ffffff"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #0e0e0e;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+        }
+        .monolith-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+    </style>
+
+<link href="/assets/css/prototype.css" rel="stylesheet"/>
+<link href="/assets/css/app-shell.css" rel="stylesheet"/>
+<script defer="" src="/assets/js/prototype.js"></script>
+<script defer="" src="/assets/js/app-shell.js"></script>
+<script defer="" src="/assets/js/public-pages.js"></script>
+<link href="/assets/css/sidebar-unified.css" rel="stylesheet"/>
+<script defer="" src="/assets/js/sidebar-unified.js"></script>
+</head>
+<body class="bg-surface text-on-surface" data-page="genres-directory" data-section="discovery" data-title="Genres Directory">
+<!-- TopNavBar (Shared Component) -->
+<nav class="fixed top-0 w-full z-50 bg-black/70 backdrop-blur-xl flex justify-between items-center px-6 py-4 w-full">
+<div class="flex items-center gap-8">
+<span class="text-xl font-black uppercase text-white tracking-tighter font-headline">Local Bongo</span>
+<div class="hidden md:flex gap-6">
+<a class="text-primary font-bold font-headline tracking-tighter hover:text-white transition-colors duration-200" href="#">Home</a>
+<a class="text-[#adaaaa] font-headline tracking-tighter hover:text-white transition-colors duration-200" href="#">Discovery</a>
+<a class="text-[#adaaaa] font-headline tracking-tighter hover:text-white transition-colors duration-200" href="#">Library</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="brightness-110 active:scale-95 text-[#adaaaa] hover:text-white">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<button class="brightness-110 active:scale-95 text-[#adaaaa] hover:text-white">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</nav>
+<!-- SideNavBar (Shared Component - Hidden on Mobile, Logic handled by Desktop Container) -->
+<aside class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 bg-[#0e0e0e] py-8 space-y-6 z-40">
+<div class="px-6 mb-8">
+<div class="text-2xl font-black text-white font-headline leading-none">Local Bongo</div>
+</div>
+<nav class="flex-1 flex flex-col gap-2">
+<a class="flex items-center gap-4 text-[#adaaaa] pl-5 hover:bg-[#1a1a1a] hover:text-white transition-all font-body font-bold text-sm py-3" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span> Home
+            </a>
+<a class="flex items-center gap-4 text-white border-l-4 border-primary pl-4 hover:bg-[#1a1a1a] transition-all font-body font-bold text-sm py-3 bg-[#1a1a1a]/50" href="#">
+<span class="material-symbols-outlined" data-icon="explore">explore</span> Discovery
+            </a>
+<a class="flex items-center gap-4 text-[#adaaaa] pl-5 hover:bg-[#1a1a1a] hover:text-white transition-all font-body font-bold text-sm py-3" href="#">
+<span class="material-symbols-outlined" data-icon="library_music">library_music</span> Library
+            </a>
+<a class="flex items-center gap-4 text-[#adaaaa] pl-5 hover:bg-[#1a1a1a] hover:text-white transition-all font-body font-bold text-sm py-3" href="#">
+<span class="material-symbols-outlined" data-icon="download_for_offline">download_for_offline</span> Downloads
+            </a>
+</nav>
+<div class="px-6">
+<button class="w-full py-4 rounded-full bg-gradient-to-br from-primary to-[#1cb853] text-on-primary-container font-black text-xs uppercase tracking-widest brightness-110 active:scale-95 transition-transform">
+                Upgrade to Pro
+            </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="md:ml-64 pt-24 pb-32 px-8 min-h-screen">
+<!-- Header Section -->
+<header class="mb-12">
+<h1 class="text-6xl md:text-8xl font-black font-headline tracking-tighter text-white mb-8">
+                GENRES
+            </h1>
+<div class="max-w-2xl">
+<div class="relative group">
+<span class="absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant material-symbols-outlined" data-icon="search">search</span>
+<input class="w-full bg-surface-container-highest border-none rounded-full py-4 pl-12 pr-6 text-on-surface focus:ring-2 focus:ring-primary transition-all placeholder:text-on-surface-variant/50 font-body" placeholder="Filter genres" type="text"/>
+</div>
+</div>
+</header>
+<!-- Genres Grid -->
+<section class="monolith-grid">
+<!-- Genre Tile 1 -->
+<div class="group cursor-pointer relative bg-surface-container border border-white/5 p-6 rounded-xl hover:bg-surface-container-high transition-colors active:scale-95 duration-300">
+<div class="flex justify-between items-start mb-12">
+<span class="text-[10px] uppercase tracking-[0.3em] font-bold text-primary font-label">Tanzania Original</span>
+<span class="material-symbols-outlined text-[#adaaaa] group-hover:text-primary transition-colors" data-icon="arrow_outward">arrow_outward</span>
+</div>
+<h3 class="text-3xl font-black font-headline tracking-tight text-white mb-1">Bongo Flava</h3>
+<p class="text-xs font-body text-on-surface-variant uppercase tracking-widest">12,482 Tracks</p>
+<div class="absolute bottom-0 right-0 w-32 h-32 opacity-10 group-hover:opacity-20 transition-opacity">
+<img alt="Bongo Flava" class="w-full h-full object-cover grayscale" data-alt="close-up of traditional African drums and modern studio microphone in a dimly lit recording studio environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDivmAege-J2VLbmbbEwTK_eukAdn_KQzJJ-DGrZCimPAnqRSM3_XqFSfnSbTXkb6IrQcx_SxuQH45BKI0uK57yoxeHzpj4yR4wJt0GjovS16dZ75te8RA3j_0JG9dVAVHliaHHXPWitWVGoc_ojnRsbnWcVBHxbFuGPK0uP_XMLxFnK4Roft_fePv6v7Dk4N_7NYrP2S_En69kTOzqGFbT7_kybZb1c9FYJF_KVdMairMVxfv3U_Vwlefedd_4dBoT4MXCDWNCGzs"/>
+</div>
+</div>
+<!-- Genre Tile 2 -->
+<div class="group cursor-pointer relative bg-surface-container border border-white/5 p-6 rounded-xl hover:bg-surface-container-high transition-colors active:scale-95 duration-300">
+<div class="flex justify-between items-start mb-12">
+<span class="text-[10px] uppercase tracking-[0.3em] font-bold text-primary font-label">High Velocity</span>
+<span class="material-symbols-outlined text-[#adaaaa] group-hover:text-primary transition-colors" data-icon="arrow_outward">arrow_outward</span>
+</div>
+<h3 class="text-3xl font-black font-headline tracking-tight text-white mb-1">Singeli</h3>
+<p class="text-xs font-body text-on-surface-variant uppercase tracking-widest">8,103 Tracks</p>
+<div class="absolute bottom-0 right-0 w-32 h-32 opacity-10 group-hover:opacity-20 transition-opacity">
+<img alt="Singeli" class="w-full h-full object-cover grayscale" data-alt="abstract motion blur of vibrant neon lights on a dark street, suggesting high speed and energy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxa5UE_otXvDjd6v-msjP8A1P6_zFNjzEtlBH9htTBKYF43rNs87m8HwN3SmQSYzclZjJoIcqvVYeqWny3pLxfiSoW7yoonQ6uOIJ2ooBzzYxu-oEgO_mhXFws1Z-_1u7Mnb2x_-4q8I32Wn8dgto3GCFQk2daZOU6hJbd_a2JKDszNfDTBTzFbRVaGyY6xQ1Q4Dh5BmOCHm4kX5Jfv0rxYtexW-40Q9TVMixGBAsAQP_eZWNTpS3GQVm2PQeEk3q7l4OReevLtgI"/>
+</div>
+</div>
+<!-- Genre Tile 3 -->
+<div class="group cursor-pointer relative bg-surface-container border border-white/5 p-6 rounded-xl hover:bg-surface-container-high transition-colors active:scale-95 duration-300">
+<div class="flex justify-between items-start mb-12">
+<span class="text-[10px] uppercase tracking-[0.3em] font-bold text-primary font-label">Urban Flow</span>
+<span class="material-symbols-outlined text-[#adaaaa] group-hover:text-primary transition-colors" data-icon="arrow_outward">arrow_outward</span>
+</div>
+<h3 class="text-3xl font-black font-headline tracking-tight text-white mb-1">Hip hop</h3>
+<p class="text-xs font-body text-on-surface-variant uppercase tracking-widest">45,920 Tracks</p>
+<div class="absolute bottom-0 right-0 w-32 h-32 opacity-10 group-hover:opacity-20 transition-opacity">
+<img alt="Hip Hop" class="w-full h-full object-cover grayscale" data-alt="low angle shot of a gritty urban basketball court at night under industrial floodlights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlAUxMQw2Vq7zCTwzOZuDyaru2rmSGCmX9F2jQx_WINqyWQRuerj4JxaHXtVGbRPJFn9cqQ7a8HXMjvg7A9THlopbVWjoOBjCiGlZRIqwKo7WIp79ehOkAG9KGqEAXmu3ABMSv_ilF8wbHHwThLZGLO_fuCq2WdHqVveDqks5h8A5jJakW1zMEqBjdYivO7EMDFnaVLPKo-YFc9EkvI59E_Awr6jHNIsoA1IURLa-Ft1sXdFX-JogGegog1B5lpsnzHdOU1zyCw54"/>
+</div>
+</div>
+<!-- Genre Tile 4 -->
+<div class="group cursor-pointer relative bg-surface-container border border-white/5 p-6 rounded-xl hover:bg-surface-container-high transition-colors active:scale-95 duration-300">
+<div class="flex justify-between items-start mb-12">
+<span class="text-[10px] uppercase tracking-[0.3em] font-bold text-primary font-label">Soulful Praise</span>
+<span class="material-symbols-outlined text-[#adaaaa] group-hover:text-primary transition-colors" data-icon="arrow_outward">arrow_outward</span>
+</div>
+<h3 class="text-3xl font-black font-headline tracking-tight text-white mb-1">Gospel</h3>
+<p class="text-xs font-body text-on-surface-variant uppercase tracking-widest">31,005 Tracks</p>
+<div class="absolute bottom-0 right-0 w-32 h-32 opacity-10 group-hover:opacity-20 transition-opacity">
+<img alt="Gospel" class="w-full h-full object-cover grayscale" data-alt="dramatic rays of light streaming through a dark architectural space with soft dust particles floating in the air" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8p_FYPBcNw_CzaYV2rSISWVp6qbrT7nS3kVJ5EnAOfD2TG5U_RCGIMZNBb-XYrxH_rciuJJZ87UlFbQivwnfu1M68w9ZGo_Her_2891wk4t305b1TsCg7FCZTJ2QwCHpGrsmVAyHNX6cQYnDACY9x057KRfXX9laWfJ6molOEl1Ah7wfyUQTtUi37xpHlu8leq-_at83y2MmJpK5I889zHYb4ToQCL-HySaW86WYHFR1JlH4OzujvxdcBQnkJRsjRLhyLj0tH3r8"/>
+</div>
+</div>
+<!-- Genre Tile 5 -->
+<div class="group cursor-pointer relative bg-surface-container border border-white/5 p-6 rounded-xl hover:bg-surface-container-high transition-colors active:scale-95 duration-300">
+<div class="flex justify-between items-start mb-12">
+<span class="text-[10px] uppercase tracking-[0.3em] font-bold text-primary font-label">Global Rhythm</span>
+<span class="material-symbols-outlined text-[#adaaaa] group-hover:text-primary transition-colors" data-icon="arrow_outward">arrow_outward</span>
+</div>
+<h3 class="text-3xl font-black font-headline tracking-tight text-white mb-1">Afrobeats</h3>
+<p class="text-xs font-body text-on-surface-variant uppercase tracking-widest">62,118 Tracks</p>
+<div class="absolute bottom-0 right-0 w-32 h-32 opacity-10 group-hover:opacity-20 transition-opacity">
+<img alt="Afrobeats" class="w-full h-full object-cover grayscale" data-alt="close-up of complex rhythmic sound wave patterns on a digital audio workstation screen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCIvFPKL3TYnkDadNrXpc8nPa9m_gcjtDHwTrRG6COhIsKjw6HWrK-WMyQc7hAdnG5c_spk1IcuC4-PuEye7cOhQXkhJPY3roQba4ZqxQ0tt-NOnm1gSJO8Njq0YOu5FsdMly7wnNdOXTNbBS0RSsbB-oUOUMYP6eTCiFac1pCMD_88lxCAVkjOIO6dcUOtxubfcgZ3l3cqpKozZQ8gwIgoZfd3hWclVFarFZ1gjaUYohrJD5RS_TuLQLbA9_Ffk4hN47K0F2k8lg"/>
+</div>
+</div>
+<!-- Genre Tile 6 -->
+<div class="group cursor-pointer relative bg-surface-container border border-white/5 p-6 rounded-xl hover:bg-surface-container-high transition-colors active:scale-95 duration-300">
+<div class="flex justify-between items-start mb-12">
+<span class="text-[10px] uppercase tracking-[0.3em] font-bold text-primary font-label">Island Vibes</span>
+<span class="material-symbols-outlined text-[#adaaaa] group-hover:text-primary transition-colors" data-icon="arrow_outward">arrow_outward</span>
+</div>
+<h3 class="text-3xl font-black font-headline tracking-tight text-white mb-1">Reggae</h3>
+<p class="text-xs font-body text-on-surface-variant uppercase tracking-widest">14,200 Tracks</p>
+<div class="absolute bottom-0 right-0 w-32 h-32 opacity-10 group-hover:opacity-20 transition-opacity">
+<img alt="Reggae" class="w-full h-full object-cover grayscale" data-alt="palm tree silhouettes against a deep moody dusk sky with subtle color transitions" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0h_Kxu3J8LNCwYnif-6F-w85vBqZu4kN_LzeOvHKQREwQs-eVyt6s0hLXKzGu8SFe3sj2gsU2kRGDJ6kJwcxLzCEu8mUDLTpL9LUeXG7s-5ilAH52JVtAUKyzbcYdyaHexFVe7j1RzCvElLxVFCLMEprKxSBrAUxrU6j_E9BVy8ipO7_4DuRGmwekSaLxBsEnsf2n1LXz4PJ2YygHKRByDBHmUinDfoix1B05LsyvcbxRbHCYHfe8bCdFPB_9Fc7ittMs5lrGNpI"/>
+</div>
+</div>
+<!-- Genre Tile 7 -->
+<div class="group cursor-pointer relative bg-surface-container border border-white/5 p-6 rounded-xl hover:bg-surface-container-high transition-colors active:scale-95 duration-300">
+<div class="flex justify-between items-start mb-12">
+<span class="text-[10px] uppercase tracking-[0.3em] font-bold text-primary font-label">Deep Grooves</span>
+<span class="material-symbols-outlined text-[#adaaaa] group-hover:text-primary transition-colors" data-icon="arrow_outward">arrow_outward</span>
+</div>
+<h3 class="text-3xl font-black font-headline tracking-tight text-white mb-1">Amapiano</h3>
+<p class="text-xs font-body text-on-surface-variant uppercase tracking-widest">28,540 Tracks</p>
+<div class="absolute bottom-0 right-0 w-32 h-32 opacity-10 group-hover:opacity-20 transition-opacity">
+<img alt="Amapiano" class="w-full h-full object-cover grayscale" data-alt="minimalist overhead view of a premium black grand piano with soft reflections of light on the glossy surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqsE4CR2C3ceaycZ5wf3IVABZsia_gbpttVWEnicGAJZc__Cr4dsg44E59HwPSxvRdGY5Fgu-ilxwR_qITzEOKf8g392jh3hrOSb4EHsjm_qyddPNxvb1qHeJ4nsT_f0ezvHLgGpvdsaBbJ8dGyxseMLFYPfuFVaqI1ffVBYnnhshqeAi07PiEab77ijMdKUmeXLhrdHoNvqZ4yMLkW0DDVzEbmsIRq76xe5X2Qo6m0U9H4Jsw9DVcb8p7FOq35hEelNLhyoyKCd8"/>
+</div>
+</div>
+<!-- Genre Tile 8 -->
+<div class="group cursor-pointer relative bg-surface-container border border-white/5 p-6 rounded-xl hover:bg-surface-container-high transition-colors active:scale-95 duration-300">
+<div class="flex justify-between items-start mb-12">
+<span class="text-[10px] uppercase tracking-[0.3em] font-bold text-primary font-label">Smooth Jazz</span>
+<span class="material-symbols-outlined text-[#adaaaa] group-hover:text-primary transition-colors" data-icon="arrow_outward">arrow_outward</span>
+</div>
+<h3 class="text-3xl font-black font-headline tracking-tight text-white mb-1">R&amp;B</h3>
+<p class="text-xs font-body text-on-surface-variant uppercase tracking-widest">19,830 Tracks</p>
+<div class="absolute bottom-0 right-0 w-32 h-32 opacity-10 group-hover:opacity-20 transition-opacity">
+<img alt="R&amp;B" class="w-full h-full object-cover grayscale" data-alt="silky smooth dark fabric ripples with elegant highlights and deep shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoqLiQ1GcGdctL52-g_ZsZy4yHJA6bNSeEXNcAVdzKmsVMQvpcWawOD77qBskgmvOkkijIISH_QkN4803UmthelLTJKXy-7mYqv8jtAN5_JvUCwdo1P5SXq9718xAEGxP4r9wai3WUeD1wk1Vd1CmqvWeUzt-nO2r32T4kSCwQpbPRYCuPWuy-tAWXiLIUhadjXBFUYJnO2HjkQQKl9wqenE11NXMlbaWOuLwLfiEPlKpFqQqZHfQGmzLmjbCdUYJNuRZ61e-YP0o"/>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Shared Component - Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 h-24 bg-[#131313]/90 backdrop-blur-2xl flex justify-around items-center px-4 border-t border-white/5">
+<a class="text-[#adaaaa] flex flex-col items-center gap-1 hover:text-white transition-all active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="music_note">music_note</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest">Playing</span>
+</a>
+<a class="text-primary flex flex-col items-center gap-1 hover:text-white transition-all active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="queue_music">queue_music</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest">Queue</span>
+</a>
+<a class="text-[#adaaaa] flex flex-col items-center gap-1 hover:text-white transition-all active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="match_word">match_word</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest">Lyrics</span>
+</a>
+<a class="text-[#adaaaa] flex flex-col items-center gap-1 hover:text-white transition-all active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="devices">devices</span>
+<span class="font-['Inter'] text-[10px] uppercase tracking-widest">Devices</span>
+</a>
+</nav>
+</body></html>

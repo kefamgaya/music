@@ -1,0 +1,10 @@
+<?php
+
+declare(strict_types=1);
+
+require __DIR__ . '/bootstrap.php';
+
+header('Content-Type: application/json; charset=utf-8');
+header('Cache-Control: no-store');
+
+echo json_encode(['ok' => true, 'token' => auth_csrf_token()], JSON_UNESCAPED_SLASHES);

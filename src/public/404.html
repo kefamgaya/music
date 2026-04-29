@@ -1,0 +1,157 @@
+<html class="dark"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;family=Inter:wght@300..600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container-highest": "#262626",
+            "inverse-primary": "#006e2d",
+            "inverse-on-surface": "#565555",
+            "surface-container-high": "#20201f",
+            "secondary": "#7cfbb5",
+            "on-tertiary-fixed": "#003840",
+            "on-secondary-container": "#e2ffe9",
+            "tertiary-container": "#0fe3ff",
+            "secondary-dim": "#6deca8",
+            "on-primary-fixed": "#004a1c",
+            "surface-tint": "#72fe8f",
+            "secondary-container": "#006d42",
+            "on-secondary-fixed-variant": "#006940",
+            "primary-fixed": "#72fe8f",
+            "on-tertiary-container": "#004d58",
+            "primary-fixed-dim": "#63ef82",
+            "surface-container": "#1a1a1a",
+            "error-dim": "#d53d18",
+            "on-tertiary-fixed-variant": "#005763",
+            "background": "#0e0e0e",
+            "outline": "#767575",
+            "on-error": "#450900",
+            "tertiary": "#88ebff",
+            "surface-bright": "#2c2c2c",
+            "secondary-fixed": "#7cfbb5",
+            "primary-container": "#1cb853",
+            "tertiary-dim": "#00d4ee",
+            "inverse-surface": "#fcf9f8",
+            "on-primary-fixed-variant": "#006a2b",
+            "on-surface": "#ffffff",
+            "surface-variant": "#262626",
+            "error": "#ff7351",
+            "on-primary-container": "#002a0c",
+            "surface-container-low": "#131313",
+            "surface-container-lowest": "#000000",
+            "on-tertiary": "#005762",
+            "on-secondary": "#005e39",
+            "secondary-fixed-dim": "#6deca8",
+            "primary-dim": "#63ef82",
+            "on-error-container": "#ffd2c8",
+            "tertiary-fixed-dim": "#00d4ee",
+            "tertiary-fixed": "#0fe3ff",
+            "surface": "#0e0e0e",
+            "on-background": "#ffffff",
+            "on-primary": "#005f26",
+            "primary": "#72fe8f",
+            "outline-variant": "#484847",
+            "error-container": "#b92902",
+            "on-secondary-fixed": "#00492b",
+            "on-surface-variant": "#adaaaa",
+            "surface-dim": "#0e0e0e"
+          },
+          fontFamily: {
+            "headline": ["Manrope"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    }
+    .obsidian-monolith {
+      background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+    }
+    .primary-gradient {
+      background: linear-gradient(135deg, #72fe8f 0%, #1cb853 100%);
+    }
+  </style>
+
+<link href="/assets/css/prototype.css" rel="stylesheet"/>
+<link href="/assets/css/app-shell.css" rel="stylesheet"/>
+<script defer="" src="/assets/js/prototype.js"></script>
+<script defer="" src="/assets/js/app-shell.js"></script>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary selection:text-on-primary-container" data-page="404-not-found" data-section="info" data-title="404 Not Found">
+<!-- Suppression logic: 404 page is a dead end journey, so TopAppBar/BottomNavBar are excluded as per Shell Visibility Rules -->
+<main class="relative min-h-screen flex flex-col items-center justify-center overflow-hidden px-6">
+<!-- Decorative Monolith Background Element -->
+<div class="absolute inset-0 z-0 flex items-center justify-center opacity-20 pointer-events-none">
+<div class="w-[800px] h-[800px] bg-primary/10 blur-[160px] rounded-full"></div>
+</div>
+<!-- Content Canvas -->
+<div class="relative z-10 max-w-2xl w-full flex flex-col items-center text-center">
+<!-- Brand-Themed Illustration Component -->
+<div class="mb-12 relative">
+<div class="w-64 h-80 obsidian-monolith rounded-xl border border-outline-variant/10 flex items-center justify-center overflow-hidden group">
+<!-- Logo/Icon representation -->
+<div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&amp;fit=crop&amp;q=80&amp;w=1000')] bg-cover bg-center opacity-30 mix-blend-overlay" data-alt="Dark abstract geometric monolith floating in a void of black liquid with subtle green light reflections"></div>
+<div class="relative flex flex-col items-center">
+<span class="material-symbols-outlined text-8xl text-primary opacity-80" data-icon="search_off">search_off</span>
+<div class="mt-4 flex gap-1">
+<div class="w-1 h-8 bg-primary/40 rounded-full"></div>
+<div class="w-1 h-12 bg-primary/60 rounded-full"></div>
+<div class="w-1 h-16 bg-primary rounded-full"></div>
+<div class="w-1 h-12 bg-primary/60 rounded-full"></div>
+<div class="w-1 h-8 bg-primary/40 rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- 404 Counter -->
+<div class="absolute -bottom-6 -right-6 font-headline text-8xl font-black text-outline-variant/20 tracking-tighter select-none">
+          404
+        </div>
+</div>
+<!-- Text Messaging -->
+<header class="mb-10">
+<h1 class="font-headline text-5xl md:text-7xl font-black tracking-tighter text-on-surface mb-6">
+          LOST IN THE <span class="text-primary">VOID</span>.
+        </h1>
+<p class="text-on-surface-variant text-lg md:text-xl font-medium max-w-md mx-auto leading-relaxed">
+          This page doesn’t exist. It might have been lost in the obsidian corridors.
+        </p>
+</header>
+<!-- Actions -->
+<div class="flex flex-col sm:flex-row items-center gap-6">
+<!-- Primary Button -->
+<a class="primary-gradient text-on-primary-container px-10 py-4 rounded-full font-headline font-extrabold tracking-tight text-lg hover:brightness-110 active:scale-95 transition-all flex items-center gap-2" href="/">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+          Go home
+        </a>
+<!-- Secondary Link -->
+<a class="group flex items-center gap-2 text-on-surface-variant hover:text-white transition-colors duration-300 font-label text-sm uppercase tracking-widest font-bold" href="/search-results">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors" data-icon="search">search</span>
+          Search music
+        </a>
+</div>
+</div>
+<!-- Footer Branding (Minimalist) -->
+<footer class="absolute bottom-12 left-0 w-full flex flex-col items-center gap-2 opacity-40">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="monolith">monorail</span>
+<span class="font-headline font-black text-sm tracking-tighter">Local Bongo</span>
+</div>
+<div class="h-[1px] w-12 bg-outline-variant/30"></div>
+</footer>
+</main>
+<!-- Visual Noise Overlay -->
+<div class="fixed inset-0 pointer-events-none opacity-[0.03] mix-blend-overlay z-[100] bg-[url('https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&amp;fit=crop&amp;q=80&amp;w=1000')]" data-alt="high contrast black and white film grain texture"></div>
+</body></html>

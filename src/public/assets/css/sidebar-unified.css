@@ -1,0 +1,15 @@
+.unified-sidebar a.unified-sidebar-link,
+.unified-sidebar button.unified-sidebar-link {
+  position: relative;
+}
+
+.unified-sidebar a.unified-sidebar-link.unified-active,
+.unified-sidebar button.unified-sidebar-link.unified-active {
+  outline: 1px solid rgba(114, 254, 143, 0.45);
+  border-left: 2px solid rgba(114, 254, 143, 0.95);
+}
+
+.unified-sidebar a.unified-sidebar-link:hover,
+.unified-sidebar button.unified-sidebar-link:hover {
+  filter: brightness(1.06);
+}

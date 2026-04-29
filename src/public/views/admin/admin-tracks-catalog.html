@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "background": "#0e0e0e",
+              "tertiary-container": "#0fe3ff",
+              "on-secondary-container": "#e2ffe9",
+              "outline": "#767575",
+              "secondary-fixed-dim": "#6deca8",
+              "on-tertiary-fixed-variant": "#005763",
+              "error-container": "#b92902",
+              "tertiary-fixed-dim": "#00d4ee",
+              "surface-variant": "#262626",
+              "surface-container": "#1a1a1a",
+              "on-tertiary": "#005762",
+              "surface-container-high": "#20201f",
+              "tertiary-fixed": "#0fe3ff",
+              "on-tertiary-fixed": "#003840",
+              "on-surface": "#ffffff",
+              "inverse-primary": "#006e2d",
+              "error": "#ff7351",
+              "on-secondary-fixed": "#00492b",
+              "secondary-container": "#006d42",
+              "primary-fixed": "#72fe8f",
+              "on-primary": "#005f26",
+              "on-surface-variant": "#adaaaa",
+              "on-secondary-fixed-variant": "#006940",
+              "tertiary": "#88ebff",
+              "secondary-fixed": "#7cfbb5",
+              "primary-fixed-dim": "#63ef82",
+              "surface-dim": "#0e0e0e",
+              "on-primary-fixed": "#004a1c",
+              "secondary-dim": "#6deca8",
+              "on-error-container": "#ffd2c8",
+              "surface-container-lowest": "#000000",
+              "tertiary-dim": "#00d4ee",
+              "inverse-on-surface": "#565555",
+              "primary": "#72fe8f",
+              "primary-container": "#1cb853",
+              "on-primary-fixed-variant": "#006a2b",
+              "secondary": "#7cfbb5",
+              "on-primary-container": "#002a0c",
+              "on-tertiary-container": "#004d58",
+              "on-secondary": "#005e39",
+              "surface-bright": "#2c2c2c",
+              "inverse-surface": "#fcf9f8",
+              "surface-tint": "#72fe8f",
+              "primary-dim": "#63ef82",
+              "surface-container-highest": "#262626",
+              "surface": "#0e0e0e",
+              "on-background": "#ffffff",
+              "error-dim": "#d53d18",
+              "surface-container-low": "#131313",
+              "outline-variant": "#484847",
+              "on-error": "#450900"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            background-color: #0e0e0e;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #262626;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2c2c2c;
+        }
+    </style>
+
+<link href="/assets/css/prototype.css" rel="stylesheet"/>
+<link href="/assets/css/app-shell.css" rel="stylesheet"/>
+<script defer="" src="/assets/js/prototype.js"></script>
+<script defer="" src="/assets/js/app-shell.js"></script>
+<script defer="" src="/assets/js/admin.js"></script>
+<link href="/assets/css/sidebar-unified.css" rel="stylesheet"/>
+<script defer="" src="/assets/js/sidebar-unified.js"></script>
+</head>
+<body class="flex min-h-screen" data-page="admin-tracks-catalog" data-section="admin" data-title="Admin Tracks Catalog">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-[#000000] flex flex-col p-6 space-y-8 z-50">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 bg-gradient-to-br from-primary to-primary-container rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container text-xl" data-icon="token" style="font-variation-settings: 'FILL' 1;">token</span>
+</div>
+<h1 class="text-xl font-black tracking-tighter text-white">Local Bongo</h1>
+</div>
+<div class="flex items-center p-3 space-x-3 bg-surface-container rounded-xl">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-highest">
+<img class="w-full h-full object-cover" data-alt="close-up portrait of a professional music executive with sharp studio lighting on dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwBFCHEDcsz81lEE1m5S3YY2npiRrWEvmY25u0flsaUVgwiwR9rV-tI8HlU9VGr0TtndJd8d1x7k3Geob07uz7Xi8fNlIopf7IYw_LsF3Wg7xdL38rEm23rP1EMc6k-YpnfxK63YImNQ1zfxyNXDgMZ9igYlOnhDjjct77FsydT0vDR2G8rYfKVvy3HLcKaUmQ1Oyu_XZGbj9aNg0vfr_QGOpTl3VN0xE9wgkUvVmfbfWbrFkquy6fXNzQNqtt-qltKoIXQeIjyFM"/>
+</div>
+<div class="flex flex-col">
+<span class="font-headline tracking-tight font-bold text-sm text-white">Admin Profile</span>
+<span class="text-[10px] text-on-surface-variant uppercase tracking-widest">Catalog Oversight</span>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center justify-between px-4 py-3 text-primary font-bold bg-[#262626] rounded-lg group transition-all duration-200" href="#">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined" data-icon="library_music" style="font-variation-settings: 'FILL' 1;">library_music</span>
+<span class="font-headline tracking-tight text-sm">Catalog</span>
+</div>
+<span class="text-[10px] bg-primary text-on-primary-container px-1.5 py-0.5 rounded-sm font-bold">12</span>
+</a>
+<a class="flex items-center px-4 py-3 text-[#adaaaa] font-medium hover:bg-[#1a1a1a] hover:text-white transition-all duration-200 rounded-lg group" href="#">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+<span class="font-headline tracking-tight text-sm">Analytics</span>
+</div>
+</a>
+<a class="flex items-center px-4 py-3 text-[#adaaaa] font-medium hover:bg-[#1a1a1a] hover:text-white transition-all duration-200 rounded-lg group" href="#">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined" data-icon="gavel">gavel</span>
+<span class="font-headline tracking-tight text-sm">Moderation</span>
+</div>
+</a>
+<a class="flex items-center px-4 py-3 text-[#adaaaa] font-medium hover:bg-[#1a1a1a] hover:text-white transition-all duration-200 rounded-lg group" href="#">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined" data-icon="sell">sell</span>
+<span class="font-headline tracking-tight text-sm">Metadata</span>
+</div>
+</a>
+<a class="flex items-center px-4 py-3 text-[#adaaaa] font-medium hover:bg-[#1a1a1a] hover:text-white transition-all duration-200 rounded-lg group" href="#">
+<div class="flex items-center space-x-3">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-headline tracking-tight text-sm">Settings</span>
+</div>
+</a>
+</nav>
+<button class="w-full py-4 bg-gradient-to-br from-primary to-primary-container text-on-primary-container font-headline font-extrabold text-sm rounded-full flex items-center justify-center space-x-2 transition-all duration-200 hover:brightness-110 active:scale-95">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+<span>Upload Track</span>
+</button>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 flex-1 bg-surface-dim min-h-screen">
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 bg-[#000000]/70 backdrop-blur-xl flex items-center justify-between px-8 z-40 border-b border-white/5">
+<div class="flex items-center w-1/3">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm" data-icon="search">search</span>
+<input class="w-full bg-surface-container border-none text-xs py-2 pl-10 pr-4 rounded-full text-on-surface placeholder:text-on-surface-variant focus:ring-1 focus:ring-primary-container transition-all" placeholder="Search track catalog..." type="text"/>
+</div>
+</div>
+<div class="flex items-center space-x-6">
+<div class="flex items-center space-x-2 text-[#adaaaa] hover:text-white transition-colors cursor-pointer">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</div>
+<div class="flex items-center space-x-2 text-[#adaaaa] hover:text-white transition-colors cursor-pointer">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</div>
+</div>
+</header>
+<!-- Catalog Container -->
+<div class="pt-24 px-8 pb-12">
+<!-- Page Header & Tabs -->
+<div class="mb-10 flex flex-col space-y-6">
+<div class="flex justify-between items-end">
+<div>
+<h2 class="text-4xl font-headline font-extrabold tracking-tighter text-white">Tracks Catalog</h2>
+<p class="text-on-surface-variant font-body text-xs mt-1">Manage global audio assets and review cycles.</p>
+</div>
+<div class="flex space-x-2">
+<button class="bg-surface-container p-2 rounded-lg text-on-surface-variant hover:text-white transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="filter_list">filter_list</span>
+</button>
+<button class="bg-surface-container p-2 rounded-lg text-on-surface-variant hover:text-white transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="download">download</span>
+</button>
+</div>
+</div>
+<!-- Tabs -->
+<div class="flex items-center space-x-8 border-b border-white/5">
+<button class="pb-4 text-sm font-bold text-primary border-b-2 border-primary transition-all">All Tracks</button>
+<button class="pb-4 text-sm font-medium text-on-surface-variant hover:text-white transition-all relative">
+                        Pending review
+                        <span class="absolute -top-1 -right-4 w-4 h-4 bg-error text-on-error text-[8px] flex items-center justify-center rounded-full">12</span>
+</button>
+<button class="pb-4 text-sm font-medium text-on-surface-variant hover:text-white transition-all">Published</button>
+<button class="pb-4 text-sm font-medium text-on-surface-variant hover:text-white transition-all">Hidden</button>
+</div>
+</div>
+<!-- Data Table -->
+<div class="bg-surface-container-low rounded-xl overflow-hidden border border-white/5">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high/50 border-b border-white/5">
+<th class="p-4 w-10">
+<input class="w-4 h-4 bg-surface-container-highest border-none rounded focus:ring-0 text-primary" type="checkbox"/>
+</th>
+<th class="p-4 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest font-headline">Artwork</th>
+<th class="p-4 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest font-headline">Track Title</th>
+<th class="p-4 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest font-headline">Artist</th>
+<th class="p-4 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest font-headline">Genre</th>
+<th class="p-4 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest font-headline text-center">Status</th>
+<th class="p-4 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest font-headline text-right">Streams</th>
+<th class="p-4 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest font-headline text-right">Downloads</th>
+<th class="p-4 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest font-headline text-right">Date</th>
+<th class="p-4 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest font-headline text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/5" id="admin-tracks-body">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-highest/30 transition-colors group">
+<td class="p-4">
+<input class="w-4 h-4 bg-surface-container-highest border-none rounded focus:ring-0 text-primary" type="checkbox"/>
+</td>
+<td class="p-4">
+<div class="w-10 h-10 rounded bg-surface-container flex-shrink-0 overflow-hidden border border-white/10">
+<img class="w-full h-full object-cover" data-alt="abstract digital waves in neon green and black representing modern electronic music production" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBk6NHmh4ATlEHikgJONncVzcIVFB7g6BpFUl0bcLDGCV8eNnrsqTgOHfnpDy3eKVyB5sn3sNYPGmi6f6aEZufUldmFHMa6Z_TRrIDT_MZOrgit92t2VVdH8Hc981cIRCL0Vq4BNJcuUHhZnRGCqiz9NkXjyEMfGY2-ECbWmuhaDQRmj6bqlKDiKnG6z4qqiqsm2m4XXMK7KMcpp5fq7r773Fat1FvtixQi7_HwxpQjcDRJa6swMH1gULJxQeDkDmz66aafCZrtTaQ"/>
+</div>
+</td>
+<td class="p-4">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-white group-hover:text-primary transition-colors">Neon Monolith</span>
+<span class="text-[10px] text-on-surface-variant">ISRC: QM-7G8-23-0012</span>
+</div>
+</td>
+<td class="p-4">
+<span class="text-sm font-medium text-on-surface">Vector Void</span>
+</td>
+<td class="p-4">
+<span class="px-2 py-1 bg-surface-container-highest text-[10px] rounded-full text-on-surface-variant">Techno</span>
+</td>
+<td class="p-4 text-center">
+<span class="px-3 py-1 bg-primary-container/20 text-primary text-[10px] font-bold rounded-full border border-primary/20">Published</span>
+</td>
+<td class="p-4 text-right font-mono text-[11px] text-on-surface-variant">1,240,592</td>
+<td class="p-4 text-right font-mono text-[11px] text-on-surface-variant">14,203</td>
+<td class="p-4 text-right text-xs text-on-surface-variant">Oct 12, 2023</td>
+<td class="p-4 text-right">
+<div class="flex justify-end space-x-2">
+<button class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface-container-highest transition-colors text-on-surface-variant hover:text-white" title="Review">
+<span class="material-symbols-outlined text-lg" data-icon="rate_review">rate_review</span>
+</button>
+<button class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface-container-highest transition-colors text-on-surface-variant hover:text-error" title="Delete">
+<span class="material-symbols-outlined text-lg" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 (Pending) -->
+<tr class="hover:bg-surface-container-highest/30 transition-colors group bg-error/5">
+<td class="p-4">
+<input class="w-4 h-4 bg-surface-container-highest border-none rounded focus:ring-0 text-primary" type="checkbox"/>
+</td>
+<td class="p-4">
+<div class="w-10 h-10 rounded bg-surface-container flex-shrink-0 overflow-hidden border border-white/10">
+<img class="w-full h-full object-cover" data-alt="vibrant psychedelic artwork with swirling colors and geometric shapes for a lo-fi hip hop album" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5QpFKafWzk6AI-IblUvq-bRa3oiAMRWl57tBmAfwymxrNYcRnSElyeyVU0y-TT8Tvu4oTqPDas4kJMSA89uBpi6A5mbT98Ubdudv2RFhUuVDIWgf3GAEmfOtDia9ik0eS5NDaWdp4AQG1hcmwmENfdBbl17dKd_vCKzb2xdOvTvjUf6f24Z_Lde7xZM5WcMyR-JYX2Ve4YCPjmPqToj6P7IIy5NqqqQeGoJs7bGAWDVGobhMdDthLvkAa4xh03yX-ITv1xJZ7x30"/>
+</div>
+</td>
+<td class="p-4">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-white group-hover:text-primary transition-colors">Glitch Garden</span>
+<span class="text-[10px] text-on-surface-variant">ISRC: QM-7G8-23-0491</span>
+</div>
+</td>
+<td class="p-4">
+<span class="text-sm font-medium text-on-surface">Flora Echo</span>
+</td>
+<td class="p-4">
+<span class="px-2 py-1 bg-surface-container-highest text-[10px] rounded-full text-on-surface-variant">Ambient</span>
+</td>
+<td class="p-4 text-center">
+<span class="px-3 py-1 bg-error/20 text-error text-[10px] font-bold rounded-full border border-error/20">Pending</span>
+</td>
+<td class="p-4 text-right font-mono text-[11px] text-on-surface-variant">0</td>
+<td class="p-4 text-right font-mono text-[11px] text-on-surface-variant">0</td>
+<td class="p-4 text-right text-xs text-on-surface-variant">Nov 02, 2023</td>
+<td class="p-4 text-right">
+<div class="flex justify-end space-x-2">
+<button class="bg-primary px-3 py-1 text-[10px] font-bold text-on-primary rounded transition-all hover:brightness-110 active:scale-95 uppercase tracking-wider">Review</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 (Hidden) -->
+<tr class="hover:bg-surface-container-highest/30 transition-colors group opacity-60">
+<td class="p-4">
+<input class="w-4 h-4 bg-surface-container-highest border-none rounded focus:ring-0 text-primary" type="checkbox"/>
+</td>
+<td class="p-4">
+<div class="w-10 h-10 rounded bg-surface-container flex-shrink-0 overflow-hidden border border-white/10 grayscale">
+<img class="w-full h-full object-cover" data-alt="minimalist black and white photography of a single vinyl record on a turntable with moody lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8GecI9k4dpIpSXAAYdTgL9L13gW6pU1AEyGBap6X1ephbuVE31-Ou-QSV7-oGPDEYBjTThTKnf8ok4X-w0pqpGRnlI4I4WgygPHZDtlmEmqlufUJVKFcctEMCkraj0YZIEh4qsPJrOfqEm8R5eT_2NQCZRVsABUZ3NHwBrzPzspgERcSZ72T0u1PyS9tLFqvOqPaiB7BA6-5c2B6Rmn2WVqPAQq2yj64Br23JDamg954gVxK09ExljKCG5e-pSgL-M7gdfq1uz_I"/>
+</div>
+</td>
+<td class="p-4">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-white">Silent Protocol</span>
+<span class="text-[10px] text-on-surface-variant">ISRC: QM-7G8-23-0004</span>
+</div>
+</td>
+<td class="p-4">
+<span class="text-sm font-medium text-on-surface">Zero Data</span>
+</td>
+<td class="p-4">
+<span class="px-2 py-1 bg-surface-container-highest text-[10px] rounded-full text-on-surface-variant">Experimental</span>
+</td>
+<td class="p-4 text-center">
+<span class="px-3 py-1 bg-surface-variant text-on-surface-variant text-[10px] font-bold rounded-full">Hidden</span>
+</td>
+<td class="p-4 text-right font-mono text-[11px] text-on-surface-variant">892</td>
+<td class="p-4 text-right font-mono text-[11px] text-on-surface-variant">12</td>
+<td class="p-4 text-right text-xs text-on-surface-variant">Sep 28, 2023</td>
+<td class="p-4 text-right">
+<div class="flex justify-end space-x-2">
+<button class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface-container-highest transition-colors text-on-surface-variant hover:text-white" title="Publish">
+<span class="material-symbols-outlined text-lg" data-icon="publish">publish</span>
+</button>
+<button class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface-container-highest transition-colors text-on-surface-variant hover:text-error" title="Delete">
+<span class="material-symbols-outlined text-lg" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-highest/30 transition-colors group">
+<td class="p-4">
+<input class="w-4 h-4 bg-surface-container-highest border-none rounded focus:ring-0 text-primary" type="checkbox"/>
+</td>
+<td class="p-4">
+<div class="w-10 h-10 rounded bg-surface-container flex-shrink-0 overflow-hidden border border-white/10">
+<img class="w-full h-full object-cover" data-alt="deep space nebula with stars and dust clouds in deep purple and blue representing futuristic synthwave" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyo7XgLBHbsWSGhVkvsUM4OFYaFEhJVKsPWtqz7J4fab6fa9PWQnise_oq_wZBPsk4-RXHbi0ikA3OY3cUXyHAD4V5Z9prHb7Et6H8QMYSyIOqv96HUoZDwIS352dg14-_610FeM73kQj7BIhq0Vhe_KpK3sScJ3Bd6Orgk6dzuwg-FRPUGTSVR6Lp_3MkwZrymmGoVvTKmee9N4yUhxi-Xy11hYY3sdqEQAzAK3-3pNkoIopPPDDwstXG8MKAceAue0xImvBf_0c"/>
+</div>
+</td>
+<td class="p-4">
+<div class="flex flex-col">
+<span class="text-sm font-bold text-white group-hover:text-primary transition-colors">Hyperdrive</span>
+<span class="text-[10px] text-on-surface-variant">ISRC: QM-7G8-23-0112</span>
+</div>
+</td>
+<td class="p-4">
+<span class="text-sm font-medium text-on-surface">Nebula IX</span>
+</td>
+<td class="p-4">
+<span class="px-2 py-1 bg-surface-container-highest text-[10px] rounded-full text-on-surface-variant">Synthwave</span>
+</td>
+<td class="p-4 text-center">
+<span class="px-3 py-1 bg-primary-container/20 text-primary text-[10px] font-bold rounded-full border border-primary/20">Published</span>
+</td>
+<td class="p-4 text-right font-mono text-[11px] text-on-surface-variant">45,102</td>
+<td class="p-4 text-right font-mono text-[11px] text-on-surface-variant">3,120</td>
+<td class="p-4 text-right text-xs text-on-surface-variant">Oct 20, 2023</td>
+<td class="p-4 text-right">
+<div class="flex justify-end space-x-2">
+<button class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface-container-highest transition-colors text-on-surface-variant hover:text-white" title="Hide">
+<span class="material-symbols-outlined text-lg" data-icon="visibility_off">visibility_off</span>
+</button>
+<button class="w-8 h-8 rounded-full flex items-center justify-center hover:bg-surface-container-highest transition-colors text-on-surface-variant hover:text-error" title="Delete">
+<span class="material-symbols-outlined text-lg" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination -->
+<div class="p-4 flex items-center justify-between bg-surface-container-highest/20 border-t border-white/5">
+<span class="text-[11px] text-on-surface-variant">Showing 1 to 50 of 4,120 tracks</span>
+<div class="flex space-x-1">
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-surface-container text-on-surface-variant hover:text-white transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-primary text-on-primary text-[11px] font-bold">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-surface-container text-on-surface-variant hover:text-white transition-colors text-[11px]">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-surface-container text-on-surface-variant hover:text-white transition-colors text-[11px]">3</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-surface-container text-on-surface-variant hover:text-white transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Dashboard Insights (Asymmetric Layout Addition) -->
+<div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container p-6 rounded-xl flex flex-col space-y-4">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Global Upload Velocity</span>
+<div class="h-16 flex items-end space-x-1">
+<div class="flex-1 bg-surface-variant h-[40%] rounded-t-sm"></div>
+<div class="flex-1 bg-surface-variant h-[60%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary h-[90%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary-container h-[70%] rounded-t-sm"></div>
+<div class="flex-1 bg-surface-variant h-[50%] rounded-t-sm"></div>
+<div class="flex-1 bg-primary h-[85%] rounded-t-sm"></div>
+<div class="flex-1 bg-surface-variant h-[30%] rounded-t-sm"></div>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-2xl font-headline font-extrabold text-white">+24.8%</span>
+<span class="text-[10px] text-primary flex items-center"><span class="material-symbols-outlined text-xs mr-1" data-icon="trending_up">trending_up</span> THIS WEEK</span>
+</div>
+</div>
+<div class="md:col-span-2 bg-gradient-to-r from-surface-container-high to-surface-container p-6 rounded-xl flex items-center justify-between relative overflow-hidden">
+<div class="relative z-10">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Metadata Compliance</span>
+<h3 class="text-2xl font-headline font-extrabold text-white mt-2">94.2% Health Score</h3>
+<p class="text-xs text-on-surface-variant mt-1 max-w-xs">Your track catalog metadata density is above industry average. Minor cleanup required for 204 items.</p>
+<button class="mt-4 px-6 py-2 bg-white/5 border border-white/10 rounded-full text-xs font-bold hover:bg-white/10 transition-colors">Start Optimization</button>
+</div>
+<div class="relative z-10 w-24 h-24">
+<svg class="w-full h-full transform -rotate-90">
+<circle class="text-surface-variant" cx="48" cy="48" fill="transparent" r="40" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-primary" cx="48" cy="48" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="15" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="text-sm font-bold">94%</span>
+</div>
+</div>
+<!-- Decorative element -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

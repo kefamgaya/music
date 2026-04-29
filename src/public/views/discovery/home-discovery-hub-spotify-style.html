@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Local Bongo - All Published Music</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary": "#005e39",
+              "tertiary-container": "#0fe3ff",
+              "on-primary": "#005f26",
+              "on-tertiary": "#005762",
+              "outline-variant": "#484847",
+              "outline": "#767575",
+              "on-primary-container": "#002a0c",
+              "background": "#0e0e0e",
+              "on-secondary-fixed-variant": "#006940",
+              "secondary": "#7cfbb5",
+              "surface-tint": "#72fe8f",
+              "primary-dim": "#63ef82",
+              "on-secondary-container": "#e2ffe9",
+              "on-tertiary-container": "#004d58",
+              "on-surface": "#ffffff",
+              "surface": "#0e0e0e",
+              "on-tertiary-fixed": "#003840",
+              "on-primary-fixed": "#004a1c",
+              "surface-container-high": "#20201f",
+              "inverse-surface": "#fcf9f8",
+              "tertiary-fixed-dim": "#00d4ee",
+              "error": "#ff7351",
+              "surface-dim": "#0e0e0e",
+              "inverse-on-surface": "#565555",
+              "primary-fixed-dim": "#63ef82",
+              "tertiary-dim": "#00d4ee",
+              "tertiary": "#88ebff",
+              "surface-container": "#1a1a1a",
+              "surface-container-lowest": "#000000",
+              "on-surface-variant": "#adaaaa",
+              "primary-container": "#1cb853",
+              "secondary-dim": "#6deca8",
+              "inverse-primary": "#006e2d",
+              "secondary-fixed": "#7cfbb5",
+              "error-dim": "#d53d18",
+              "on-primary-fixed-variant": "#006a2b",
+              "tertiary-fixed": "#0fe3ff",
+              "surface-variant": "#262626",
+              "on-tertiary-fixed-variant": "#005763",
+              "primary": "#72fe8f",
+              "surface-container-highest": "#262626",
+              "on-secondary-fixed": "#00492b",
+              "surface-container-low": "#131313",
+              "on-background": "#ffffff",
+              "on-error": "#450900",
+              "error-container": "#b92902",
+              "primary-fixed": "#72fe8f",
+              "on-error-container": "#ffd2c8",
+              "secondary-fixed-dim": "#6deca8",
+              "surface-bright": "#2c2c2c",
+              "secondary-container": "#006d42"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"}
+          }
+        }
+      }
+    </script>
+<style>
+        body {
+            background-color: #0e0e0e;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0e0e0e;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #262626;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #2c2c2c;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<link href="/assets/css/prototype.css" rel="stylesheet"/>
+<link href="/assets/css/app-shell.css" rel="stylesheet"/>
+<script defer="" src="/assets/js/prototype.js"></script>
+<script defer="" src="/assets/js/public-pages.js"></script>
+<link href="/assets/css/sidebar-unified.css" rel="stylesheet"/>
+<script defer="" src="/assets/js/sidebar-unified.js"></script>
+</head>
+<body class="bg-background text-on-surface" data-page="home-discovery-hub-spotify-style" data-section="discovery" data-title="Home / Published Music">
+<aside class="h-screen w-64 fixed left-0 top-0 bg-[#0e0e0e] hidden md:flex flex-col gap-2 p-4 z-40">
+<div class="mb-8 px-2">
+<h1 class="text-lg font-bold text-white font-headline tracking-tighter">Local Bongo</h1>
+<p class="text-[10px] text-on-surface-variant font-medium tracking-widest uppercase">Underground TZ</p>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-4 px-4 py-3 text-white bg-[#262626] rounded-lg transition-all duration-200 ease-in-out font-label text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="home" style="font-variation-settings: 'FILL' 1;">home</span>
+                Home
+            </a>
+<a class="flex items-center gap-4 px-4 py-3 text-[#adaaaa] hover:bg-[#1a1a1a] hover:text-white rounded-lg transition-all duration-200 ease-in-out font-label text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="library_music">library_music</span>
+                Library
+            </a>
+<a class="flex items-center gap-4 px-4 py-3 text-[#adaaaa] hover:bg-[#1a1a1a] hover:text-white rounded-lg transition-all duration-200 ease-in-out font-label text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+                Liked Songs
+            </a>
+<a class="flex items-center gap-4 px-4 py-3 text-[#adaaaa] hover:bg-[#1a1a1a] hover:text-white rounded-lg transition-all duration-200 ease-in-out font-label text-sm font-medium" href="#">
+<span class="material-symbols-outlined" data-icon="add_box">add_box</span>
+                Create Playlist
+            </a>
+</nav>
+<div class="mt-auto p-4 rounded-xl bg-surface-container-low border border-white/5">
+<p class="text-xs font-bold text-primary mb-1">Built for the Underground.</p>
+<p class="text-[10px] text-on-surface-variant leading-relaxed">Low Data. No Video.<br/>Imejengwa kwa ajili ya Msanii.</p>
+</div>
+</aside>
+<main class="md:ml-64 min-h-screen pb-32">
+<header class="sticky top-0 z-40 border-b border-white/5 bg-[#0e0e0e]/92 backdrop-blur-xl">
+<div class="flex flex-col gap-4 px-8 py-5 md:flex-row md:items-center md:justify-between">
+<div>
+<p class="text-[10px] font-bold uppercase tracking-[0.35em] text-primary">Built for the Underground</p>
+<h2 class="mt-2 text-2xl font-extrabold tracking-tight text-white font-headline">All Published Music</h2>
+</div>
+<div class="flex flex-col gap-3 md:items-end">
+<div class="relative w-full md:w-[340px]">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg" data-icon="search">search</span>
+<input class="w-full bg-surface-variant border border-white/5 rounded-full py-2.5 pl-10 pr-4 text-sm focus:ring-1 focus:ring-primary text-on-surface placeholder:text-on-surface-variant font-body" placeholder="Search tracks, artists..." type="text"/>
+</div>
+<nav class="flex flex-wrap gap-5 text-sm font-bold text-on-surface-variant">
+<a class="text-white" href="/">Home</a>
+<a class="hover:text-white transition-colors" href="/trending-tracks">Trending</a>
+<a class="hover:text-white transition-colors" href="/new-releases">New Releases</a>
+<a class="hover:text-white transition-colors" href="/popular-tracks">Popular</a>
+<a class="hover:text-white transition-colors" href="/genres-directory">Genres</a>
+</nav>
+</div>
+</div>
+</header>
+<section class="px-8 pt-6 md:pt-8">
+<div class="mb-12">
+<div class="flex justify-between items-end mb-6">
+<div>
+<p class="text-[10px] font-bold uppercase tracking-[0.3em] text-primary">Public catalog</p>
+<h2 class="mt-2 text-3xl font-extrabold font-headline tracking-tight">All Published Music</h2>
+<p class="mt-2 max-w-2xl text-sm text-on-surface-variant">Every approved track on Local Bongo, ready for public listening and download without an account.</p>
+</div>
+<a class="text-sm font-bold text-primary hover:underline" href="/genres-directory">Browse genres</a>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6" id="home-published-grid"></div>
+</div>
+<div class="flex flex-wrap gap-4 mb-20">
+<a class="bg-primary hover:brightness-110 active:scale-95 transition-all text-on-primary-container font-bold px-8 py-3 rounded-full flex items-center gap-2" href="/create-account">
+                    Join as Artist
+                    <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</a>
+<a class="bg-transparent border border-outline-variant hover:bg-surface-variant text-on-surface font-bold px-8 py-3 rounded-full transition-all" href="/genres-directory">
+                    Browse all Genres
+                </a>
+</div>
+<footer class="mt-20 pt-10 border-t border-white/5 pb-10 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex gap-8 text-sm text-on-surface-variant">
+<a class="hover:text-white" href="/about-mission">About</a>
+<a class="hover:text-white" href="/about-mission">Privacy</a>
+<a class="hover:text-white" href="/login-sign-in">Login</a>
+</div>
+<p class="text-xs text-on-surface-variant font-body opacity-50">© 2024 Local Bongo. Built for the Underground. Low Data. No Video.</p>
+</footer>
+</section>
+</main>
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-between items-center px-6 bg-[#131313]/95 backdrop-blur-xl h-16 border-t border-white/5">
+<a class="flex flex-col items-center gap-1 flex-1" href="/">
+<span class="material-symbols-outlined text-primary" data-icon="home" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="text-[10px] text-primary">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 flex-1" href="/search-results">
+<span class="material-symbols-outlined text-[#adaaaa]" data-icon="search">search</span>
+<span class="text-[10px] text-[#adaaaa]">Explore</span>
+</a>
+<a class="flex flex-col items-center gap-1 flex-1" href="/liked-songs-favorites">
+<span class="material-symbols-outlined text-[#adaaaa]" data-icon="library_music">library_music</span>
+<span class="text-[10px] text-[#adaaaa]">Library</span>
+</a>
+<a class="flex flex-col items-center gap-1 flex-1" href="/public-artist-profile">
+<span class="material-symbols-outlined text-[#adaaaa]" data-icon="person">person</span>
+<span class="text-[10px] text-[#adaaaa]">Profile</span>
+</a>
+</nav>
+</body></html>
